@@ -1,0 +1,96 @@
+{
+  "brand": {
+    "name": "ProjectNow"
+  },
+  "header": {
+    "switchLanguage": "Cambiar idioma a inglés",
+    "pauseMotion": "Pausar movimiento",
+    "resumeMotion": "Reanudar movimiento"
+  },
+  "tabs": {
+    "today": "Hoy",
+    "challenge": "Reto",
+    "progress": "Progreso",
+    "settings": "Ajustes"
+  },
+  "today": {
+    "eyebrow": "Un Reto de 7 días",
+    "title": "Despierta.",
+    "footnote": "*tu teléfono sobrevivirá.",
+    "lede": "Siete días con menos feed y más de ti. Lo hacemos juntos.",
+    "cta": "Únete al Reto",
+    "leave": "Ya puedes cerrar la app.",
+    "whyEyebrow": "Por qué ProjectNow",
+    "whyTitle": "Saca el feed de la mesa.",
+    "columns": {
+      "one": {
+        "eyebrow": "01",
+        "title": "Siete días, una cohorte.",
+        "body": "El Reto dura una semana. Lo haces con personas, no a solas."
+      },
+      "two": {
+        "eyebrow": "02",
+        "title": "El feed se queda en silencio.",
+        "body": "Bloqueamos las apps que elijas. El tiempo de construir ocupa su lugar."
+      },
+      "three": {
+        "eyebrow": "03",
+        "title": "Mide, luego decide.",
+        "body": "Un check-in SABAS el Día 0 y el Día 7. Los números son tuyos."
+      }
+    }
+  },
+  "challenge": {
+    "eyebrow": "El Reto",
+    "title": "Siete días. Un horizonte.",
+    "body": "El Día 0 el sol se pone sobre el feed. El Día 7 lo ves salir.",
+    "markLabel": "Día 0 · Atardecer. El sol está bajo el horizonte.",
+    "start": "Día 0 · Atardecer",
+    "end": "Día 7 · Amanecer",
+    "marker": "Día {{day}} de 7",
+    "markerCurrent": "Día {{day}} de 7, hoy",
+    "insideEyebrow": "Qué incluye",
+    "chips": {
+      "days": "Siete días",
+      "cohort": "Una cohorte",
+      "checkIn": "Check-in SABAS"
+    },
+    "nextRound": "Las fechas de la próxima ronda aún no están definidas."
+  },
+  "progress": {
+    "eyebrow": "Progreso",
+    "title": "Medido, no supuesto.",
+    "body": "Los números aparecen cuando cierra una ronda del Reto. Hasta entonces, quedan en blanco.",
+    "missing": "Aún sin medir",
+    "stats": {
+      "reclaimedHours": "Horas recuperadas",
+      "sabasScore": "Puntaje SABAS",
+      "cohort": "Tamaño de la cohorte"
+    },
+    "units": {
+      "hours": "h"
+    },
+    "panel": {
+      "eyebrow": "Check-in SABAS",
+      "title": "Tu primer check-in abre el Día 0.",
+      "body": "Toma unos minutos. Puedes saltarlo."
+    }
+  },
+  "settings": {
+    "eyebrow": "Ajustes",
+    "title": "Tranquilo por defecto.",
+    "language": "Idioma",
+    "english": "English",
+    "spanish": "Español",
+    "motion": "Movimiento",
+    "pauseMotion": "Pausar movimiento",
+    "motionHint": "Las animaciones quedan en su cuadro final.",
+    "systemReduced": "Reducir movimiento está activado en los ajustes de tu sistema.",
+    "rows": {
+      "account": "Cuenta",
+      "privacy": "Privacidad",
+      "about": "Acerca de ProjectNow"
+    },
+    "soon": "Pronto"
+  }
+}

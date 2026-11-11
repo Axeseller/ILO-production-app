@@ -1,0 +1,96 @@
+{
+  "brand": {
+    "name": "ProjectNow"
+  },
+  "header": {
+    "switchLanguage": "Switch language to Spanish",
+    "pauseMotion": "Pause motion",
+    "resumeMotion": "Resume motion"
+  },
+  "tabs": {
+    "today": "Today",
+    "challenge": "Challenge",
+    "progress": "Progress",
+    "settings": "Settings"
+  },
+  "today": {
+    "eyebrow": "A 7-day Challenge",
+    "title": "Wake up.",
+    "footnote": "*your phone will survive.",
+    "lede": "Seven days with less of the feed and more of you. We do it together.",
+    "cta": "Join the Challenge",
+    "leave": "You can close the app now.",
+    "whyEyebrow": "Why ProjectNow",
+    "whyTitle": "Take the feed off the table.",
+    "columns": {
+      "one": {
+        "eyebrow": "01",
+        "title": "Seven days, one cohort.",
+        "body": "The Challenge runs for a week. You do it with people, not alone."
+      },
+      "two": {
+        "eyebrow": "02",
+        "title": "The feed goes quiet.",
+        "body": "We block the apps you choose. Building time takes their place."
+      },
+      "three": {
+        "eyebrow": "03",
+        "title": "Measure, then decide.",
+        "body": "A SABAS check-in on Day 0 and Day 7. The numbers are yours."
+      }
+    }
+  },
+  "challenge": {
+    "eyebrow": "The Challenge",
+    "title": "Seven days. One horizon.",
+    "body": "On Day 0 the sun sets on the feed. On Day 7 you watch it rise.",
+    "markLabel": "Day 0 · Sunset. The sun is below the horizon.",
+    "start": "Day 0 · Sunset",
+    "end": "Day 7 · Dawn",
+    "marker": "Day {{day}} of 7",
+    "markerCurrent": "Day {{day}} of 7, today",
+    "insideEyebrow": "What's inside",
+    "chips": {
+      "days": "Seven days",
+      "cohort": "A cohort",
+      "checkIn": "SABAS check-in"
+    },
+    "nextRound": "Dates for the next round are not set yet."
+  },
+  "progress": {
+    "eyebrow": "Progress",
+    "title": "Measured, not guessed.",
+    "body": "Numbers show up when a Challenge round closes. Until then, they stay blank.",
+    "missing": "Not measured yet",
+    "stats": {
+      "reclaimedHours": "Reclaimed hours",
+      "sabasScore": "SABAS score",
+      "cohort": "Cohort size"
+    },
+    "units": {
+      "hours": "h"
+    },
+    "panel": {
+      "eyebrow": "SABAS check-in",
+      "title": "Your first check-in opens on Day 0.",
+      "body": "It takes a few minutes. You can skip it."
+    }
+  },
+  "settings": {
+    "eyebrow": "Settings",
+    "title": "Quiet by default.",
+    "language": "Language",
+    "english": "English",
+    "spanish": "Español",
+    "motion": "Motion",
+    "pauseMotion": "Pause motion",
+    "motionHint": "Animations rest on their final frame.",
+    "systemReduced": "Reduce motion is on in your system settings.",
+    "rows": {
+      "account": "Account",
+      "privacy": "Privacy",
+      "about": "About ProjectNow"
+    },
+    "soon": "Soon"
+  }
+}
