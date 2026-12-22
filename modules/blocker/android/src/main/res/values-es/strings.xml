@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="blocker_service_description">Ve qué app está en pantalla para que ProjectNow cubra las apps que elijas. Solo lee el nombre de la app, nunca lo que hay dentro. Nada sale de tu teléfono.</string>
+  <string name="block_title_locked">%1$s puede esperar.</string>
+  <string name="block_title_gated">¿Abrir %1$s?</string>
+  <string name="block_reason_device">Estás cerca de tu Focus Device.</string>
+  <string name="block_reason_schedule">Tu horario está activo.</string>
+  <string name="block_reason_gated">Respira. Luego decide.</string>
+  <string name="block_until_away">Aléjate para volver a usarla.</string>
+  <string name="block_until_time">Hasta: %1$s.</string>
+  <string name="block_until_changed">Hasta que cambies el horario.</string>
+  <string name="block_until_pass">Se cierra de nuevo en 15 minutos.</string>
+  <string name="block_open_pass">Abrir por 15 minutos</string>
+  <string name="block_home">Ir al inicio</string>
+</resources>

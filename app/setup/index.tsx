@@ -1,4 +1,5 @@
 import { View, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/Button';
@@ -13,7 +14,7 @@ export default function SetupStubScreen() {
       <Text variant="eyebrow">{t('brand.name')}</Text>
       <Text variant="h2">{t('setup.stub.title')}</Text>
       <Text variant="body">{t('setup.stub.body')}</Text>
-      <Button variant="text" disabled>
+      <Button arrow onPress={() => router.push('/debug')}>
         {t('setup.stub.next')}
       </Button>
     </View>

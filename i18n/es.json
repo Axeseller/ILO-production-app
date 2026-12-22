@@ -12,7 +12,38 @@
     "stub": {
       "title": "Sigue la configuración.",
       "body": "El asistente completo llega en la siguiente versión. Por ahora, ya estás donde debes.",
-      "next": "Continuar"
+      "next": "Abrir controles de prueba"
+    }
+  },
+  "debug": {
+    "eyebrow": "Controles de prueba",
+    "title": "Prueba el bloqueo.",
+    "service": {
+      "title": "Accesibilidad",
+      "off": "Desactivada. Activa ProjectNow en los ajustes de accesibilidad.",
+      "waiting": "Activada, pero aún sin conectar.",
+      "running": "Activada y atenta.",
+      "open": "Abrir ajustes de accesibilidad"
+    },
+    "range": {
+      "title": "Focus Device",
+      "near": "Cuenta como cerca.",
+      "away": "Cuenta como lejos.",
+      "on": "Cerca",
+      "off": "Lejos",
+      "hardware": "Seguir al dispositivo"
+    },
+    "log": {
+      "title": "Registro",
+      "empty": "Nada todavía.",
+      "refresh": "Actualizar registro"
+    },
+    "apps": {
+      "title": "Apps",
+      "body": "Cerca bloquea solo junto al Focus Device. Siempre también pregunta cuando estás lejos.",
+      "off": "No",
+      "near": "Cerca",
+      "always": "Siempre"
     }
   },
   "header": {
