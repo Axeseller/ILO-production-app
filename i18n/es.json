@@ -2,6 +2,19 @@
   "brand": {
     "name": "ProjectNow"
   },
+  "welcome": {
+    "title": "Despierta.",
+    "subtitle": "Recupera tu atención.",
+    "body": "Menos scroll. Más vida.",
+    "cta": "Empezar"
+  },
+  "setup": {
+    "stub": {
+      "title": "Sigue la configuración.",
+      "body": "El asistente completo llega en la siguiente versión. Por ahora, ya estás donde debes.",
+      "next": "Continuar"
+    }
+  },
   "header": {
     "switchLanguage": "Cambiar idioma a inglés",
     "pauseMotion": "Pausar movimiento",

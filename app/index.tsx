@@ -2,6 +2,7 @@
 
 import { View, StyleSheet, StatusBar } from 'react-native';
 import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 import { Sunrise } from '@/components/Sunrise';
 import { Button } from '@/components/Button';
@@ -9,6 +10,8 @@ import { Text } from '@/components/Text';
 import { colors, spacing } from '@/theme/tokens';
 
 export default function WelcomeScreen() {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
@@ -24,32 +27,22 @@ export default function WelcomeScreen() {
 
         <View style={styles.message}>
           <Text variant="h1" align="center">
-            Wake up.
+            {t('welcome.title')}
           </Text>
 
           <Text variant="h3" align="center">
-            Take your attention back.
+            {t('welcome.subtitle')}
           </Text>
 
           <Text variant="body" align="center">
-            Less scrolling. More living.
+            {t('welcome.body')}
           </Text>
         </View>
       </View>
 
       <View style={styles.actions}>
-        <Button
-          arrow
-          onPress={() => router.push('/signup')}
-        >
-          Get Started
-        </Button>
-
-        <Button
-          variant="text"
-          onPress={() => router.push('/login')}
-        >
-          I already have an account
+        <Button arrow onPress={() => router.push('/setup')}>
+          {t('welcome.cta')}
         </Button>
       </View>
     </View>
@@ -80,4 +73,3 @@ const styles = StyleSheet.create({
     gap: spacing[2],
   },
 });
-

@@ -2,6 +2,19 @@
   "brand": {
     "name": "ProjectNow"
   },
+  "welcome": {
+    "title": "Wake up.",
+    "subtitle": "Take your attention back.",
+    "body": "Less scrolling. More living.",
+    "cta": "Get started"
+  },
+  "setup": {
+    "stub": {
+      "title": "Setup is next.",
+      "body": "The full setup wizard arrives in the next build. For now, you reached the right place.",
+      "next": "Continue"
+    }
+  },
   "header": {
     "switchLanguage": "Switch language to Spanish",
     "pauseMotion": "Pause motion",
