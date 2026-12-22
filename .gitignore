@@ -35,3 +35,7 @@ yarn-error.*
 
 # TypeScript
 *.tsbuildinfo
+
+# Local Expo module build output
+modules/*/android/build/
+modules/*/android/.cxx/

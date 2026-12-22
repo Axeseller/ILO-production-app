@@ -7,8 +7,9 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "typecheck": "tsc --noEmit",
-    "doctor": "expo-doctor"
+    "typecheck": "tsc --noEmit && tsc -p cloud",
+    "doctor": "expo-doctor",
+    "test": "node --test cloud/test/*.test.ts"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",

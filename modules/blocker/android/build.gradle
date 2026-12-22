@@ -1,0 +1,30 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.projectnow'
+version = '0.1.0'
+
+def policyCases = file('../../../shared/policy-cases.json')
+
+android {
+  namespace 'com.projectnow.blocker'
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+  testOptions {
+    unitTests.all {
+      inputs.file(policyCases)
+      systemProperty 'policyCases', policyCases.absolutePath
+    }
+  }
+}
+
+dependencies {
+  implementation 'androidx.core:core-ktx:1.17.0'
+  testImplementation 'junit:junit:4.13.2'
+  // android.jar only has stubs of org.json; host tests need the real one.
+  testImplementation 'org.json:json:20240303'
+}
