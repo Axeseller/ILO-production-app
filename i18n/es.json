@@ -12,38 +12,66 @@
     "stub": {
       "title": "Sigue la configuración.",
       "body": "El asistente completo llega en la siguiente versión. Por ahora, ya estás donde debes.",
-      "next": "Abrir controles de prueba"
+      "next": "Continuar"
     }
   },
-  "debug": {
-    "eyebrow": "Controles de prueba",
-    "title": "Prueba el bloqueo.",
+  "home": {
+    "title": "Quita el feed de la mesa.",
     "service": {
       "title": "Accesibilidad",
-      "off": "Desactivada. Activa ProjectNow en los ajustes de accesibilidad.",
+      "off": "Desactivada. ProjectNow la necesita para cubrir las apps que elijas.",
       "waiting": "Activada, pero aún sin conectar.",
-      "running": "Activada y atenta.",
       "open": "Abrir ajustes de accesibilidad"
     },
-    "range": {
+    "device": {
       "title": "Focus Device",
-      "near": "Cuenta como cerca.",
-      "away": "Cuenta como lejos.",
-      "on": "Cerca",
-      "off": "Lejos",
-      "hardware": "Seguir al dispositivo"
-    },
-    "log": {
-      "title": "Registro",
-      "empty": "Nada todavía.",
-      "refresh": "Actualizar registro"
+      "not_chosen": "Aún sin conectar.",
+      "service_off": "Activa la accesibilidad para conectarlo.",
+      "no_permission": "ProjectNow necesita permiso para usar Bluetooth.",
+      "bluetooth_off": "El Bluetooth está apagado.",
+      "not_paired": "Ya no está vinculado con este teléfono. Vincúlalo de nuevo.",
+      "searching": "Buscando tu Focus Device.",
+      "connected": "Conectado.",
+      "find": "Conectar Focus Device",
+      "choose": "Elige tu Focus Device.",
+      "nonePaired": "Aún no está vinculado con este teléfono. Mantén presionado el botón de tu Focus Device 3 segundos y vincúlalo.",
+      "pair": "Vincular en ajustes de Bluetooth",
+      "forget": "Usar otro dispositivo"
     },
     "apps": {
-      "title": "Apps",
-      "body": "Cerca bloquea solo junto al Focus Device. Siempre también pregunta cuando estás lejos.",
-      "off": "No",
-      "near": "Cerca",
-      "always": "Siempre"
+      "title": "Tus apps",
+      "empty": "Aún no hay nada bloqueado.",
+      "body": "Cerca bloquea solo junto a tu Focus Device. Siempre también pregunta cuando estás lejos.",
+      "browse": "Explorar apps"
+    },
+    "test": {
+      "title": "Prueba",
+      "near": "Cuenta como cerca.",
+      "away": "Cuenta como lejos.",
+      "pretend": "Simular que estoy cerca",
+      "emptyLog": "Nada todavía.",
+      "refresh": "Actualizar registro"
+    }
+  },
+  "apps": {
+    "title": "Elige apps",
+    "done": "Listo",
+    "search": "Buscar apps",
+    "none": "No se encontraron apps.",
+    "block": "Bloquear",
+    "near": "Cerca",
+    "always": "Siempre",
+    "remove": "Quitar",
+    "categories": {
+      "all": "Todas",
+      "social": "Social",
+      "video": "Video",
+      "games": "Juegos",
+      "music": "Música",
+      "news": "Noticias",
+      "photos": "Fotos",
+      "productivity": "Productividad",
+      "other": "Otras"
     }
   },
   "header": {

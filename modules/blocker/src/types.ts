@@ -21,10 +21,22 @@ export interface Rules {
   schedules: Schedule[];
 }
 
+/** What an app declares about itself; "other" when it says nothing. Shown in this order. */
+export const appCategories = ['social', 'video', 'games', 'music', 'news', 'photos', 'productivity', 'other'] as const;
+export type AppCategory = (typeof appCategories)[number];
+
 export interface InstalledApp {
   packageName: string;
   label: string;
+  category: AppCategory;
 }
+
+export interface PairedDevice {
+  address: string;
+  name: string;
+}
+
+export type LinkState = 'not_chosen' | 'no_permission' | 'bluetooth_off' | 'not_paired' | 'searching' | 'connected';
 
 export interface BlockerState {
   /** Turned on in system accessibility settings. */
@@ -33,6 +45,10 @@ export interface BlockerState {
   serviceRunning: boolean;
   /** After the 30 s leave delay. */
   inRange: boolean;
-  /** Null follows the Focus Device. */
-  debugInRange: boolean | null;
+  /** Null while the service is not running. */
+  link: LinkState | null;
+  /** The chosen Focus Device. */
+  deviceAddress: string | null;
+  /** Test switch: count as near whatever the Focus Device says. */
+  pretendNear: boolean;
 }

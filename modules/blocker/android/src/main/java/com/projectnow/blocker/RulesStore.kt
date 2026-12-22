@@ -19,9 +19,14 @@ class RulesStore private constructor(context: Context) {
   var passes: List<Pass> = read("passes", emptyList()) { PolicyJson.passes(JSONArray(it)) }
     private set
 
-  /** Debug override for the Focus Device. Null follows the hardware. */
+  /** Bluetooth address of the chosen Focus Device. */
   @Volatile
-  var debugInRange: Boolean? = if (prefs.contains("debugInRange")) prefs.getBoolean("debugInRange", false) else null
+  var deviceAddress: String? = prefs.getString("deviceAddress", null)
+    private set
+
+  /** Test switch: count as near whatever the Focus Device says. */
+  @Volatile
+  var pretendNear: Boolean = prefs.getBoolean("pretendNear", false)
     private set
 
   fun setRules(next: Rules) {
@@ -30,9 +35,15 @@ class RulesStore private constructor(context: Context) {
     notifyChanged()
   }
 
-  fun setDebugInRange(next: Boolean?) {
-    debugInRange = next
-    prefs.edit().apply { if (next == null) remove("debugInRange") else putBoolean("debugInRange", next) }.apply()
+  fun setDeviceAddress(next: String?) {
+    deviceAddress = next
+    prefs.edit().putString("deviceAddress", next).apply()
+    notifyChanged()
+  }
+
+  fun setPretendNear(next: Boolean) {
+    pretendNear = next
+    prefs.edit().putBoolean("pretendNear", next).apply()
     notifyChanged()
   }
 

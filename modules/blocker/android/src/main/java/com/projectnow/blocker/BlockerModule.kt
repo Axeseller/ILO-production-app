@@ -34,7 +34,9 @@ class BlockerModule : Module() {
         "serviceEnabled" to serviceEnabled(),
         "serviceRunning" to (BlockerService.status != null),
         "inRange" to (BlockerService.status?.inRange ?: false),
-        "debugInRange" to store.debugInRange,
+        "link" to BlockerService.status?.link?.id,
+        "deviceAddress" to store.deviceAddress,
+        "pretendNear" to store.pretendNear,
       )
     }
 
@@ -43,10 +45,18 @@ class BlockerModule : Module() {
     AsyncFunction("setRules") { json: String -> store.setRules(PolicyJson.rules(JSONObject(json))) }
 
     AsyncFunction("listLaunchableApps") {
-      AppCatalog.launchable(context).map { mapOf("packageName" to it.packageName, "label" to it.label) }
+      AppCatalog.launchable(context).map {
+        mapOf("packageName" to it.packageName, "label" to it.label, "category" to it.category)
+      }
     }
+    AsyncFunction("getAppIcon") { packageName: String -> AppCatalog.icon(context, packageName) }
 
-    AsyncFunction("setDebugInRange") { value: Boolean? -> store.setDebugInRange(value) }
+    AsyncFunction("listPairedDevices") {
+      BleLink.paired(context).map { (address, name) -> mapOf("address" to address, "name" to name) }
+    }
+    AsyncFunction("setDeviceAddress") { address: String? -> store.setDeviceAddress(address) }
+
+    AsyncFunction("setPretendNear") { value: Boolean -> store.setPretendNear(value) }
     AsyncFunction("getDebugLog") { DebugLog.text() }
   }
 

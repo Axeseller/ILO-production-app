@@ -23,13 +23,19 @@ import java.util.concurrent.CopyOnWriteArraySet
 class BlockerService : AccessibilityService() {
   private val handler = Handler(Looper.getMainLooper())
   private val evaluateTask = Runnable { evaluate() }
-  private val onRulesChanged: () -> Unit = { handler.post(evaluateTask) }
+  private val onRulesChanged: () -> Unit = {
+    handler.post {
+      if (connected) link.follow(store.deviceAddress)
+      evaluate()
+    }
+  }
   private val range = RangeState()
 
   private lateinit var store: RulesStore
   private lateinit var neverBlock: NeverBlock
   private lateinit var overlay: BlockOverlay
   private lateinit var alarm: AlarmScheduler
+  private lateinit var link: BleLink
   private var ownActivity: String? = null
   private var currentPackage: String? = null
   private var connected = false
@@ -38,6 +44,7 @@ class BlockerService : AccessibilityService() {
     override fun onReceive(context: Context, intent: Intent) {
       if (intent.action == Intent.ACTION_USER_PRESENT) {
         neverBlock.refresh()
+        link.follow(store.deviceAddress)
         // The lock screen can still report itself as showing at this moment.
         handler.postDelayed(evaluateTask, UNLOCK_SETTLE_MS)
       }
@@ -51,6 +58,7 @@ class BlockerService : AccessibilityService() {
     neverBlock = NeverBlock(this)
     overlay = BlockOverlay(this, ::openPass) { performGlobalAction(GLOBAL_ACTION_HOME) }
     alarm = AlarmScheduler(this, handler, ::evaluate)
+    link = BleLink(this, handler, ::evaluate)
     ownActivity = packageManager.getLaunchIntentForPackage(packageName)?.component?.className
     val filter = IntentFilter().apply {
       addAction(Intent.ACTION_SCREEN_OFF)
@@ -63,6 +71,8 @@ class BlockerService : AccessibilityService() {
     store.addListener(onRulesChanged)
     connected = true
     DebugLog.add("Service connected, ${store.rules.apps.size} chosen apps")
+    link.start()
+    link.follow(store.deviceAddress)
     evaluate()
   }
 
@@ -96,6 +106,7 @@ class BlockerService : AccessibilityService() {
       store.removeListener(onRulesChanged)
       handler.removeCallbacks(evaluateTask)
       alarm.schedule(null)
+      link.stop()
       overlay.hide()
       DebugLog.add("Service stopped")
       publish(null)
@@ -105,8 +116,8 @@ class BlockerService : AccessibilityService() {
 
   private fun input(): EngineInput {
     val elapsedMs = SystemClock.elapsedRealtime()
-    // M3 and M4 replace `false` with the Focus Device reading.
-    range.update(store.debugInRange ?: false, elapsedMs)
+    // Firmware 0.2.0 sends no range, so being connected does not count as near. M4 adds the reading.
+    range.update(store.pretendNear, elapsedMs)
     return EngineInput(
       nowMs = System.currentTimeMillis(),
       timeZone = TimeZone.getDefault().id,
@@ -132,7 +143,7 @@ class BlockerService : AccessibilityService() {
     alarm.schedule(decision.nextChangeAtMs)
     handler.removeCallbacks(leaveTask)
     range.remainingMs(SystemClock.elapsedRealtime())?.let { handler.postDelayed(leaveTask, it) }
-    publish(Status(input.inRange))
+    publish(Status(input.inRange, link.state))
   }
 
   private val leaveTask = Runnable { evaluate() }
@@ -151,7 +162,7 @@ class BlockerService : AccessibilityService() {
     !getSystemService(PowerManager::class.java).isInteractive ||
       getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
-  data class Status(val inRange: Boolean)
+  data class Status(val inRange: Boolean, val link: LinkState)
 
   companion object {
     private const val UNLOCK_SETTLE_MS = 500L

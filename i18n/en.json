@@ -12,38 +12,66 @@
     "stub": {
       "title": "Setup is next.",
       "body": "The full setup wizard arrives in the next build. For now, you reached the right place.",
-      "next": "Open test controls"
+      "next": "Continue"
     }
   },
-  "debug": {
-    "eyebrow": "Test controls",
-    "title": "Try the block.",
+  "home": {
+    "title": "Take the feed off the table.",
     "service": {
       "title": "Accessibility",
-      "off": "Off. Turn on ProjectNow in accessibility settings.",
+      "off": "Off. ProjectNow needs it to cover the apps you choose.",
       "waiting": "On, but not connected yet.",
-      "running": "On and watching.",
       "open": "Open accessibility settings"
     },
-    "range": {
+    "device": {
       "title": "Focus Device",
-      "near": "Counted as near.",
-      "away": "Counted as away.",
-      "on": "Near",
-      "off": "Away",
-      "hardware": "Follow device"
-    },
-    "log": {
-      "title": "Log",
-      "empty": "Nothing yet.",
-      "refresh": "Refresh log"
+      "not_chosen": "Not connected yet.",
+      "service_off": "Turn on accessibility to connect.",
+      "no_permission": "ProjectNow needs permission to use Bluetooth.",
+      "bluetooth_off": "Bluetooth is off.",
+      "not_paired": "No longer paired with this phone. Pair it again.",
+      "searching": "Looking for your Focus Device.",
+      "connected": "Connected.",
+      "find": "Connect Focus Device",
+      "choose": "Choose your Focus Device.",
+      "nonePaired": "Not paired with this phone yet. Hold the button on your Focus Device for 3 seconds, then pair it.",
+      "pair": "Pair in Bluetooth settings",
+      "forget": "Use another device"
     },
     "apps": {
-      "title": "Apps",
-      "body": "Near blocks only near the Focus Device. Always also asks when you are away.",
-      "off": "Off",
-      "near": "Near",
-      "always": "Always"
+      "title": "Your apps",
+      "empty": "Nothing is blocked yet.",
+      "body": "Near blocks only near your Focus Device. Always also asks when you are away.",
+      "browse": "Browse apps"
+    },
+    "test": {
+      "title": "Test",
+      "near": "Counted as near.",
+      "away": "Counted as away.",
+      "pretend": "Pretend to be near",
+      "emptyLog": "Nothing yet.",
+      "refresh": "Refresh log"
+    }
+  },
+  "apps": {
+    "title": "Choose apps",
+    "done": "Done",
+    "search": "Search apps",
+    "none": "No apps found.",
+    "block": "Block",
+    "near": "Near",
+    "always": "Always",
+    "remove": "Remove",
+    "categories": {
+      "all": "All",
+      "social": "Social",
+      "video": "Video",
+      "games": "Games",
+      "music": "Music",
+      "news": "News",
+      "photos": "Photos",
+      "productivity": "Productivity",
+      "other": "Other"
     }
   },
   "header": {

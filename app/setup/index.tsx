@@ -14,7 +14,7 @@ export default function SetupStubScreen() {
       <Text variant="eyebrow">{t('brand.name')}</Text>
       <Text variant="h2">{t('setup.stub.title')}</Text>
       <Text variant="body">{t('setup.stub.body')}</Text>
-      <Button arrow onPress={() => router.push('/debug')}>
+      <Button arrow onPress={() => router.push('/home')}>
         {t('setup.stub.next')}
       </Button>
     </View>
