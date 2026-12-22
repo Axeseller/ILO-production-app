@@ -35,6 +35,11 @@ class BlockerModule : Module() {
         "serviceRunning" to (BlockerService.status != null),
         "inRange" to (BlockerService.status?.inRange ?: false),
         "link" to BlockerService.status?.link?.id,
+        "distanceCm" to BlockerService.status?.reading?.distanceCm,
+        "blockCm" to BlockerService.status?.reading?.blockCm,
+        "calibration" to BlockerService.status?.calibration?.let {
+          mapOf("state" to it.state, "step" to it.step, "steps" to it.steps, "distanceCm" to it.distanceCm, "why" to it.why)
+        },
         "deviceAddress" to store.deviceAddress,
         "pretendNear" to store.pretendNear,
       )
@@ -55,6 +60,17 @@ class BlockerModule : Module() {
       BleLink.paired(context).map { (address, name) -> mapOf("address" to address, "name" to name) }
     }
     AsyncFunction("setDeviceAddress") { address: String? -> store.setDeviceAddress(address) }
+
+    AsyncFunction("readRange") { BlockerService.withLink { it.readRange() } }
+    AsyncFunction("setBlockDistance") { cm: Int ->
+      require(cm in RangeReading.BLOCK_CM) { "Blocking distance must be ${RangeReading.BLOCK_CM} cm" }
+      BlockerService.withLink { it.setBlockDistance(cm) }
+    }
+
+    AsyncFunction("calibrate") { command: String ->
+      require(command in CalibrationStep.COMMANDS) { "Unknown calibration command $command" }
+      BlockerService.withLink { it.calibrate(command) }
+    }
 
     AsyncFunction("setPretendNear") { value: Boolean -> store.setPretendNear(value) }
     AsyncFunction("getDebugLog") { DebugLog.text() }

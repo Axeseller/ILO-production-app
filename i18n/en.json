@@ -36,7 +36,13 @@
       "choose": "Choose your Focus Device.",
       "nonePaired": "Not paired with this phone yet. Hold the button on your Focus Device for 3 seconds, then pair it.",
       "pair": "Pair in Bluetooth settings",
-      "forget": "Use another device"
+      "forget": "Use another device",
+      "no_range": "Connected, but it cannot tell how near you are. Forget it in Bluetooth settings and pair it again.",
+      "noDistance": "Measuring the distance.",
+      "distance": "About {{metres}} m away.",
+      "blockWithin": "Block within",
+      "blockWithinMetres": "Block within {{metres}} metres",
+      "calibrate": "Calibrate distance"
     },
     "apps": {
       "title": "Your apps",
@@ -164,5 +170,66 @@
       "about": "About ProjectNow"
     },
     "soon": "Soon"
+  },
+  "calibrate": {
+    "progress": "Step {{step}} of {{steps}}",
+    "start": "Start",
+    "again": "Start again",
+    "next": "Ready",
+    "close": "Done",
+    "cancel": "Cancel",
+    "intro": {
+      "title": "Teach it your room.",
+      "body": "You will lay your phone in two places and turn it a few times. Every step waits for you, so take your time."
+    },
+    "place": {
+      "near": {
+        "title": "Lay your phone {{metres}} m from the Focus Device.",
+        "body": "Tap Ready, let go and step back. Your phone vibrates when it is done."
+      },
+      "far": {
+        "title": "Now lay it {{metres}} m away.",
+        "body": "Keep it in the same room. Tap Ready, let go and step back."
+      },
+      "turn": {
+        "title": "Leave it there and turn it a quarter turn.",
+        "body": "Tap Ready and let go."
+      },
+      "turnAgain": {
+        "title": "Turn it another quarter turn.",
+        "body": "Keep it in the same place. Tap Ready and let go."
+      },
+      "faceDown": {
+        "title": "Last one: face down.",
+        "body": "Tap Ready, then turn your phone face down in the same place. It vibrates when it is done."
+      }
+    },
+    "settling": {
+      "title": "Let go and step back.",
+      "body": "It starts measuring once your phone lies still."
+    },
+    "measuring": {
+      "title": "Measuring.",
+      "body": "Leave your phone where it is."
+    },
+    "done": {
+      "title": "Calibrated.",
+      "body": "Your Focus Device now knows your room. Calibrate again if you move it."
+    },
+    "failed": {
+      "title": "That did not work.",
+      "body": "Nothing was changed."
+    },
+    "why": {
+      "moved": "Your phone or something near it moved. Let us do this step again.",
+      "unsettled": "The signal kept changing. Put your phone down and step back a little further.",
+      "too_close": "It still seems close to the first spot. Check the distance, or move it a little further.",
+      "no_signal": "The Focus Device lost your phone. Move closer and try again.",
+      "not_weaker": "Both places looked the same. Check the two distances."
+    },
+    "disconnected": {
+      "title": "Not connected.",
+      "body": "Move closer to your Focus Device. You can start when it connects."
+    }
   }
 }

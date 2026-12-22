@@ -36,7 +36,13 @@
       "choose": "Elige tu Focus Device.",
       "nonePaired": "Aún no está vinculado con este teléfono. Mantén presionado el botón de tu Focus Device 3 segundos y vincúlalo.",
       "pair": "Vincular en ajustes de Bluetooth",
-      "forget": "Usar otro dispositivo"
+      "forget": "Usar otro dispositivo",
+      "no_range": "Conectado, pero no sabe qué tan cerca estás. Olvídalo en los ajustes de Bluetooth y vincúlalo de nuevo.",
+      "noDistance": "Midiendo la distancia.",
+      "distance": "A unos {{metres}} m.",
+      "blockWithin": "Bloquear a menos de",
+      "blockWithinMetres": "Bloquear a menos de {{metres}} metros",
+      "calibrate": "Calibrar distancia"
     },
     "apps": {
       "title": "Tus apps",
@@ -164,5 +170,66 @@
       "about": "Acerca de ProjectNow"
     },
     "soon": "Pronto"
+  },
+  "calibrate": {
+    "progress": "Paso {{step}} de {{steps}}",
+    "start": "Empezar",
+    "again": "Empezar de nuevo",
+    "next": "Listo",
+    "close": "Terminar",
+    "cancel": "Cancelar",
+    "intro": {
+      "title": "Enséñale tu habitación.",
+      "body": "Vas a dejar el teléfono en dos lugares y girarlo unas veces. Cada paso te espera, así que tómate tu tiempo."
+    },
+    "place": {
+      "near": {
+        "title": "Deja el teléfono a {{metres}} m del Focus Device.",
+        "body": "Toca Listo, suéltalo y aléjate un poco. El teléfono vibra al terminar."
+      },
+      "far": {
+        "title": "Ahora déjalo a {{metres}} m.",
+        "body": "En la misma habitación. Toca Listo, suéltalo y aléjate un poco."
+      },
+      "turn": {
+        "title": "Déjalo ahí y gíralo un cuarto de vuelta.",
+        "body": "Toca Listo y suéltalo."
+      },
+      "turnAgain": {
+        "title": "Gíralo otro cuarto de vuelta.",
+        "body": "En el mismo lugar. Toca Listo y suéltalo."
+      },
+      "faceDown": {
+        "title": "El último: boca abajo.",
+        "body": "Toca Listo y pon el teléfono boca abajo en el mismo lugar. Vibra al terminar."
+      }
+    },
+    "settling": {
+      "title": "Suéltalo y aléjate un poco.",
+      "body": "Empieza a medir cuando el teléfono está quieto."
+    },
+    "measuring": {
+      "title": "Midiendo.",
+      "body": "Deja el teléfono donde está."
+    },
+    "done": {
+      "title": "Calibrado.",
+      "body": "Tu Focus Device ya conoce tu habitación. Calibra de nuevo si lo cambias de lugar."
+    },
+    "failed": {
+      "title": "No funcionó.",
+      "body": "No se cambió nada."
+    },
+    "why": {
+      "moved": "El teléfono o algo cercano se movió. Repitamos este paso.",
+      "unsettled": "La señal no dejó de cambiar. Suelta el teléfono y aléjate un poco más.",
+      "too_close": "Parece que sigue cerca del primer lugar. Revisa la distancia o aléjalo un poco más.",
+      "no_signal": "El Focus Device perdió tu teléfono. Acércate e inténtalo de nuevo.",
+      "not_weaker": "Los dos lugares parecían iguales. Revisa las dos distancias."
+    },
+    "disconnected": {
+      "title": "Sin conexión.",
+      "body": "Acércate a tu Focus Device. Podrás empezar cuando se conecte."
+    }
   }
 }

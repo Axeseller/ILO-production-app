@@ -70,6 +70,7 @@ class BlockerService : AccessibilityService() {
     ContextCompat.registerReceiver(this, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
     store.addListener(onRulesChanged)
     connected = true
+    running = this
     DebugLog.add("Service connected, ${store.rules.apps.size} chosen apps")
     link.start()
     link.follow(store.deviceAddress)
@@ -102,6 +103,7 @@ class BlockerService : AccessibilityService() {
   override fun onDestroy() {
     if (connected) {
       connected = false
+      running = null
       unregisterReceiver(receiver)
       store.removeListener(onRulesChanged)
       handler.removeCallbacks(evaluateTask)
@@ -116,8 +118,8 @@ class BlockerService : AccessibilityService() {
 
   private fun input(): EngineInput {
     val elapsedMs = SystemClock.elapsedRealtime()
-    // Firmware 0.2.0 sends no range, so being connected does not count as near. M4 adds the reading.
-    range.update(store.pretendNear, elapsedMs)
+    // Connected without a reading counts as away.
+    range.update(store.pretendNear || link.reading?.inRange == true, elapsedMs)
     return EngineInput(
       nowMs = System.currentTimeMillis(),
       timeZone = TimeZone.getDefault().id,
@@ -143,7 +145,7 @@ class BlockerService : AccessibilityService() {
     alarm.schedule(decision.nextChangeAtMs)
     handler.removeCallbacks(leaveTask)
     range.remainingMs(SystemClock.elapsedRealtime())?.let { handler.postDelayed(leaveTask, it) }
-    publish(Status(input.inRange, link.state))
+    publish(Status(input.inRange, link.state, link.reading, link.calibration))
   }
 
   private val leaveTask = Runnable { evaluate() }
@@ -162,7 +164,7 @@ class BlockerService : AccessibilityService() {
     !getSystemService(PowerManager::class.java).isInteractive ||
       getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
-  data class Status(val inRange: Boolean, val link: LinkState)
+  data class Status(val inRange: Boolean, val link: LinkState, val reading: RangeReading?, val calibration: CalibrationStep?)
 
   companion object {
     private const val UNLOCK_SETTLE_MS = 500L
@@ -173,6 +175,15 @@ class BlockerService : AccessibilityService() {
     @Volatile
     var status: Status? = null
       private set
+
+    @Volatile
+    private var running: BlockerService? = null
+
+    /** Runs on the service's thread; does nothing while the service is off. */
+    fun withLink(block: (BleLink) -> Unit) {
+      val service = running ?: return
+      service.handler.post { if (service.connected) block(service.link) }
+    }
 
     fun addStatusListener(listener: () -> Unit) = listeners.add(listener)
 

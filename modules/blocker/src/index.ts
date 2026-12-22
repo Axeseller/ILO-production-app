@@ -4,6 +4,8 @@ import type { BlockerState, InstalledApp, PairedDevice, Rules } from './types';
 
 export * from './types';
 
+export type CalibrationCommand = 'start' | 'next' | 'stop';
+
 type BlockerEvents = { onStateChange: () => void };
 
 interface BlockerNativeModule extends InstanceType<typeof NativeModule<BlockerEvents>> {
@@ -14,6 +16,9 @@ interface BlockerNativeModule extends InstanceType<typeof NativeModule<BlockerEv
   getAppIcon(packageName: string): Promise<string | null>;
   listPairedDevices(): Promise<PairedDevice[]>;
   setDeviceAddress(address: string | null): Promise<void>;
+  readRange(): Promise<void>;
+  setBlockDistance(cm: number): Promise<void>;
+  calibrate(command: CalibrationCommand): Promise<void>;
   setPretendNear(value: boolean): Promise<void>;
   getDebugLog(): Promise<string>;
 }
@@ -31,6 +36,12 @@ export const blocker = {
   /** Needs the BLUETOOTH_CONNECT permission; empty without it. */
   listPairedDevices: () => native.listPairedDevices(),
   setDeviceAddress: (address: string | null) => native.setDeviceAddress(address),
+  /** Asks for a fresh distance; it arrives through onStateChange. */
+  readRange: () => native.readRange(),
+  /** 50 to 1000 cm. The Focus Device stores it. */
+  setBlockDistance: (cm: number) => native.setBlockDistance(cm),
+  /** The answer arrives as `calibration` in the state. */
+  calibrate: (command: CalibrationCommand) => native.calibrate(command),
   setPretendNear: (value: boolean) => native.setPretendNear(value),
   getDebugLog: () => native.getDebugLog(),
   onStateChange: (listener: () => void) => native.addListener('onStateChange', listener),

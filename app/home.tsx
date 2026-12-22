@@ -13,10 +13,12 @@ import { blocker, type BlockerState, type PairedDevice } from '@/modules/blocker
 import { colors, spacing } from '@/theme/tokens';
 
 const FOCUS_DEVICE_NAME = 'Focus Device';
+const BLOCK_METRES = [1, 2, 3, 4, 6] as const;
+const LIVE_DISTANCE_MS = 1000;
 
 /** Everything on one screen until the tabs arrive in M5. */
 export default function HomeScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { apps, rules, setMode } = useAppRules();
   const [state, setState] = useState<BlockerState | null>(null);
   const [paired, setPaired] = useState<PairedDevice[] | null>(null);
@@ -60,6 +62,20 @@ export default function HomeScreen() {
     };
   }, [refresh, pairing, lookForPaired]);
 
+  const connected = state?.link === 'connected';
+
+  // Live distance only while this screen is open; blocking itself does not need it.
+  useEffect(() => {
+    if (!connected) return;
+    const timer = setInterval(() => {
+      if (AppState.currentState === 'active') blocker.readRange();
+    }, LIVE_DISTANCE_MS);
+    return () => clearInterval(timer);
+  }, [connected]);
+
+  const metres = (cm: number) =>
+    (cm / 100).toLocaleString(i18n.language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
   const findDevice = async () => {
     const answer = await PermissionsAndroid.request('android.permission.BLUETOOTH_CONNECT');
     if (answer === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) return Linking.openSettings();
@@ -93,6 +109,32 @@ export default function HomeScreen() {
       <View style={styles.group}>
         <Text variant="h3">{t('home.device.title')}</Text>
         <Text variant="body">{t(`home.device.${link}`)}</Text>
+        {connected && (
+          <>
+            <Text variant="body">
+              {state.distanceCm === null
+                ? t('home.device.noDistance')
+                : t('home.device.distance', { metres: metres(state.distanceCm) })}
+            </Text>
+            <Text variant="label">{t('home.device.blockWithin')}</Text>
+            <View style={styles.options}>
+              {BLOCK_METRES.map((value) => (
+                <Button
+                  key={value}
+                  variant="toggle"
+                  pressed={state.blockCm === value * 100}
+                  accessibilityLabel={t('home.device.blockWithinMetres', { metres: value })}
+                  onPress={() => blocker.setBlockDistance(value * 100)}
+                >
+                  {`${value} m`}
+                </Button>
+              ))}
+            </View>
+            <Button variant="toggle" onPress={() => router.push('/calibrate')}>
+              {t('home.device.calibrate')}
+            </Button>
+          </>
+        )}
         {paired && (
           <>
             <Text variant="body">{t(paired.length ? 'home.device.choose' : 'home.device.nonePaired')}</Text>
@@ -162,5 +204,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { gap: spacing[12], paddingHorizontal: spacing[5], paddingVertical: spacing[16] },
   group: { gap: spacing[3] },
+  options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
   start: { alignSelf: 'flex-start' },
 });

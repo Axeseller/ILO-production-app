@@ -36,7 +36,18 @@ export interface PairedDevice {
   name: string;
 }
 
-export type LinkState = 'not_chosen' | 'no_permission' | 'bluetooth_off' | 'not_paired' | 'searching' | 'connected';
+export type LinkState = 'not_chosen' | 'no_permission' | 'bluetooth_off' | 'not_paired' | 'searching' | 'no_range' | 'connected';
+
+/** A guided calibration on the Focus Device. It waits in `ready` until `calibrate('next')`. */
+export interface CalibrationStep {
+  state: 'ready' | 'settling' | 'measuring' | 'done' | 'failed';
+  /** 1 near spot, 2 far spot, 3 and 4 a quarter turn, 5 face down. */
+  step: number;
+  steps: number;
+  distanceCm: number;
+  /** Why the step is asked for again, or why it failed. */
+  why: 'none' | 'moved' | 'unsettled' | 'too_close' | 'no_signal' | 'not_weaker';
+}
 
 export interface BlockerState {
   /** Turned on in system accessibility settings. */
@@ -47,6 +58,12 @@ export interface BlockerState {
   inRange: boolean;
   /** Null while the service is not running. */
   link: LinkState | null;
+  /** Measured by the Focus Device. Null without a fresh signal. */
+  distanceCm: number | null;
+  /** Blocking distance stored on the Focus Device. Null until it has reported. */
+  blockCm: number | null;
+  /** Null unless a calibration was started from this app. */
+  calibration: CalibrationStep | null;
   /** The chosen Focus Device. */
   deviceAddress: string | null;
   /** Test switch: count as near whatever the Focus Device says. */
