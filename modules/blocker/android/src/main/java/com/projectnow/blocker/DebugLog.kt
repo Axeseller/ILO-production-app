@@ -13,7 +13,8 @@ object DebugLog {
 
   @Synchronized
   fun add(message: String, error: Throwable? = null) {
-    if (error == null) Log.i(TAG, message) else Log.e(TAG, message, error)
+    // Android leaves out the trace of a failed name lookup, so the reason goes into the line itself.
+    if (error == null) Log.i(TAG, message) else Log.e(TAG, "$message ($error)", error)
     val time = SimpleDateFormat("HH:mm:ss.SSS", Locale.ROOT).format(Date())
     if (lines.size == MAX_LINES) lines.removeFirst()
     lines.addLast("$time $message${error?.let { " ($it)" }.orEmpty()}")

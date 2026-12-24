@@ -93,6 +93,8 @@ export interface DnsStatus {
   inSync: boolean;
   /** Where Android's Private DNS points. Null while the service is off. */
   privateDns: 'off' | 'other' | 'ours' | null;
+  /** This app goes through a VPN, which can keep it from reaching the server. */
+  vpn: boolean;
 }
 
 export type DnsConnectResult = 'ok' | 'wrong_code' | 'too_many' | 'unreachable';

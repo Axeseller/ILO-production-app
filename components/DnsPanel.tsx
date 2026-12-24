@@ -114,6 +114,7 @@ function Connected({ dns, refresh, onDisconnected }: ConnectedProps) {
       )}
       {dns.privateDns === 'ours' && dns.inSync && <Text variant="body">{t('dns.inSync')}</Text>}
       {dns.privateDns !== null && !dns.inSync && <Text variant="body">{t('dns.outOfSync')}</Text>}
+      {dns.vpn && !dns.inSync && <Text variant="body">{t('dns.vpn')}</Text>}
       {failed && (
         <Text variant="body" accessibilityLiveRegion="polite">
           {t('dns.disconnectFailed')}

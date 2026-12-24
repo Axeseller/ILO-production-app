@@ -81,7 +81,8 @@
     "outOfSync": "DNS is out of sync. Your apps are still blocked, and we keep trying.",
     "disconnect": "Turn off website blocking",
     "disconnectFailed": "The server could not be reached, so it is still on. Try again.",
-    "disconnected": "Also set Private DNS back to Automatic."
+    "disconnected": "Also set Private DNS back to Automatic.",
+    "vpn": "A VPN is on, and Private DNS may not work through it. In your VPN app, exclude ProjectNow and your browsers, or turn the VPN off."
   },
   "test": {
     "near": "Counted as near.",

@@ -57,7 +57,12 @@ class BlockerModule : Module() {
         },
         "dns" to store.dns?.let {
           val status = BlockerService.status?.dns
-          mapOf("hostname" to it.hostname, "inSync" to (status?.inSync ?: false), "privateDns" to status?.privateDns?.id)
+          mapOf(
+            "hostname" to it.hostname,
+            "inSync" to (status?.inSync ?: false),
+            "privateDns" to status?.privateDns?.id,
+            "vpn" to (status?.vpn ?: false),
+          )
         },
         "passes" to BlockerService.status?.passes.orEmpty().map {
           mapOf("packageName" to it.packageName, "endsAtMs" to it.endsAtMs.toDouble())

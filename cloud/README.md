@@ -22,6 +22,10 @@ From this folder, with `npm install` done:
 4. Put the `https://….workers.dev` address into `extra.dnsServer` in `../app.json` and build the app.
 5. In the app: Settings, Websites. Enter the code, then follow the Private DNS step.
 
+A VPN on the phone, such as Tailscale, can break Private DNS for every app inside it. Exclude ProjectNow
+and the browsers in the VPN app. If ProjectNow is inside, it cannot report, and websites stay as they
+were until the times below run out.
+
 ## API
 
 | Request | Body | Answer |

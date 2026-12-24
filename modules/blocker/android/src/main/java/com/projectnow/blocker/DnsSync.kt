@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.LinkProperties
 import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Handler
 import android.os.SystemClock
@@ -17,15 +18,17 @@ enum class PrivateDns(val id: String) { OFF("off"), OTHER("other"), OURS("ours")
  * without a connection to the server nothing here runs. Main thread only.
  */
 class DnsSync(context: Context, private val handler: Handler, private val store: RulesStore, private val onChange: () -> Unit) {
-  data class Status(val inSync: Boolean, val privateDns: PrivateDns)
+  /** [vpn]: this app's traffic goes through a VPN, where Private DNS often does not work. */
+  data class Status(val inSync: Boolean, val privateDns: PrivateDns, val vpn: Boolean)
 
   /** Null while not connected to a server. */
   val status: Status?
-    get() = store.dns?.let { Status(inSync, privateDns(it)) }
+    get() = store.dns?.let { Status(inSync, privateDns(it), vpn) }
 
   private val connectivity = context.getSystemService(ConnectivityManager::class.java)
   private val network = Executors.newSingleThreadExecutor()
   private var links: LinkProperties? = null
+  private var vpn = false
   private var wanted: DnsReport? = null
   private var sent: DnsReport? = null
   private var sentTo: DnsConnection? = null
@@ -53,9 +56,21 @@ class DnsSync(context: Context, private val handler: Handler, private val store:
       }
     }
 
+    override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+      val next = capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+      handler.post {
+        // Also called for every change in signal strength.
+        if (stopped || next == vpn) return@post
+        vpn = next
+        if (!inSync) sendSoon()
+        onChange()
+      }
+    }
+
     override fun onLost(network: Network) {
       handler.post {
         links = null
+        vpn = false
         if (!stopped) onChange()
       }
     }

@@ -81,7 +81,8 @@
     "outOfSync": "El DNS no está sincronizado. Tus apps siguen bloqueadas y lo seguimos intentando.",
     "disconnect": "Desactivar el bloqueo de sitios web",
     "disconnectFailed": "No se pudo contactar al servidor, así que sigue activado. Inténtalo de nuevo.",
-    "disconnected": "Regresa también el DNS privado a Automático."
+    "disconnected": "Regresa también el DNS privado a Automático.",
+    "vpn": "Hay una VPN activa y el DNS privado puede no funcionar a través de ella. En tu app de VPN, excluye ProjectNow y tus navegadores, o apaga la VPN."
   },
   "test": {
     "near": "Cuenta como cerca.",
