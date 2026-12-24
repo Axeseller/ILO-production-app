@@ -7,6 +7,7 @@ group = 'com.projectnow'
 version = '0.1.0'
 
 def policyCases = file('../../../shared/policy-cases.json')
+def dnsServices = file('../../../shared/dns')
 
 android {
   namespace 'com.projectnow.blocker'
@@ -14,10 +15,14 @@ android {
     versionCode 1
     versionName '0.1.0'
   }
+  // services.json, shared with cloud/.
+  sourceSets.main.assets.srcDir dnsServices
   testOptions {
     unitTests.all {
       inputs.file(policyCases)
+      inputs.dir(dnsServices)
       systemProperty 'policyCases', policyCases.absolutePath
+      systemProperty 'dnsServices', new File(dnsServices, 'services.json').absolutePath
     }
   }
 }

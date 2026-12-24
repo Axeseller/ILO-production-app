@@ -60,6 +60,29 @@
     "calibrate": "Calibrate distance",
     "open": "Focus Device settings"
   },
+  "dns": {
+    "title": "Websites",
+    "body": "Close the websites of your apps too, in any browser. It works through DNS, so it can take a moment to follow.",
+    "privacy": "Our server learns which of these services you block, your schedule hours, and when you are near your Focus Device. Never your other apps.",
+    "code": "Setup code",
+    "connect": "Connect",
+    "failed": {
+      "wrong_code": "That code is not right.",
+      "too_many": "Too many tries. Wait an hour, then try again.",
+      "unreachable": "The server could not be reached. Check your connection and try again."
+    },
+    "enter": "One step left. In your network settings, open Private DNS, choose the provider hostname option and enter this:",
+    "other": "Private DNS points somewhere else. Change it to this:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "open": "Open network settings",
+    "serviceOff": "Turn on accessibility to close websites.",
+    "inSync": "On. Websites close together with your apps.",
+    "outOfSync": "DNS is out of sync. Your apps are still blocked, and we keep trying.",
+    "disconnect": "Turn off website blocking",
+    "disconnectFailed": "The server could not be reached, so it is still on. Try again.",
+    "disconnected": "Also set Private DNS back to Automatic."
+  },
   "test": {
     "near": "Counted as near.",
     "away": "Counted as away.",
@@ -118,7 +141,8 @@
       "productivity": "Productivity",
       "other": "Other"
     },
-    "empty": "Nothing is blocked yet."
+    "empty": "Nothing is blocked yet.",
+    "appOnly": "App only. Its website stays open."
   },
   "schedules": {
     "title": "Hours without the feed.",

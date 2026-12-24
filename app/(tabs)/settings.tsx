@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/Button';
+import { DnsPanel, dnsServer } from '@/components/DnsPanel';
 import { FocusDevicePanel } from '@/components/FocusDevicePanel';
 import { Hairline } from '@/components/Hairline';
 import { Screen } from '@/components/Screen';
@@ -36,6 +37,13 @@ export default function SettingsScreen() {
         <View style={styles.group}>
           <Text variant="h3">{t('device.title')}</Text>
           <FocusDevicePanel state={state} refresh={refresh} />
+        </View>
+      )}
+
+      {state && (dnsServer || state.dns) && (
+        <View style={styles.group}>
+          <Text variant="h3">{t('dns.title')}</Text>
+          <DnsPanel dns={state.dns} refresh={refresh} />
         </View>
       )}
 

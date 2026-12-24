@@ -29,6 +29,8 @@ export interface InstalledApp {
   packageName: string;
   label: string;
   category: AppCategory;
+  /** Its website can be blocked too. */
+  hasWebsite: boolean;
 }
 
 export interface PairedDevice {
@@ -72,6 +74,8 @@ export interface BlockerState {
   pretendNear: boolean;
   /** What closes every chosen app right now. Null without chosen apps or while the service is off. */
   lock: LockStatus | null;
+  /** Website blocking. Null unless connected. */
+  dns: DnsStatus | null;
   /** Apps opened for 15 minutes. */
   passes: { packageName: string; endsAtMs: number }[];
 }
@@ -81,6 +85,17 @@ export interface LockStatus {
   /** When a schedule next starts, or ends if one is on. Null near the Focus Device or when none will. */
   nextChangeAtMs: number | null;
 }
+
+export interface DnsStatus {
+  /** Goes into Android's Private DNS setting. */
+  hostname: string;
+  /** The server has the current rules and NextDNS follows them. */
+  inSync: boolean;
+  /** Where Android's Private DNS points. Null while the service is off. */
+  privateDns: 'off' | 'other' | 'ours' | null;
+}
+
+export type DnsConnectResult = 'ok' | 'wrong_code' | 'too_many' | 'unreachable';
 
 export interface Preferences {
   /** Null follows the phone. */

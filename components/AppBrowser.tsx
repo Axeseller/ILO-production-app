@@ -8,6 +8,7 @@ import { Hairline } from './Hairline';
 import { SearchField } from './SearchField';
 import { Text } from './Text';
 import { useAppRules } from '@/hooks/useAppRules';
+import { useBlockerState } from '@/hooks/useBlockerState';
 import { appCategories, type AppCategory } from '@/modules/blocker/src';
 import { spacing } from '@/theme/tokens';
 
@@ -25,6 +26,7 @@ interface AppBrowserProps {
 export function AppBrowser({ header, initialFilter }: AppBrowserProps) {
   const { t } = useTranslation();
   const { apps, modeOf, setMode } = useAppRules();
+  const websites = !!useBlockerState().state?.dns;
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>(initialFilter);
 
@@ -76,7 +78,12 @@ export function AppBrowser({ header, initialFilter }: AppBrowserProps) {
         ) : undefined
       }
       renderItem={({ item }) => (
-        <AppRuleRow app={item} mode={modeOf(item.packageName)} onChange={(mode) => setMode(item.packageName, mode)} />
+        <AppRuleRow
+          app={item}
+          mode={modeOf(item.packageName)}
+          appOnly={websites && !item.hasWebsite}
+          onChange={(mode) => setMode(item.packageName, mode)}
+        />
       )}
     />
   );

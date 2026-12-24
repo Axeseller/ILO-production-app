@@ -60,6 +60,29 @@
     "calibrate": "Calibrar distancia",
     "open": "Ajustes del Focus Device"
   },
+  "dns": {
+    "title": "Sitios web",
+    "body": "Cierra también los sitios web de tus apps, en cualquier navegador. Funciona por DNS, así que puede tardar un momento.",
+    "privacy": "Nuestro servidor sabe cuáles de estos servicios bloqueas, las horas de tus horarios y cuándo estás cerca de tu Focus Device. Nunca tus otras apps.",
+    "code": "Código de configuración",
+    "connect": "Conectar",
+    "failed": {
+      "wrong_code": "Ese código no es correcto.",
+      "too_many": "Demasiados intentos. Espera una hora e inténtalo de nuevo.",
+      "unreachable": "No se pudo contactar al servidor. Revisa tu conexión e inténtalo de nuevo."
+    },
+    "enter": "Falta un paso. En los ajustes de red, abre DNS privado, elige la opción de nombre de host del proveedor y escribe esto:",
+    "other": "El DNS privado apunta a otro lugar. Cámbialo por esto:",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "open": "Abrir ajustes de red",
+    "serviceOff": "Activa la accesibilidad para cerrar sitios web.",
+    "inSync": "Activado. Los sitios web se cierran junto con tus apps.",
+    "outOfSync": "El DNS no está sincronizado. Tus apps siguen bloqueadas y lo seguimos intentando.",
+    "disconnect": "Desactivar el bloqueo de sitios web",
+    "disconnectFailed": "No se pudo contactar al servidor, así que sigue activado. Inténtalo de nuevo.",
+    "disconnected": "Regresa también el DNS privado a Automático."
+  },
   "test": {
     "near": "Cuenta como cerca.",
     "away": "Cuenta como lejos.",
@@ -118,7 +141,8 @@
       "productivity": "Productividad",
       "other": "Otras"
     },
-    "empty": "Aún no hay nada bloqueado."
+    "empty": "Aún no hay nada bloqueado.",
+    "appOnly": "Solo la app. Su sitio web sigue abierto."
   },
   "schedules": {
     "title": "Horas sin feed.",

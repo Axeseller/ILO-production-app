@@ -1,6 +1,8 @@
 package com.projectnow.blocker
 
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
 import android.security.advancedprotection.AdvancedProtectionManager
@@ -53,10 +55,32 @@ class BlockerModule : Module() {
             "nextChangeAtMs" to it.nextChangeAtMs?.toDouble(),
           )
         },
+        "dns" to store.dns?.let {
+          val status = BlockerService.status?.dns
+          mapOf("hostname" to it.hostname, "inSync" to (status?.inSync ?: false), "privateDns" to status?.privateDns?.id)
+        },
         "passes" to BlockerService.status?.passes.orEmpty().map {
           mapOf("packageName" to it.packageName, "endsAtMs" to it.endsAtMs.toDouble())
         },
       )
+    }
+
+    // "ok", or why not: wrong_code, too_many, unreachable.
+    AsyncFunction("connectDns") { server: String, code: String ->
+      when (val result = DnsServer.connect(server, code)) {
+        is DnsServer.Connected.Ok -> "ok".also { store.setDns(result.connection) }
+        is DnsServer.Connected.Failed -> result.reason
+      }
+    }
+    // False when the server could not lift the block. The phone then stays connected, to try again.
+    AsyncFunction("disconnectDns") {
+      val gone = store.dns?.let { DnsServer.disconnect(it) }
+      val done = gone == null || gone == DnsServer.Outcome.IN_SYNC || gone == DnsServer.Outcome.REJECTED
+      if (done) store.setDns(null)
+      done
+    }
+    AsyncFunction("copyText") { text: String ->
+      context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("ProjectNow", text))
     }
 
     // Synchronous, so the first frame already has the right language and screen.
@@ -72,8 +96,9 @@ class BlockerModule : Module() {
     AsyncFunction("setRules") { json: String -> store.setRules(PolicyJson.rules(JSONObject(json))) }
 
     AsyncFunction("listLaunchableApps") {
+      val websites = WebsiteServices.get(context)
       AppCatalog.launchable(context).map {
-        mapOf("packageName" to it.packageName, "label" to it.label, "category" to it.category)
+        mapOf("packageName" to it.packageName, "label" to it.label, "category" to it.category, "hasWebsite" to (websites[it.packageName] != null))
       }
     }
     AsyncFunction("getAppIcon") { packageName: String -> AppCatalog.icon(context, packageName) }

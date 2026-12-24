@@ -11,6 +11,8 @@ interface AppRuleRowProps {
   app: InstalledApp;
   /** Undefined when the app is not blocked. */
   mode: BlockMode | undefined;
+  /** Website blocking is on, but cannot cover this app's website. */
+  appOnly: boolean;
   onChange: (mode: BlockMode | undefined) => void;
 }
 
@@ -37,7 +39,7 @@ function useAppIcon(packageName: string) {
 }
 
 /** One app: a Block button, or its mode once it is blocked. */
-export function AppRuleRow({ app, mode, onChange }: AppRuleRowProps) {
+export function AppRuleRow({ app, mode, appOnly, onChange }: AppRuleRowProps) {
   const { t } = useTranslation();
   const icon = useAppIcon(app.packageName);
   const named = (action: string) => `${app.label}: ${action}`;
@@ -55,6 +57,7 @@ export function AppRuleRow({ app, mode, onChange }: AppRuleRowProps) {
           </Button>
         )}
       </View>
+      {mode && appOnly && <Text variant="caption">{t('apps.appOnly')}</Text>}
       {mode && (
         <View style={styles.options}>
           {(['near', 'always'] as const).map((option) => (

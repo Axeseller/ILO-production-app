@@ -38,6 +38,23 @@ class RulesStore private constructor(context: Context) {
   var setupDone: Boolean = prefs.getBoolean("setupDone", false)
     private set
 
+  /** The DNS server that blocks websites. Null unless the person connected one. */
+  @Volatile
+  var dns: DnsConnection? = prefs.getString("dnsToken", null)?.let { token ->
+    DnsConnection(prefs.getString("dnsServer", null)!!, token, prefs.getString("dnsHostname", null)!!)
+  }
+    private set
+
+  fun setDns(next: DnsConnection?) {
+    dns = next
+    prefs.edit()
+      .putString("dnsServer", next?.server)
+      .putString("dnsToken", next?.token)
+      .putString("dnsHostname", next?.hostname)
+      .apply()
+    notifyChanged()
+  }
+
   fun setLanguage(next: String) {
     language = next
     prefs.edit().putString("language", next).apply()

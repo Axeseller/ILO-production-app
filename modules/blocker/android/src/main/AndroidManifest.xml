@@ -3,6 +3,10 @@
   <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
   <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+  <!-- Website blocking, only once the person connects it: reports to our DNS server, reads the Private DNS setting. -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
   <!-- Lets setup explain why Android keeps turning the service off. -->
   <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE" />
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import policyCases from '../../shared/policy-cases.json' with { type: 'json' };
 import { decide, survivingPasses } from '../src/policy.ts';
 import type { AppRule, EngineInput, Schedule } from '../src/types.ts';
 
@@ -23,9 +23,7 @@ interface PolicyCase {
   };
 }
 
-const { cases } = JSON.parse(readFileSync(new URL('../../shared/policy-cases.json', import.meta.url), 'utf8')) as {
-  cases: PolicyCase[];
-};
+const cases = policyCases.cases as PolicyCase[];
 const epoch = (iso: string | null) => (iso === null ? null : Date.parse(iso));
 
 for (const c of cases) {

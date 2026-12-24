@@ -1,6 +1,6 @@
 import { requireNativeModule, type NativeModule } from 'expo';
 
-import type { BlockerState, InstalledApp, PairedDevice, Preferences, Rules } from './types';
+import type { BlockerState, DnsConnectResult, InstalledApp, PairedDevice, Preferences, Rules } from './types';
 
 export * from './types';
 
@@ -23,6 +23,9 @@ interface BlockerNativeModule extends InstanceType<typeof NativeModule<BlockerEv
   setBlockDistance(cm: number): Promise<void>;
   calibrate(command: CalibrationCommand): Promise<void>;
   setPretendNear(value: boolean): Promise<void>;
+  connectDns(server: string, code: string): Promise<DnsConnectResult>;
+  disconnectDns(): Promise<boolean>;
+  copyText(text: string): Promise<void>;
   getDebugLog(): Promise<string>;
 }
 
@@ -51,5 +54,9 @@ export const blocker = {
   calibrate: (command: CalibrationCommand) => native.calibrate(command),
   setPretendNear: (value: boolean) => native.setPretendNear(value),
   getDebugLog: () => native.getDebugLog(),
+  connectDns: (server: string, code: string) => native.connectDns(server, code),
+  /** False when the block could not be lifted; the phone then stays connected. */
+  disconnectDns: () => native.disconnectDns(),
+  copyText: (text: string) => native.copyText(text),
   onStateChange: (listener: () => void) => native.addListener('onStateChange', listener),
 };

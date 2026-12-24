@@ -36,6 +36,7 @@ class BlockerService : AccessibilityService() {
   private lateinit var overlay: BlockOverlay
   private lateinit var alarm: AlarmScheduler
   private lateinit var link: BleLink
+  private lateinit var dns: DnsSync
   private var ownActivity: String? = null
   private var currentPackage: String? = null
   private var connected = false
@@ -59,6 +60,7 @@ class BlockerService : AccessibilityService() {
     overlay = BlockOverlay(this, { store.language }, ::openPass) { performGlobalAction(GLOBAL_ACTION_HOME) }
     alarm = AlarmScheduler(this, handler, ::evaluate)
     link = BleLink(this, handler, ::evaluate)
+    dns = DnsSync(this, handler, store, ::evaluate)
     ownActivity = packageManager.getLaunchIntentForPackage(packageName)?.component?.className
     val filter = IntentFilter().apply {
       addAction(Intent.ACTION_SCREEN_OFF)
@@ -73,6 +75,7 @@ class BlockerService : AccessibilityService() {
     running = this
     DebugLog.add("Service connected, ${store.rules.apps.size} chosen apps")
     link.start()
+    dns.start()
     link.follow(store.deviceAddress)
     evaluate()
   }
@@ -109,6 +112,7 @@ class BlockerService : AccessibilityService() {
       handler.removeCallbacks(evaluateTask)
       alarm.schedule(null)
       link.stop()
+      dns.stop()
       overlay.hide()
       DebugLog.add("Service stopped")
       publish(null)
@@ -147,7 +151,8 @@ class BlockerService : AccessibilityService() {
     alarm.schedule((store.passes.map { it.endsAtMs } + listOfNotNull(decision.nextChangeAtMs, lock?.nextChangeAtMs)).minOrNull())
     handler.removeCallbacks(leaveTask)
     range.remainingMs(SystemClock.elapsedRealtime())?.let { handler.postDelayed(leaveTask, it) }
-    publish(Status(input.inRange, link.state, link.reading, link.calibration, lock, store.passes))
+    dns.update(DnsReport.of(input, WebsiteServices.get(this)))
+    publish(Status(input.inRange, link.state, link.reading, link.calibration, lock, store.passes, dns.status))
   }
 
   /** What holds every chosen app right now, whichever app is open. Null when no app is chosen. */
@@ -178,6 +183,7 @@ class BlockerService : AccessibilityService() {
     val calibration: CalibrationStep?,
     val lock: Decision?,
     val passes: List<Pass>,
+    val dns: DnsSync.Status?,
   )
 
   companion object {
