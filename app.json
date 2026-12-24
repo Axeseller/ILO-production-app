@@ -37,7 +37,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "dnsServer": null
+      "dnsServer": "https://projectnow-dns.axelmeinersv.workers.dev"
     }
   }
 }
