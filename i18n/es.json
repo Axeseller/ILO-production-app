@@ -15,7 +15,7 @@
     "finish": "Terminar",
     "service": {
       "title": "Deja que cubra tus apps.",
-      "body": "ProjectNow usa un servicio de accesibilidad para ver qué app está abierta y cubrir las que elijas. Solo lee el nombre de la app, nunca lo que hay dentro.",
+      "body": "ProjectNow usa un servicio de accesibilidad para ver qué app está abierta y cubrir las que elijas. En Vanadium y Firefox también lee la barra de direcciones, para cubrir sus sitios web. Nada más de tu pantalla.",
       "how": "En la siguiente pantalla, elige ProjectNow y actívalo. Luego vuelve aquí.",
       "done": "Está activado. Puedes continuar.",
       "greyed": "¿Aparece en gris?",
@@ -60,9 +60,13 @@
     "calibrate": "Calibrar distancia",
     "open": "Ajustes del Focus Device"
   },
-  "dns": {
+  "websites": {
     "title": "Sitios web",
-    "body": "Cierra también los sitios web de tus apps, en cualquier navegador. Funciona por DNS, así que puede tardar un momento.",
+    "body": "Los sitios web de tus apps bloqueadas también se cierran, en Vanadium y Firefox. Solo leemos la barra de direcciones y las direcciones nunca salen de tu teléfono."
+  },
+  "dns": {
+    "title": "Extra: otros navegadores, por DNS",
+    "body": "Cierra sitios web en todos los navegadores mientras un horario o tu Focus Device está activo. Es lento: puede tardar hasta 5 minutos en cerrar y en volver a abrir, y las apps pueden quedarse vacías ese tiempo.",
     "privacy": "Nuestro servidor sabe cuáles de estos servicios bloqueas, las horas de tus horarios y cuándo estás cerca de tu Focus Device. Nunca tus otras apps.",
     "code": "Código de configuración",
     "connect": "Conectar",
@@ -77,12 +81,13 @@
     "copied": "Copiado",
     "open": "Abrir ajustes de red",
     "serviceOff": "Activa la accesibilidad para cerrar sitios web.",
-    "inSync": "Activado. Los sitios web se cierran junto con tus apps.",
-    "outOfSync": "El DNS no está sincronizado. Tus apps siguen bloqueadas y lo seguimos intentando.",
-    "disconnect": "Desactivar el bloqueo de sitios web",
+    "inSync": "Activado. Puede tardar hasta 5 minutos en seguirte.",
+    "outOfSync": "El DNS no está sincronizado y lo seguimos intentando. Tus apps, Vanadium y Firefox no dependen de él.",
+    "disconnect": "Desactivar el bloqueo por DNS",
     "disconnectFailed": "No se pudo contactar al servidor, así que sigue activado. Inténtalo de nuevo.",
     "disconnected": "Regresa también el DNS privado a Automático.",
-    "vpn": "Hay una VPN activa y el DNS privado puede no funcionar a través de ella. En tu app de VPN, excluye ProjectNow y tus navegadores, o apaga la VPN."
+    "vpn": "Hay una VPN activa y el DNS privado puede no funcionar a través de ella. En tu app de VPN, excluye ProjectNow y tus navegadores, o apaga la VPN.",
+    "on": "Extra: DNS activado"
   },
   "test": {
     "near": "Cuenta como cerca.",

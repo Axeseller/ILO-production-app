@@ -29,8 +29,8 @@ data class DnsReport(
     .put("inRange", inRange)
 
   companion object {
-    fun of(input: EngineInput, websites: WebsiteServices) = DnsReport(
-      services = input.rules.apps.mapNotNull { websites[it.packageName] }.distinct().sorted(),
+    fun of(input: EngineInput, websites: Websites) = DnsReport(
+      services = input.rules.apps.mapNotNull { websites.service(it.packageName) }.distinct().sorted(),
       schedules = input.rules.schedules.filter { it.enabled }.map { Window(it.days.sorted(), it.startMin, it.endMin) },
       timeZone = input.timeZone,
       inRange = input.inRange,

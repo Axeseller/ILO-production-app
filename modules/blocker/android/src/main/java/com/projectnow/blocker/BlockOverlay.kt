@@ -6,8 +6,10 @@ import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.os.Build
 import android.text.format.DateUtils
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import android.widget.TextView
@@ -26,22 +28,29 @@ class BlockOverlay(
   private var context: Context = service
   private var view: View? = null
   private var shown: Pair<String, Decision>? = null
+  private var uncovered: Bar? = null
 
-  fun show(packageName: String, decision: Decision) {
-    if (shown == packageName to decision) return
+  val visible get() = view != null
+
+  /** [keepFree]: a browser's toolbar. Only the page beside it is covered. */
+  fun show(packageName: String, decision: Decision, keepFree: Bar? = null) {
+    if (shown == packageName to decision && uncovered == keepFree) return
     val screen = view ?: inflate()
     bind(screen, packageName, decision)
     if (view == null) {
       try {
-        windows.addView(screen, layoutParams())
+        windows.addView(screen, layoutParams(keepFree))
       } catch (error: WindowManager.BadTokenException) {
         DebugLog.add("Overlay could not be shown", error)
         return
       }
       view = screen
+    } else if (uncovered != keepFree) {
+      windows.updateViewLayout(screen, layoutParams(keepFree))
     }
+    uncovered = keepFree
     shown = packageName to decision
-    DebugLog.add("Overlay on: $packageName ${decision.verdict.id} ${decision.reason.id}")
+    DebugLog.add("Overlay on: $packageName ${decision.verdict.id} ${decision.reason.id}${if (keepFree == null) "" else " (website)"}")
   }
 
   fun hide() {
@@ -49,6 +58,7 @@ class BlockOverlay(
     windows.removeViewImmediate(screen)
     view = null
     shown = null
+    uncovered = null
     DebugLog.add("Overlay off")
   }
 
@@ -107,7 +117,7 @@ class BlockOverlay(
   private fun visibleIf(visible: Boolean) = if (visible) View.VISIBLE else View.GONE
 
   /** Covers the status bar but not the navigation bar, so Home and Back always work. */
-  private fun layoutParams() = LayoutParams(
+  private fun layoutParams(keepFree: Bar?) = LayoutParams(
     LayoutParams.MATCH_PARENT,
     LayoutParams.MATCH_PARENT,
     LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
@@ -118,5 +128,23 @@ class BlockOverlay(
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
       layoutInDisplayCutoutMode = LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
     }
+    if (keepFree != null) besides(keepFree)
+  }
+
+  private fun LayoutParams.besides(bar: Bar) {
+    val screenBottom: Int
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      // The height is worked out here, so the system must not move the window for its bars as well.
+      fitInsetsTypes = 0
+      val metrics = windows.maximumWindowMetrics
+      val navigation = metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars())
+      screenBottom = metrics.bounds.bottom - navigation.bottom
+    } else {
+      screenBottom = service.resources.displayMetrics.heightPixels
+    }
+    gravity = Gravity.TOP or Gravity.START
+    val barAtBottom = bar.top + bar.bottom > screenBottom
+    y = if (barAtBottom) 0 else bar.bottom
+    height = (if (barAtBottom) bar.top else screenBottom) - y
   }
 }

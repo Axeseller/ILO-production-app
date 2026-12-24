@@ -7,13 +7,24 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class DnsReportTest {
-  private val websites = WebsiteServices(JSONObject(File(System.getProperty("dnsServices")!!).readText()))
+  private val websites = File(System.getProperty("dnsServices")!!).let { folder ->
+    Websites(JSONObject(File(folder, "services.json").readText()), JSONObject(File(folder, "domains.json").readText()))
+  }
 
   @Test
   fun `apps map to services, and WhatsApp never does`() {
-    assertEquals("instagram", websites["com.instagram.android"])
-    assertNull(websites["com.whatsapp"])
-    assertNull(websites["com.whatsapp.w4b"])
+    assertEquals("instagram", websites.service("com.instagram.android"))
+    assertNull(websites.service("com.whatsapp"))
+    assertNull(websites.service("com.whatsapp.w4b"))
+  }
+
+  @Test
+  fun `websites belong to their apps`() {
+    assertEquals(listOf("com.twitter.android", "com.twitter.android.lite"), websites.packages("mobile.x.com"))
+    assertEquals(websites.packages("youtu.be"), websites.packages("m.youtube.com"))
+    listOf("netflix.com.example.org", "notyoutube.com", "web.whatsapp.com", "com").forEach {
+      assertEquals(it, emptyList<String>(), websites.packages(it))
+    }
   }
 
   @Test

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="blocker_service_description">Ve qué app está en pantalla para que ProjectNow cubra las apps que elijas. Solo lee el nombre de la app, nunca lo que hay dentro. Nunca envía tu lista de apps a ningún lado.</string>
+  <string name="blocker_service_description">Ve qué app está en pantalla para que ProjectNow cubra las apps que elijas. En Vanadium y Firefox también lee la barra de direcciones, para cubrir los sitios web de esas apps. No lee nada más en pantalla y nunca guarda ni envía direcciones.</string>
   <string name="block_title_locked">%1$s puede esperar.</string>
   <string name="block_title_gated">¿Abrir %1$s?</string>
   <string name="block_reason_device">Estás cerca de tu Focus Device.</string>

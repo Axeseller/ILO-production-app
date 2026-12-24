@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- isAccessibilityTool is left at its default, false: this service is not an accessibility tool. -->
+<!-- Window content is for the address bar of known browsers only: see BrowserWatch. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-  android:accessibilityEventTypes="typeWindowStateChanged"
+  android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
   android:accessibilityFeedbackType="feedbackGeneric"
-  android:canRetrieveWindowContent="false"
+  android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+  android:canRetrieveWindowContent="true"
   android:description="@string/blocker_service_description"
   android:notificationTimeout="0" />

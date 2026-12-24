@@ -15,7 +15,7 @@
     "finish": "Finish",
     "service": {
       "title": "Let it cover your apps.",
-      "body": "ProjectNow uses an accessibility service to see which app is open and cover the ones you choose. It reads the app name only, never what is inside.",
+      "body": "ProjectNow uses an accessibility service to see which app is open and cover the ones you choose. In Vanadium and Firefox it also reads the address bar, to cover their websites. Nothing else on your screen.",
       "how": "In the next screen, choose ProjectNow and turn it on. Then come back.",
       "done": "It is on. You can continue.",
       "greyed": "Is it greyed out?",
@@ -60,9 +60,13 @@
     "calibrate": "Calibrate distance",
     "open": "Focus Device settings"
   },
-  "dns": {
+  "websites": {
     "title": "Websites",
-    "body": "Close the websites of your apps too, in any browser. It works through DNS, so it can take a moment to follow.",
+    "body": "The websites of your blocked apps close too, in Vanadium and Firefox. We read only the address bar, and addresses never leave your phone."
+  },
+  "dns": {
+    "title": "Extra: other browsers, through DNS",
+    "body": "Closes websites in every browser while a schedule or your Focus Device is active. It is slow: expect up to 5 minutes to close and to open again, and apps can stay empty for as long.",
     "privacy": "Our server learns which of these services you block, your schedule hours, and when you are near your Focus Device. Never your other apps.",
     "code": "Setup code",
     "connect": "Connect",
@@ -77,12 +81,13 @@
     "copied": "Copied",
     "open": "Open network settings",
     "serviceOff": "Turn on accessibility to close websites.",
-    "inSync": "On. Websites close together with your apps.",
-    "outOfSync": "DNS is out of sync. Your apps are still blocked, and we keep trying.",
-    "disconnect": "Turn off website blocking",
+    "inSync": "On. It can take up to 5 minutes to follow.",
+    "outOfSync": "DNS is out of sync, and we keep trying. Your apps, Vanadium and Firefox do not depend on it.",
+    "disconnect": "Turn off DNS blocking",
     "disconnectFailed": "The server could not be reached, so it is still on. Try again.",
     "disconnected": "Also set Private DNS back to Automatic.",
-    "vpn": "A VPN is on, and Private DNS may not work through it. In your VPN app, exclude ProjectNow and your browsers, or turn the VPN off."
+    "vpn": "A VPN is on, and Private DNS may not work through it. In your VPN app, exclude ProjectNow and your browsers, or turn the VPN off.",
+    "on": "Extra: DNS is on"
   },
   "test": {
     "near": "Counted as near.",

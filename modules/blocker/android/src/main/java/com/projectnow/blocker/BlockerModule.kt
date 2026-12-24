@@ -101,9 +101,9 @@ class BlockerModule : Module() {
     AsyncFunction("setRules") { json: String -> store.setRules(PolicyJson.rules(JSONObject(json))) }
 
     AsyncFunction("listLaunchableApps") {
-      val websites = WebsiteServices.get(context)
+      val websites = Websites.get(context)
       AppCatalog.launchable(context).map {
-        mapOf("packageName" to it.packageName, "label" to it.label, "category" to it.category, "hasWebsite" to (websites[it.packageName] != null))
+        mapOf("packageName" to it.packageName, "label" to it.label, "category" to it.category, "hasWebsite" to (websites.service(it.packageName) != null))
       }
     }
     AsyncFunction("getAppIcon") { packageName: String -> AppCatalog.icon(context, packageName) }

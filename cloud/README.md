@@ -5,6 +5,10 @@ schedule is on. A Cloudflare Worker with one Durable Object. V1 serves one phone
 
 The phone's block screen does not depend on it. If this server is down, only websites are affected.
 
+It is an optional extra for browsers the app cannot read itself, and off until someone enters the code. The
+app covers websites in Vanadium and Firefox directly (`BrowserWatch.kt`), at once. DNS is slow: answers are
+remembered for up to 5 minutes. Measured on 2026-12-23: 1 min 4 s and 3 min 58 s to block, about 3 min 30 s to unblock.
+
 ## Set up
 
 Use a NextDNS profile made for this. Services you block there yourself are left alone, but DNS

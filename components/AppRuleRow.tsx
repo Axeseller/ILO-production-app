@@ -11,7 +11,7 @@ interface AppRuleRowProps {
   app: InstalledApp;
   /** Undefined when the app is not blocked. */
   mode: BlockMode | undefined;
-  /** Website blocking is on, but cannot cover this app's website. */
+  /** Has no website we know, so only the app is blocked. */
   appOnly: boolean;
   onChange: (mode: BlockMode | undefined) => void;
 }

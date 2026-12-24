@@ -29,7 +29,7 @@ export interface InstalledApp {
   packageName: string;
   label: string;
   category: AppCategory;
-  /** Its website can be blocked too. */
+  /** Its website is blocked together with it. */
   hasWebsite: boolean;
 }
 
@@ -74,7 +74,7 @@ export interface BlockerState {
   pretendNear: boolean;
   /** What closes every chosen app right now. Null without chosen apps or while the service is off. */
   lock: LockStatus | null;
-  /** Website blocking. Null unless connected. */
+  /** The optional DNS layer for other browsers. Null unless connected. */
   dns: DnsStatus | null;
   /** Apps opened for 15 minutes. */
   passes: { packageName: string; endsAtMs: number }[];

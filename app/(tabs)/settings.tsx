@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +20,7 @@ const LANGUAGE_NAMES = { en: 'settings.english', es: 'settings.spanish' } as con
 export default function SettingsScreen() {
   const { t } = useTranslation();
   const { state, refresh } = useBlockerState();
+  const [dnsOpen, setDnsOpen] = useState(false);
   const { language, setLanguage } = useLanguage();
   const { userPaused, reduceMotion, togglePaused } = useMotion();
 
@@ -40,12 +42,18 @@ export default function SettingsScreen() {
         </View>
       )}
 
-      {state && (dnsServer || state.dns) && (
-        <View style={styles.group}>
-          <Text variant="h3">{t('dns.title')}</Text>
-          <DnsPanel dns={state.dns} refresh={refresh} />
-        </View>
-      )}
+      <View style={styles.group}>
+        <Text variant="h3">{t('websites.title')}</Text>
+        <Text variant="body">{t('websites.body')}</Text>
+        {state && (dnsServer || state.dns) && (
+          <>
+            <Button variant="toggle" pressed={dnsOpen} onPress={() => setDnsOpen(!dnsOpen)}>
+              {t(state.dns ? 'dns.on' : 'dns.title')}
+            </Button>
+            {dnsOpen && <DnsPanel dns={state.dns} refresh={refresh} />}
+          </>
+        )}
+      </View>
 
       <Hairline variant="row" />
 

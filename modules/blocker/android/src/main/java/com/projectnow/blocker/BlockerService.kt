@@ -12,6 +12,8 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.content.ContextCompat
 import java.util.TimeZone
 import java.util.concurrent.CopyOnWriteArraySet
@@ -37,6 +39,7 @@ class BlockerService : AccessibilityService() {
   private lateinit var alarm: AlarmScheduler
   private lateinit var link: BleLink
   private lateinit var dns: DnsSync
+  private lateinit var browsers: BrowserWatch
   private var ownActivity: String? = null
   private var currentPackage: String? = null
   private var connected = false
@@ -61,6 +64,7 @@ class BlockerService : AccessibilityService() {
     alarm = AlarmScheduler(this, handler, ::evaluate)
     link = BleLink(this, handler, ::evaluate)
     dns = DnsSync(this, handler, store, ::evaluate)
+    browsers = BrowserWatch(this, handler, ::focusedApp, { overlay.visible }, ::evaluate)
     ownActivity = packageManager.getLaunchIntentForPackage(packageName)?.component?.className
     val filter = IntentFilter().apply {
       addAction(Intent.ACTION_SCREEN_OFF)
@@ -81,8 +85,12 @@ class BlockerService : AccessibilityService() {
   }
 
   override fun onAccessibilityEvent(event: AccessibilityEvent) {
-    if (!connected || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+    if (!connected) return
+    if (event.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) return confirmFrontIn(WINDOWS_SETTLE_MS)
     val name = event.packageName?.toString() ?: return
+    browsers.onEvent(name)
+    if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+    if (name == currentPackage) browsers.lookAgain()
     if (name in neverBlock.passing) return
     if (name == currentPackage) return
     // Our own overlay also sends events. Only the app's real screen counts as leaving the other app.
@@ -91,7 +99,28 @@ class BlockerService : AccessibilityService() {
     if (isFloatingWindow(window) && store.rules.apps.none { it.packageName == name }) return
     currentPackage = name
     evaluate()
+    confirmFrontIn(FRONT_SETTLE_MS)
   }
+
+  /**
+   * Events alone can be wrong about the app in front. After a swipe home that is let go halfway, the
+   * launcher's event arrives last although the app never left, and the app sends no new one.
+   */
+  private val confirmFront = Runnable {
+    val name = focusedApp()?.packageName?.toString() ?: return@Runnable
+    if (!connected || name == currentPackage || name in neverBlock.passing) return@Runnable
+    currentPackage = name
+    evaluate()
+  }
+
+  private fun confirmFrontIn(delayMs: Long) {
+    handler.removeCallbacks(confirmFront)
+    handler.postDelayed(confirmFront, delayMs)
+  }
+
+  /** The app window that has the focus. The block screen never takes it, so this is the app underneath. */
+  private fun focusedApp(): AccessibilityNodeInfo? =
+    windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.isFocused }?.root
 
   override fun onInterrupt() = Unit
 
@@ -110,9 +139,11 @@ class BlockerService : AccessibilityService() {
       unregisterReceiver(receiver)
       store.removeListener(onRulesChanged)
       handler.removeCallbacks(evaluateTask)
+      handler.removeCallbacks(confirmFront)
       alarm.schedule(null)
       link.stop()
       dns.stop()
+      browsers.stop()
       overlay.hide()
       DebugLog.add("Service stopped")
       publish(null)
@@ -138,12 +169,18 @@ class BlockerService : AccessibilityService() {
     val input = input()
     store.savePasses(PolicyEngine.survivingPasses(input))
 
-    val name = currentPackage
-    val decision = if (name == null || name in neverBlock) OPEN else PolicyEngine.decide(input, name)
-    if (name == null || decision.verdict == AppVerdict.OPEN || screenLockedOrOff()) {
+    val lockedOrOff = screenLockedOrOff()
+    // Nothing is in use behind the lock screen, so no browser is watched either.
+    val app = currentPackage?.takeIf { it !in neverBlock && !lockedOrOff }
+    val appDecision = app?.let { PolicyEngine.decide(input, it) } ?: OPEN
+    // A blocked browser is covered as a whole, so its pages do not matter.
+    val site = if (appDecision.verdict == AppVerdict.OPEN) siteDecision(app, input) else null
+    val name = site?.first ?: app
+    val decision = site?.second ?: appDecision
+    if (name == null || decision.verdict == AppVerdict.OPEN || lockedOrOff) {
       overlay.hide()
     } else {
-      overlay.show(name, decision)
+      overlay.show(name, decision, if (site == null) null else browsers.bar)
     }
 
     val lock = lockStatus(input)
@@ -151,8 +188,20 @@ class BlockerService : AccessibilityService() {
     alarm.schedule((store.passes.map { it.endsAtMs } + listOfNotNull(decision.nextChangeAtMs, lock?.nextChangeAtMs)).minOrNull())
     handler.removeCallbacks(leaveTask)
     range.remainingMs(SystemClock.elapsedRealtime())?.let { handler.postDelayed(leaveTask, it) }
-    dns.update(DnsReport.of(input, WebsiteServices.get(this)))
+    dns.update(DnsReport.of(input, Websites.get(this)))
     publish(Status(input.inRange, link.state, link.reading, link.calibration, lock, store.passes, dns.status))
+  }
+
+  /** For a page in a browser: the chosen app it belongs to, and that app's decision. */
+  private fun siteDecision(app: String?, input: EngineInput): Pair<String, Decision>? {
+    val websites = Websites.get(this)
+    // Without a chosen app that has a website there is no reason to look at any address.
+    browsers.follow(app?.takeIf { input.rules.apps.any { rule -> websites.service(rule.packageName) != null } })
+    val owners = browsers.host?.let(websites::packages) ?: return null
+    return input.rules.apps.filter { it.packageName in owners }
+      .map { it.packageName to PolicyEngine.decide(input, it.packageName) }
+      // Of two apps with one website, the stricter counts.
+      .maxByOrNull { (_, decision) -> decision.verdict }
   }
 
   /** What holds every chosen app right now, whichever app is open. Null when no app is chosen. */
@@ -188,6 +237,8 @@ class BlockerService : AccessibilityService() {
 
   companion object {
     private const val UNLOCK_SETTLE_MS = 500L
+    private const val WINDOWS_SETTLE_MS = 150L
+    private const val FRONT_SETTLE_MS = 400L
     private val OPEN = Decision(AppVerdict.OPEN, LockReason.NONE)
     private val listeners = CopyOnWriteArraySet<() -> Unit>()
 

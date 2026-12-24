@@ -2,7 +2,7 @@
 <resources>
   <string name="blocker_brand" translatable="false">ProjectNow</string>
   <string name="blocker_service_label" translatable="false">ProjectNow</string>
-  <string name="blocker_service_description">Sees which app is on screen, so ProjectNow can cover the apps you choose. It reads the app name only, never what is inside. It never sends your list of apps anywhere.</string>
+  <string name="blocker_service_description">Sees which app is on screen, so ProjectNow can cover the apps you choose. In Vanadium and Firefox it also reads the address bar, to cover the websites of those apps. It reads nothing else on screen, and never saves or sends addresses.</string>
   <string name="block_title_locked">%1$s can wait.</string>
   <string name="block_title_gated">Open %1$s?</string>
   <string name="block_reason_device">You are near your Focus Device.</string>
