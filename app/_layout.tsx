@@ -1,11 +1,12 @@
 import '@/i18n';
 
 import { useEffect } from 'react';
-import { Slot } from 'expo-router';
+import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { Inter_500Medium, Inter_600SemiBold, useFonts } from '@expo-google-fonts/inter';
 
 import { MotionProvider } from '@/theme/motion';
+import { colors } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -30,7 +31,7 @@ export default function RootLayout() {
 
   return (
     <MotionProvider>
-      <Slot />
+      <Stack screenOptions={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: colors.bg } }} />
     </MotionProvider>
   );
 }

@@ -2,6 +2,8 @@ package com.projectnow.blocker
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
+import android.os.Build
+import android.security.advancedprotection.AdvancedProtectionManager
 import android.view.accessibility.AccessibilityManager
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
@@ -9,6 +11,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 import org.json.JSONObject
 
 private const val STATE_CHANGED = "onStateChange"
+private val LANGUAGES = setOf("en", "es")
 
 /** Bridge for the UI. It edits rules and reads state; it takes no part in blocking. */
 class BlockerModule : Module() {
@@ -33,6 +36,7 @@ class BlockerModule : Module() {
       mapOf(
         "serviceEnabled" to serviceEnabled(),
         "serviceRunning" to (BlockerService.status != null),
+        "advancedProtection" to advancedProtection(),
         "inRange" to (BlockerService.status?.inRange ?: false),
         "link" to BlockerService.status?.link?.id,
         "distanceCm" to BlockerService.status?.reading?.distanceCm,
@@ -42,8 +46,26 @@ class BlockerModule : Module() {
         },
         "deviceAddress" to store.deviceAddress,
         "pretendNear" to store.pretendNear,
+        "lock" to BlockerService.status?.lock?.let {
+          mapOf(
+            "reason" to it.reason.id,
+            // Doubles, because JavaScript has no 64-bit integers.
+            "nextChangeAtMs" to it.nextChangeAtMs?.toDouble(),
+          )
+        },
+        "passes" to BlockerService.status?.passes.orEmpty().map {
+          mapOf("packageName" to it.packageName, "endsAtMs" to it.endsAtMs.toDouble())
+        },
       )
     }
+
+    // Synchronous, so the first frame already has the right language and screen.
+    Function("getPreferences") { mapOf("language" to store.language, "setupDone" to store.setupDone) }
+    AsyncFunction("setLanguage") { language: String ->
+      require(language in LANGUAGES) { "Unknown language $language" }
+      store.setLanguage(language)
+    }
+    AsyncFunction("finishSetup") { store.setSetupDone() }
 
     // Rules cross as JSON, so the bridge, the store and the tests share one codec.
     AsyncFunction("getRules") { PolicyJson.toJson(store.rules).toString() }
@@ -75,6 +97,10 @@ class BlockerModule : Module() {
     AsyncFunction("setPretendNear") { value: Boolean -> store.setPretendNear(value) }
     AsyncFunction("getDebugLog") { DebugLog.text() }
   }
+
+  /** Stock Android turns off services like ours in this mode. */
+  private fun advancedProtection() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA &&
+    context.getSystemService(AdvancedProtectionManager::class.java)?.isAdvancedProtectionEnabled == true
 
   private fun serviceEnabled() = context.getSystemService(AccessibilityManager::class.java)
     .getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)

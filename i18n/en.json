@@ -9,59 +9,97 @@
     "cta": "Get started"
   },
   "setup": {
-    "stub": {
-      "title": "Setup is next.",
-      "body": "The full setup wizard arrives in the next build. For now, you reached the right place.",
-      "next": "Continue"
-    }
-  },
-  "home": {
-    "title": "Take the feed off the table.",
+    "step": "Step {{step}} of 3",
+    "next": "Continue",
+    "later": "Do this later",
+    "finish": "Finish",
     "service": {
-      "title": "Accessibility",
-      "off": "Off. ProjectNow needs it to cover the apps you choose.",
-      "waiting": "On, but not connected yet.",
-      "open": "Open accessibility settings"
+      "title": "Let it cover your apps.",
+      "body": "ProjectNow uses an accessibility service to see which app is open and cover the ones you choose. It reads the app name only, never what is inside.",
+      "how": "In the next screen, choose ProjectNow and turn it on. Then come back.",
+      "done": "It is on. You can continue.",
+      "greyed": "Is it greyed out?",
+      "greyedBody": "Android restricts apps installed from a file. Open the app info, tap the three dots at the top, then Allow restricted settings. After that, try again.",
+      "appInfo": "Open app info",
+      "advanced": "Advanced Protection is on for this phone. It can keep ProjectNow from running."
     },
     "device": {
-      "title": "Focus Device",
-      "not_chosen": "Not connected yet.",
-      "service_off": "Turn on accessibility to connect.",
-      "no_permission": "ProjectNow needs permission to use Bluetooth.",
-      "bluetooth_off": "Bluetooth is off.",
-      "not_paired": "No longer paired with this phone. Pair it again.",
-      "searching": "Looking for your Focus Device.",
-      "connected": "Connected.",
-      "find": "Connect Focus Device",
-      "choose": "Choose your Focus Device.",
-      "nonePaired": "Not paired with this phone yet. Hold the button on your Focus Device for 3 seconds, then pair it.",
-      "pair": "Pair in Bluetooth settings",
-      "forget": "Use another device",
-      "no_range": "Connected, but it cannot tell how near you are. Forget it in Bluetooth settings and pair it again.",
-      "noDistance": "Measuring the distance.",
-      "distance": "About {{metres}} m away.",
-      "blockWithin": "Block within",
-      "blockWithinMetres": "Block within {{metres}} metres",
-      "calibrate": "Calibrate distance"
+      "title": "Connect your Focus Device.",
+      "body": "Your apps close when you are near it and open again when you walk away."
     },
     "apps": {
-      "title": "Your apps",
-      "empty": "Nothing is blocked yet.",
-      "body": "Near blocks only near your Focus Device. Always also asks when you are away.",
-      "browse": "Browse apps"
-    },
-    "test": {
-      "title": "Test",
-      "near": "Counted as near.",
-      "away": "Counted as away.",
-      "pretend": "Pretend to be near",
-      "emptyLog": "Nothing yet.",
-      "refresh": "Refresh log"
+      "title": "What can wait?",
+      "body": "Near blocks only near your Focus Device. Always also asks when you are away."
     }
+  },
+  "service": {
+    "title": "Accessibility",
+    "waiting": "On, but not connected yet.",
+    "open": "Open accessibility settings",
+    "turnOn": "Turn it on"
+  },
+  "device": {
+    "title": "Focus Device",
+    "not_chosen": "Not connected yet.",
+    "service_off": "Turn on accessibility to connect.",
+    "no_permission": "ProjectNow needs permission to use Bluetooth.",
+    "bluetooth_off": "Bluetooth is off.",
+    "not_paired": "No longer paired with this phone. Pair it again.",
+    "searching": "Looking for your Focus Device.",
+    "connected": "Connected.",
+    "find": "Connect Focus Device",
+    "choose": "Choose your Focus Device.",
+    "nonePaired": "Not paired with this phone yet. Hold the button on your Focus Device for 3 seconds, then pair it.",
+    "pair": "Pair in Bluetooth settings",
+    "forget": "Use another device",
+    "no_range": "Connected, but it cannot tell how near you are. Forget it in Bluetooth settings and pair it again.",
+    "noDistance": "Measuring the distance.",
+    "distance": "About {{metres}} m away.",
+    "blockWithin": "Block within",
+    "blockWithinMetres": "Block within {{metres}} metres",
+    "calibrate": "Calibrate distance",
+    "open": "Focus Device settings"
+  },
+  "test": {
+    "near": "Counted as near.",
+    "away": "Counted as away.",
+    "pretend": "Pretend to be near",
+    "emptyLog": "Nothing yet.",
+    "refresh": "Refresh log",
+    "back": "Back"
+  },
+  "status": {
+    "off": {
+      "title": "ProjectNow is off.",
+      "body": "Nothing is blocked until you turn on accessibility."
+    },
+    "noApps": {
+      "title": "What can wait?",
+      "body": "Choose the apps you want out of the way.",
+      "cta": "Choose apps"
+    },
+    "near": {
+      "title": "The feed is off the table.",
+      "body": "You are near your Focus Device. Step away to use your apps again."
+    },
+    "schedule": {
+      "title": "Your schedule is on.",
+      "until": "Your apps open again: {{time}}.",
+      "always": "Your apps stay closed until you change the schedule."
+    },
+    "open": {
+      "title": "Nothing is closed right now.",
+      "body": "Your Near apps are open. Your Always apps ask first.",
+      "next": "Next schedule: {{time}}."
+    },
+    "passes": "Open for now",
+    "passUntil": "{{app}} closes at {{time}}.",
+    "blocked": "Blocked apps",
+    "blockedCount_one": "{{count}} app",
+    "blockedCount_other": "{{count}} apps"
   },
   "apps": {
     "title": "Choose apps",
-    "done": "Done",
     "search": "Search apps",
     "none": "No apps found.",
     "block": "Block",
@@ -69,6 +107,7 @@
     "always": "Always",
     "remove": "Remove",
     "categories": {
+      "blocked": "Blocked",
       "all": "All",
       "social": "Social",
       "video": "Video",
@@ -78,6 +117,40 @@
       "photos": "Photos",
       "productivity": "Productivity",
       "other": "Other"
+    },
+    "empty": "Nothing is blocked yet."
+  },
+  "schedules": {
+    "title": "Hours without the feed.",
+    "body": "A schedule closes all your chosen apps, wherever you are.",
+    "empty": "No schedules yet.",
+    "add": "Add a schedule",
+    "on": "On",
+    "off": "Off",
+    "edit": "Edit",
+    "noApps": "You have not chosen any apps yet, so a schedule has nothing to close.",
+    "everyDay": "Every day",
+    "weekdays": "Weekdays",
+    "weekend": "Weekends",
+    "range": "{{start}} to {{end}}",
+    "form": {
+      "new": "New schedule",
+      "edit": "Edit schedule",
+      "name": "Name",
+      "defaultName": "Quiet hours",
+      "days": "Days",
+      "noDays": "Choose at least one day.",
+      "start": "Starts",
+      "end": "Ends",
+      "nextDay": "It ends the next day.",
+      "allDay": "It lasts 24 hours.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete schedule",
+      "deleteTitle": "Delete this schedule?",
+      "deleteBody": "Your apps stop closing at these hours.",
+      "keep": "Keep it",
+      "missing": "This schedule no longer exists."
     }
   },
   "header": {
@@ -89,7 +162,9 @@
     "today": "Today",
     "challenge": "Challenge",
     "progress": "Progress",
-    "settings": "Settings"
+    "settings": "Settings",
+    "apps": "Apps",
+    "schedules": "Schedules"
   },
   "today": {
     "eyebrow": "A 7-day Challenge",
@@ -169,7 +244,8 @@
       "privacy": "Privacy",
       "about": "About ProjectNow"
     },
-    "soon": "Soon"
+    "soon": "Soon",
+    "test": "Testing"
   },
   "calibrate": {
     "progress": "Step {{step}} of {{steps}}",

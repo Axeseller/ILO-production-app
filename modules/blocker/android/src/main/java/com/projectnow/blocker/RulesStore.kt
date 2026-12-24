@@ -29,6 +29,25 @@ class RulesStore private constructor(context: Context) {
   var pretendNear: Boolean = prefs.getBoolean("pretendNear", false)
     private set
 
+  /** "en" or "es". Null follows the phone. */
+  @Volatile
+  var language: String? = prefs.getString("language", null)
+    private set
+
+  @Volatile
+  var setupDone: Boolean = prefs.getBoolean("setupDone", false)
+    private set
+
+  fun setLanguage(next: String) {
+    language = next
+    prefs.edit().putString("language", next).apply()
+  }
+
+  fun setSetupDone() {
+    setupDone = true
+    prefs.edit().putBoolean("setupDone", true).apply()
+  }
+
   fun setRules(next: Rules) {
     rules = next
     prefs.edit().putString("rules", PolicyJson.toJson(next).toString()).apply()

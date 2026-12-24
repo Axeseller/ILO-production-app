@@ -1,6 +1,6 @@
 import { requireNativeModule, type NativeModule } from 'expo';
 
-import type { BlockerState, InstalledApp, PairedDevice, Rules } from './types';
+import type { BlockerState, InstalledApp, PairedDevice, Preferences, Rules } from './types';
 
 export * from './types';
 
@@ -9,6 +9,9 @@ export type CalibrationCommand = 'start' | 'next' | 'stop';
 type BlockerEvents = { onStateChange: () => void };
 
 interface BlockerNativeModule extends InstanceType<typeof NativeModule<BlockerEvents>> {
+  getPreferences(): Preferences;
+  setLanguage(language: string): Promise<void>;
+  finishSetup(): Promise<void>;
   getState(): Promise<BlockerState>;
   getRules(): Promise<string>;
   setRules(json: string): Promise<void>;
@@ -27,6 +30,10 @@ const native = requireNativeModule<BlockerNativeModule>('Blocker');
 
 /** Edits rules and reads state. Blocking itself runs in Kotlin and does not need this. */
 export const blocker = {
+  getPreferences: () => native.getPreferences(),
+  /** Also used by the block screen. */
+  setLanguage: (language: 'en' | 'es') => native.setLanguage(language),
+  finishSetup: () => native.finishSetup(),
   getState: () => native.getState(),
   getRules: async () => JSON.parse(await native.getRules()) as Rules,
   setRules: (rules: Rules) => native.setRules(JSON.stringify(rules)),

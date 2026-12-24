@@ -1,16 +1,19 @@
 
 
 import { View, StyleSheet, StatusBar } from 'react-native';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Sunrise } from '@/components/Sunrise';
 import { Button } from '@/components/Button';
 import { Text } from '@/components/Text';
+import { blocker } from '@/modules/blocker/src';
 import { colors, spacing } from '@/theme/tokens';
 
 export default function WelcomeScreen() {
   const { t } = useTranslation();
+
+  if (blocker.getPreferences().setupDone) return <Redirect href="/today" />;
 
   return (
     <View style={styles.container}>

@@ -56,7 +56,7 @@ class BlockerService : AccessibilityService() {
     if (connected) return
     store = RulesStore.get(this)
     neverBlock = NeverBlock(this)
-    overlay = BlockOverlay(this, ::openPass) { performGlobalAction(GLOBAL_ACTION_HOME) }
+    overlay = BlockOverlay(this, { store.language }, ::openPass) { performGlobalAction(GLOBAL_ACTION_HOME) }
     alarm = AlarmScheduler(this, handler, ::evaluate)
     link = BleLink(this, handler, ::evaluate)
     ownActivity = packageManager.getLaunchIntentForPackage(packageName)?.component?.className
@@ -142,11 +142,18 @@ class BlockerService : AccessibilityService() {
       overlay.show(name, decision)
     }
 
-    alarm.schedule(decision.nextChangeAtMs)
+    val lock = lockStatus(input)
+    // The app's own screens show locks and passes too, so their next change counts as well.
+    alarm.schedule((store.passes.map { it.endsAtMs } + listOfNotNull(decision.nextChangeAtMs, lock?.nextChangeAtMs)).minOrNull())
     handler.removeCallbacks(leaveTask)
     range.remainingMs(SystemClock.elapsedRealtime())?.let { handler.postDelayed(leaveTask, it) }
-    publish(Status(input.inRange, link.state, link.reading, link.calibration))
+    publish(Status(input.inRange, link.state, link.reading, link.calibration, lock, store.passes))
   }
+
+  /** What holds every chosen app right now, whichever app is open. Null when no app is chosen. */
+  private fun lockStatus(input: EngineInput): Decision? =
+    // Locks cover all chosen apps alike, so any of them answers. Passes never affect a lock.
+    input.rules.apps.firstOrNull()?.let { PolicyEngine.decide(input.copy(passes = emptyList()), it.packageName) }
 
   private val leaveTask = Runnable { evaluate() }
 
@@ -164,7 +171,14 @@ class BlockerService : AccessibilityService() {
     !getSystemService(PowerManager::class.java).isInteractive ||
       getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
-  data class Status(val inRange: Boolean, val link: LinkState, val reading: RangeReading?, val calibration: CalibrationStep?)
+  data class Status(
+    val inRange: Boolean,
+    val link: LinkState,
+    val reading: RangeReading?,
+    val calibration: CalibrationStep?,
+    val lock: Decision?,
+    val passes: List<Pass>,
+  )
 
   companion object {
     private const val UNLOCK_SETTLE_MS = 500L

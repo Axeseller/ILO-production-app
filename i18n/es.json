@@ -9,59 +9,97 @@
     "cta": "Empezar"
   },
   "setup": {
-    "stub": {
-      "title": "Sigue la configuración.",
-      "body": "El asistente completo llega en la siguiente versión. Por ahora, ya estás donde debes.",
-      "next": "Continuar"
-    }
-  },
-  "home": {
-    "title": "Quita el feed de la mesa.",
+    "step": "Paso {{step}} de 3",
+    "next": "Continuar",
+    "later": "Hacerlo después",
+    "finish": "Terminar",
     "service": {
-      "title": "Accesibilidad",
-      "off": "Desactivada. ProjectNow la necesita para cubrir las apps que elijas.",
-      "waiting": "Activada, pero aún sin conectar.",
-      "open": "Abrir ajustes de accesibilidad"
+      "title": "Deja que cubra tus apps.",
+      "body": "ProjectNow usa un servicio de accesibilidad para ver qué app está abierta y cubrir las que elijas. Solo lee el nombre de la app, nunca lo que hay dentro.",
+      "how": "En la siguiente pantalla, elige ProjectNow y actívalo. Luego vuelve aquí.",
+      "done": "Está activado. Puedes continuar.",
+      "greyed": "¿Aparece en gris?",
+      "greyedBody": "Android restringe las apps instaladas desde un archivo. Abre la información de la app, toca los tres puntos de arriba y luego Permitir ajustes restringidos. Después inténtalo de nuevo.",
+      "appInfo": "Abrir información de la app",
+      "advanced": "La Protección avanzada está activada en este teléfono. Puede impedir que ProjectNow funcione."
     },
     "device": {
-      "title": "Focus Device",
-      "not_chosen": "Aún sin conectar.",
-      "service_off": "Activa la accesibilidad para conectarlo.",
-      "no_permission": "ProjectNow necesita permiso para usar Bluetooth.",
-      "bluetooth_off": "El Bluetooth está apagado.",
-      "not_paired": "Ya no está vinculado con este teléfono. Vincúlalo de nuevo.",
-      "searching": "Buscando tu Focus Device.",
-      "connected": "Conectado.",
-      "find": "Conectar Focus Device",
-      "choose": "Elige tu Focus Device.",
-      "nonePaired": "Aún no está vinculado con este teléfono. Mantén presionado el botón de tu Focus Device 3 segundos y vincúlalo.",
-      "pair": "Vincular en ajustes de Bluetooth",
-      "forget": "Usar otro dispositivo",
-      "no_range": "Conectado, pero no sabe qué tan cerca estás. Olvídalo en los ajustes de Bluetooth y vincúlalo de nuevo.",
-      "noDistance": "Midiendo la distancia.",
-      "distance": "A unos {{metres}} m.",
-      "blockWithin": "Bloquear a menos de",
-      "blockWithinMetres": "Bloquear a menos de {{metres}} metros",
-      "calibrate": "Calibrar distancia"
+      "title": "Conecta tu Focus Device.",
+      "body": "Tus apps se cierran cuando estás cerca y se abren de nuevo cuando te alejas."
     },
     "apps": {
-      "title": "Tus apps",
-      "empty": "Aún no hay nada bloqueado.",
-      "body": "Cerca bloquea solo junto a tu Focus Device. Siempre también pregunta cuando estás lejos.",
-      "browse": "Explorar apps"
-    },
-    "test": {
-      "title": "Prueba",
-      "near": "Cuenta como cerca.",
-      "away": "Cuenta como lejos.",
-      "pretend": "Simular que estoy cerca",
-      "emptyLog": "Nada todavía.",
-      "refresh": "Actualizar registro"
+      "title": "¿Qué puede esperar?",
+      "body": "Cerca bloquea solo junto a tu Focus Device. Siempre también pregunta cuando estás lejos."
     }
+  },
+  "service": {
+    "title": "Accesibilidad",
+    "waiting": "Activada, pero aún sin conectar.",
+    "open": "Abrir ajustes de accesibilidad",
+    "turnOn": "Activarlo"
+  },
+  "device": {
+    "title": "Focus Device",
+    "not_chosen": "Aún sin conectar.",
+    "service_off": "Activa la accesibilidad para conectarlo.",
+    "no_permission": "ProjectNow necesita permiso para usar Bluetooth.",
+    "bluetooth_off": "El Bluetooth está apagado.",
+    "not_paired": "Ya no está vinculado con este teléfono. Vincúlalo de nuevo.",
+    "searching": "Buscando tu Focus Device.",
+    "connected": "Conectado.",
+    "find": "Conectar Focus Device",
+    "choose": "Elige tu Focus Device.",
+    "nonePaired": "Aún no está vinculado con este teléfono. Mantén presionado el botón de tu Focus Device 3 segundos y vincúlalo.",
+    "pair": "Vincular en ajustes de Bluetooth",
+    "forget": "Usar otro dispositivo",
+    "no_range": "Conectado, pero no sabe qué tan cerca estás. Olvídalo en los ajustes de Bluetooth y vincúlalo de nuevo.",
+    "noDistance": "Midiendo la distancia.",
+    "distance": "A unos {{metres}} m.",
+    "blockWithin": "Bloquear a menos de",
+    "blockWithinMetres": "Bloquear a menos de {{metres}} metros",
+    "calibrate": "Calibrar distancia",
+    "open": "Ajustes del Focus Device"
+  },
+  "test": {
+    "near": "Cuenta como cerca.",
+    "away": "Cuenta como lejos.",
+    "pretend": "Simular que estoy cerca",
+    "emptyLog": "Nada todavía.",
+    "refresh": "Actualizar registro",
+    "back": "Volver"
+  },
+  "status": {
+    "off": {
+      "title": "ProjectNow está apagado.",
+      "body": "Nada se bloquea hasta que actives la accesibilidad."
+    },
+    "noApps": {
+      "title": "¿Qué puede esperar?",
+      "body": "Elige las apps que quieres quitar de en medio.",
+      "cta": "Elegir apps"
+    },
+    "near": {
+      "title": "El feed está fuera de la mesa.",
+      "body": "Estás cerca de tu Focus Device. Aléjate para volver a usar tus apps."
+    },
+    "schedule": {
+      "title": "Tu horario está activo.",
+      "until": "Tus apps se abren de nuevo: {{time}}.",
+      "always": "Tus apps siguen cerradas hasta que cambies el horario."
+    },
+    "open": {
+      "title": "Nada está cerrado ahora.",
+      "body": "Tus apps en Cerca están abiertas. Las de Siempre preguntan primero.",
+      "next": "Próximo horario: {{time}}."
+    },
+    "passes": "Abiertas por ahora",
+    "passUntil": "{{app}} se cierra a las {{time}}.",
+    "blocked": "Apps bloqueadas",
+    "blockedCount_one": "{{count}} app",
+    "blockedCount_other": "{{count}} apps"
   },
   "apps": {
     "title": "Elige apps",
-    "done": "Listo",
     "search": "Buscar apps",
     "none": "No se encontraron apps.",
     "block": "Bloquear",
@@ -69,6 +107,7 @@
     "always": "Siempre",
     "remove": "Quitar",
     "categories": {
+      "blocked": "Bloqueadas",
       "all": "Todas",
       "social": "Social",
       "video": "Video",
@@ -78,6 +117,40 @@
       "photos": "Fotos",
       "productivity": "Productividad",
       "other": "Otras"
+    },
+    "empty": "Aún no hay nada bloqueado."
+  },
+  "schedules": {
+    "title": "Horas sin feed.",
+    "body": "Un horario cierra todas las apps que elegiste, estés donde estés.",
+    "empty": "Aún no hay horarios.",
+    "add": "Agregar un horario",
+    "on": "Activo",
+    "off": "Inactivo",
+    "edit": "Editar",
+    "noApps": "Aún no has elegido apps, así que un horario no tiene nada que cerrar.",
+    "everyDay": "Todos los días",
+    "weekdays": "Entre semana",
+    "weekend": "Fines de semana",
+    "range": "{{start}} a {{end}}",
+    "form": {
+      "new": "Nuevo horario",
+      "edit": "Editar horario",
+      "name": "Nombre",
+      "defaultName": "Horas tranquilas",
+      "days": "Días",
+      "noDays": "Elige al menos un día.",
+      "start": "Empieza",
+      "end": "Termina",
+      "nextDay": "Termina al día siguiente.",
+      "allDay": "Dura 24 horas.",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar horario",
+      "deleteTitle": "¿Eliminar este horario?",
+      "deleteBody": "Tus apps dejarán de cerrarse a estas horas.",
+      "keep": "Conservarlo",
+      "missing": "Este horario ya no existe."
     }
   },
   "header": {
@@ -89,7 +162,9 @@
     "today": "Hoy",
     "challenge": "Reto",
     "progress": "Progreso",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "apps": "Apps",
+    "schedules": "Horarios"
   },
   "today": {
     "eyebrow": "Un Reto de 7 días",
@@ -169,7 +244,8 @@
       "privacy": "Privacidad",
       "about": "Acerca de ProjectNow"
     },
-    "soon": "Pronto"
+    "soon": "Pronto",
+    "test": "Pruebas"
   },
   "calibrate": {
     "progress": "Paso {{step}} de {{steps}}",

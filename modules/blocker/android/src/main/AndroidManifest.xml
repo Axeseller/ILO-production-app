@@ -3,6 +3,9 @@
   <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
   <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+  <!-- Lets setup explain why Android keeps turning the service off. -->
+  <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE" />
+
   <!-- Only what NeverBlock and the app picker must see. Never QUERY_ALL_PACKAGES. -->
   <queries>
     <intent>

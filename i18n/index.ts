@@ -4,6 +4,7 @@ import { initReactI18next, useTranslation } from 'react-i18next';
 
 import en from './en.json';
 import es from './es.json';
+import { blocker } from '@/modules/blocker/src';
 
 export const languages = ['en', 'es'] as const;
 export type Language = (typeof languages)[number];
@@ -23,7 +24,7 @@ function deviceLanguage(): Language {
 
 i18n.use(initReactI18next).init({
   resources,
-  lng: deviceLanguage(),
+  lng: blocker.getPreferences().language ?? deviceLanguage(),
   fallbackLng: 'en',
   initAsync: false,
   interpolation: { escapeValue: false },
@@ -32,7 +33,10 @@ i18n.use(initReactI18next).init({
 export function useLanguage() {
   const { i18n: instance } = useTranslation();
   const language: Language = instance.language === 'es' ? 'es' : 'en';
-  const setLanguage = (next: Language) => instance.changeLanguage(next);
+  const setLanguage = (next: Language) => {
+    instance.changeLanguage(next);
+    blocker.setLanguage(next);
+  };
   return { language, setLanguage };
 }
 

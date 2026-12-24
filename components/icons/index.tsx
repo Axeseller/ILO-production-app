@@ -93,3 +93,24 @@ export function CheckIcon(props: IconProps) {
     </IconFrame>
   );
 }
+
+/** Four apps on a grid. */
+export function AppsIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Rect x={2.5} y={2.5} width={4.5} height={4.5} rx={1.25} />
+      <Rect x={9} y={2.5} width={4.5} height={4.5} rx={1.25} />
+      <Rect x={2.5} y={9} width={4.5} height={4.5} rx={1.25} />
+      <Rect x={9} y={9} width={4.5} height={4.5} rx={1.25} />
+    </IconFrame>
+  );
+}
+
+export function SchedulesIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Circle cx={8} cy={8} r={5.75} />
+      <Path d="M8 4.75V8l2.25 1.5" />
+    </IconFrame>
+  );
+}

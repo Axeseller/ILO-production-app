@@ -46,7 +46,7 @@ export default function CalibrateScreen() {
       <Eyebrow>
         {run && phase !== 'done' && phase !== 'failed'
           ? t('calibrate.progress', { step: run.step, steps: run.steps })
-          : t('home.device.title')}
+          : t('device.title')}
       </Eyebrow>
 
       {state && !connected && (

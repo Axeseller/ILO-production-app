@@ -1,6 +1,8 @@
 package com.projectnow.blocker
 
 import android.accessibilityservice.AccessibilityService
+import android.content.Context
+import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.os.Build
 import android.text.format.DateUtils
@@ -9,14 +11,19 @@ import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import android.widget.TextView
+import java.util.Formatter
+import java.util.Locale
 
 /** The block screen. Drawn over the app, which stays open underneath. Main thread only. */
 class BlockOverlay(
   private val service: AccessibilityService,
+  /** "en" or "es". Null follows the phone. */
+  private val language: () -> String?,
   private val onOpenPass: (packageName: String) -> Unit,
   private val onHome: () -> Unit,
 ) {
   private val windows = service.getSystemService(WindowManager::class.java)
+  private var context: Context = service
   private var view: View? = null
   private var shown: Pair<String, Decision>? = null
 
@@ -45,7 +52,19 @@ class BlockOverlay(
     DebugLog.add("Overlay off")
   }
 
-  private fun inflate(): View = LayoutInflater.from(service).inflate(R.layout.block_screen, null).apply {
+  /** The language chosen in the app wins over the phone's. Read anew each time the screen appears. */
+  private fun localized(): Context {
+    val chosen = language() ?: return service
+    val config = Configuration(service.resources.configuration).apply { setLocale(Locale.forLanguageTag(chosen)) }
+    return service.createConfigurationContext(config)
+  }
+
+  private fun inflate(): View {
+    context = localized()
+    return LayoutInflater.from(context).inflate(R.layout.block_screen, null).apply { connectButtons() }
+  }
+
+  private fun View.connectButtons() {
     findViewById<View>(R.id.block_pass).setOnClickListener { shown?.let { (name) -> onOpenPass(name) } }
     findViewById<View>(R.id.block_home).setOnClickListener { onHome() }
     findViewById<View>(R.id.block_home_secondary).setOnClickListener { onHome() }
@@ -60,7 +79,7 @@ class BlockOverlay(
       decision.reason == LockReason.FOCUS_DEVICE -> R.string.block_reason_device
       else -> R.string.block_reason_schedule
     }
-    screen.findViewById<TextView>(R.id.block_title).text = service.getString(title, label)
+    screen.findViewById<TextView>(R.id.block_title).text = context.getString(title, label)
     screen.findViewById<TextView>(R.id.block_reason).setText(reason)
     screen.findViewById<TextView>(R.id.block_until).text = until(decision, gated)
     screen.findViewById<View>(R.id.block_pass).visibility = visibleIf(gated)
@@ -71,13 +90,16 @@ class BlockOverlay(
   private fun until(decision: Decision, gated: Boolean): String {
     val endsAtMs = decision.nextChangeAtMs
     return when {
-      gated -> service.getString(R.string.block_until_pass)
-      decision.reason == LockReason.FOCUS_DEVICE -> service.getString(R.string.block_until_away)
-      endsAtMs == null -> service.getString(R.string.block_until_changed)
+      gated -> context.getString(R.string.block_until_pass)
+      decision.reason == LockReason.FOCUS_DEVICE -> context.getString(R.string.block_until_away)
+      endsAtMs == null -> context.getString(R.string.block_until_changed)
       else -> {
         val day = if (DateUtils.isToday(endsAtMs)) 0 else DateUtils.FORMAT_SHOW_WEEKDAY
-        val time = DateUtils.formatDateTime(service, endsAtMs, DateUtils.FORMAT_SHOW_TIME or day)
-        service.getString(R.string.block_until_time, time)
+        // formatDateTime would use the phone's language here, not the chosen one.
+        val formatter = Formatter(StringBuilder(), context.resources.configuration.locales[0])
+        val flags = DateUtils.FORMAT_SHOW_TIME or day
+        val time = DateUtils.formatDateRange(context, formatter, endsAtMs, endsAtMs, flags).toString()
+        context.getString(R.string.block_until_time, time)
       }
     }
   }

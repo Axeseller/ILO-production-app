@@ -54,6 +54,8 @@ export interface BlockerState {
   serviceEnabled: boolean;
   /** Connected and enforcing right now. */
   serviceRunning: boolean;
+  /** Android's Advanced Protection, which can turn the service off. */
+  advancedProtection: boolean;
   /** After the 30 s leave delay. */
   inRange: boolean;
   /** Null while the service is not running. */
@@ -68,4 +70,20 @@ export interface BlockerState {
   deviceAddress: string | null;
   /** Test switch: count as near whatever the Focus Device says. */
   pretendNear: boolean;
+  /** What closes every chosen app right now. Null without chosen apps or while the service is off. */
+  lock: LockStatus | null;
+  /** Apps opened for 15 minutes. */
+  passes: { packageName: string; endsAtMs: number }[];
+}
+
+export interface LockStatus {
+  reason: 'focus_device' | 'schedule' | 'none';
+  /** When a schedule next starts, or ends if one is on. Null near the Focus Device or when none will. */
+  nextChangeAtMs: number | null;
+}
+
+export interface Preferences {
+  /** Null follows the phone. */
+  language: 'en' | 'es' | null;
+  setupDone: boolean;
 }
