@@ -2,6 +2,206 @@
   "brand": {
     "name": "ProjectNow"
   },
+  "welcome": {
+    "title": "Despierta.",
+    "subtitle": "Recupera tu atención.",
+    "body": "Menos scroll. Más vida.",
+    "cta": "Empezar"
+  },
+  "setup": {
+    "step": "Paso {{step}} de 3",
+    "next": "Continuar",
+    "later": "Hacerlo después",
+    "finish": "Terminar",
+    "service": {
+      "title": "Deja que cubra tus apps.",
+      "body": "ProjectNow usa un servicio de accesibilidad para ver qué app está abierta y cubrir las que elijas. En Vanadium y Firefox también lee la barra de direcciones, para cubrir sus sitios web. Nada más de tu pantalla.",
+      "how": "En la siguiente pantalla, elige ProjectNow y actívalo. Luego vuelve aquí.",
+      "done": "Está activado. Puedes continuar.",
+      "greyed": "¿Aparece en gris?",
+      "greyedBody": "Android restringe las apps instaladas desde un archivo. Abre la información de la app, toca los tres puntos de arriba y luego Permitir ajustes restringidos. Después inténtalo de nuevo.",
+      "appInfo": "Abrir información de la app",
+      "advanced": "La Protección avanzada está activada en este teléfono. Puede impedir que ProjectNow funcione."
+    },
+    "device": {
+      "title": "Conecta tu Focus Device.",
+      "body": "Tus apps se cierran cuando estás cerca y se abren de nuevo cuando te alejas."
+    },
+    "apps": {
+      "title": "¿Qué puede esperar?",
+      "body": "Cerca bloquea solo junto a tu Focus Device. Siempre también pregunta cuando estás lejos."
+    }
+  },
+  "service": {
+    "title": "Accesibilidad",
+    "waiting": "Activada, pero aún sin conectar.",
+    "open": "Abrir ajustes de accesibilidad",
+    "turnOn": "Activarlo"
+  },
+  "device": {
+    "title": "Focus Device",
+    "not_chosen": "Aún sin conectar.",
+    "service_off": "Activa la accesibilidad para conectarlo.",
+    "no_permission": "ProjectNow necesita permiso para usar Bluetooth.",
+    "bluetooth_off": "El Bluetooth está apagado.",
+    "not_paired": "Ya no está vinculado con este teléfono. Vincúlalo de nuevo.",
+    "searching": "Buscando tu Focus Device.",
+    "connected": "Conectado.",
+    "find": "Conectar Focus Device",
+    "choose": "Elige tu Focus Device.",
+    "nonePaired": "Aún no está vinculado con este teléfono. Mantén presionado el botón de tu Focus Device 3 segundos y vincúlalo.",
+    "pair": "Vincular en ajustes de Bluetooth",
+    "forget": "Usar otro dispositivo",
+    "no_range": "Conectado, pero no sabe qué tan cerca estás. Olvídalo en los ajustes de Bluetooth y vincúlalo de nuevo.",
+    "noDistance": "Midiendo la distancia.",
+    "distance": "A unos {{metres}} m.",
+    "blockWithin": "Bloquear a menos de",
+    "blockWithinMetres": "Bloquear a menos de {{metres}} metros",
+    "calibrate": "Calibrar distancia",
+    "open": "Ajustes del Focus Device",
+    "picture": "El Focus Device, un disco oscuro con una luz naranja, con iconos de apps alrededor.",
+    "lookInside": "Ver por dentro",
+    "close": "Armarlo",
+    "calibrateBody": "Enséñale tu habitación para medir mejor la distancia."
+  },
+  "websites": {
+    "title": "Sitios web",
+    "body": "Los sitios web de tus apps bloqueadas también se cierran, en Vanadium y Firefox. Solo leemos la barra de direcciones y las direcciones nunca salen de tu teléfono."
+  },
+  "dns": {
+    "title": "Extra: otros navegadores, por DNS",
+    "body": "Cierra sitios web en todos los navegadores mientras tu Focus Device está activo. Es lento: puede tardar hasta 5 minutos en cerrar y en volver a abrir, y las apps pueden quedarse vacías ese tiempo.",
+    "privacy": "Nuestro servidor sabe cuáles de estos servicios bloqueas, las horas de tus horarios y cuándo estás cerca de tu Focus Device. Nunca tus otras apps.",
+    "code": "Código de configuración",
+    "connect": "Conectar",
+    "failed": {
+      "wrong_code": "Ese código no es correcto.",
+      "too_many": "Demasiados intentos. Espera una hora e inténtalo de nuevo.",
+      "unreachable": "No se pudo contactar al servidor. Revisa tu conexión e inténtalo de nuevo."
+    },
+    "enter": "Falta un paso. En los ajustes de red, abre DNS privado, elige la opción de nombre de host del proveedor y escribe esto:",
+    "other": "El DNS privado apunta a otro lugar. Cámbialo por esto:",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "open": "Abrir ajustes de red",
+    "serviceOff": "Activa la accesibilidad para cerrar sitios web.",
+    "inSync": "Activado. Puede tardar hasta 5 minutos en seguirte.",
+    "outOfSync": "El DNS no está sincronizado y lo seguimos intentando. Tus apps, Vanadium y Firefox no dependen de él.",
+    "disconnect": "Desactivar el bloqueo por DNS",
+    "disconnectFailed": "No se pudo contactar al servidor, así que sigue activado. Inténtalo de nuevo.",
+    "disconnected": "Regresa también el DNS privado a Automático.",
+    "vpn": "Hay una VPN activa y el DNS privado puede no funcionar a través de ella. En tu app de VPN, excluye ProjectNow y tus navegadores, o apaga la VPN.",
+    "on": "Extra: DNS activado"
+  },
+  "test": {
+    "near": "Cuenta como cerca.",
+    "away": "Cuenta como lejos.",
+    "pretend": "Simular que estoy cerca",
+    "log": "Guardar registro",
+    "logHint": "Para pruebas. Al desactivar el registro, se borra.",
+    "emptyLog": "Nada todavía.",
+    "refresh": "Actualizar registro",
+    "back": "Volver"
+  },
+  "status": {
+    "off": {
+      "title": "ProjectNow está apagado.",
+      "body": "Nada se bloquea hasta que actives la accesibilidad."
+    },
+    "noApps": {
+      "title": "¿Qué puede esperar?",
+      "body": "Elige las apps que quieres quitar de en medio.",
+      "cta": "Elegir apps"
+    },
+    "near": {
+      "title": "El feed está fuera de la mesa.",
+      "body": "Estás cerca de tu Focus Device. Aléjate para volver a usar tus apps."
+    },
+    "schedule": {
+      "title": "Tu horario está activo.",
+      "until": "Tus apps se abren de nuevo: {{time}}.",
+      "always": "Tus apps siguen cerradas hasta que cambies el horario."
+    },
+    "open": {
+      "title": "Nada está cerrado ahora.",
+      "body": "Tus apps en Cerca están abiertas. Las de Siempre preguntan primero.",
+      "next": "Próximo horario: {{time}}."
+    },
+    "passes": "Abiertas por ahora",
+    "passUntil": "{{app}} se cierra a las {{time}}.",
+    "blocked": "Apps bloqueadas",
+    "blockedCount_one": "{{count}} app",
+    "blockedCount_other": "{{count}} apps",
+    "some": {
+      "title": "Algunas apps están cerradas.",
+      "all": "Tus apps están cerradas.",
+      "body_one": "Un horario o un límite diario cierra {{count}} app ahora.",
+      "body_other": "Un horario o un límite diario cierra {{count}} apps ahora.",
+      "next": "Próximo cambio de horario: {{time}}."
+    },
+    "opens": "Aperturas hoy",
+    "closedNow": "Cerradas ahora"
+  },
+  "apps": {
+    "title": "Elige apps",
+    "search": "Buscar apps",
+    "none": "No se encontraron apps.",
+    "block": "Bloquear",
+    "near": "Cerca",
+    "always": "Siempre",
+    "categories": {
+      "blocked": "Bloqueadas",
+      "all": "Todas",
+      "social": "Social",
+      "video": "Video",
+      "games": "Juegos",
+      "music": "Música",
+      "news": "Noticias",
+      "photos": "Fotos",
+      "productivity": "Productividad",
+      "other": "Otras"
+    },
+    "empty": "Aún no hay nada bloqueado.",
+    "appOnly": "Solo la app. Su sitio web sigue abierto.",
+    "each": "Una por una",
+    "rules": "Reglas",
+    "unblock": "Dejar de bloquear esta app",
+    "schedules": "Horas en que esta app se cierra, estés donde estés."
+  },
+  "schedules": {
+    "add": "Agregar un horario",
+    "on": "Activo",
+    "off": "Inactivo",
+    "edit": "Editar",
+    "everyDay": "Todos los días",
+    "weekdays": "Entre semana",
+    "weekend": "Fines de semana",
+    "range": "{{start}} a {{end}}",
+    "form": {
+      "new": "Nuevo horario",
+      "edit": "Editar horario",
+      "name": "Nombre",
+      "defaultName": "Horas tranquilas",
+      "days": "Días",
+      "noDays": "Elige al menos un día.",
+      "start": "Empieza",
+      "end": "Termina",
+      "nextDay": "Termina al día siguiente.",
+      "allDay": "Dura 24 horas.",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar horario",
+      "deleteTitle": "¿Eliminar este horario?",
+      "deleteBody": "Tus apps dejarán de cerrarse a estas horas.",
+      "keep": "Conservarlo",
+      "missing": "Este horario ya no existe."
+    },
+    "closes": "Cierra {{name}}",
+    "closesAll": "Cierra todas las apps que elegiste",
+    "groupsOff": "En descanso: los grupos están desactivados.",
+    "inGroup": "En descanso: esta app sigue a su grupo.",
+    "forAll": "Horarios para todas las apps"
+  },
   "header": {
     "switchLanguage": "Cambiar idioma a inglés",
     "pauseMotion": "Pausar movimiento",
@@ -11,7 +211,10 @@
     "today": "Hoy",
     "challenge": "Reto",
     "progress": "Progreso",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "apps": "Apps",
+    "schedules": "Horarios",
+    "device": "Focus Device"
   },
   "today": {
     "eyebrow": "Un Reto de 7 días",
@@ -91,6 +294,136 @@
       "privacy": "Privacidad",
       "about": "Acerca de ProjectNow"
     },
-    "soon": "Pronto"
+    "soon": "Pronto",
+    "test": "Avanzado"
+  },
+  "calibrate": {
+    "progress": "Paso {{step}} de {{steps}}",
+    "start": "Empezar",
+    "again": "Empezar de nuevo",
+    "next": "Listo",
+    "close": "Terminar",
+    "cancel": "Cancelar",
+    "intro": {
+      "title": "Enséñale tu habitación.",
+      "body": "Vas a dejar el teléfono en dos lugares y girarlo unas veces. Cada paso te espera, así que tómate tu tiempo."
+    },
+    "place": {
+      "near": {
+        "title": "Deja el teléfono a {{metres}} m del Focus Device.",
+        "body": "Toca Listo, suéltalo y aléjate un poco. El teléfono vibra al terminar."
+      },
+      "far": {
+        "title": "Ahora déjalo a {{metres}} m.",
+        "body": "En la misma habitación. Toca Listo, suéltalo y aléjate un poco."
+      },
+      "turn": {
+        "title": "Déjalo ahí y gíralo un cuarto de vuelta.",
+        "body": "Toca Listo y suéltalo."
+      },
+      "turnAgain": {
+        "title": "Gíralo otro cuarto de vuelta.",
+        "body": "En el mismo lugar. Toca Listo y suéltalo."
+      },
+      "faceDown": {
+        "title": "El último: boca abajo.",
+        "body": "Toca Listo y pon el teléfono boca abajo en el mismo lugar. Vibra al terminar."
+      }
+    },
+    "settling": {
+      "title": "Suéltalo y aléjate un poco.",
+      "body": "Empieza a medir cuando el teléfono está quieto."
+    },
+    "measuring": {
+      "title": "Midiendo.",
+      "body": "Deja el teléfono donde está."
+    },
+    "done": {
+      "title": "Calibrado.",
+      "body": "Tu Focus Device ya conoce tu habitación. Calibra de nuevo si lo cambias de lugar."
+    },
+    "failed": {
+      "title": "No funcionó.",
+      "body": "No se cambió nada."
+    },
+    "why": {
+      "moved": "El teléfono o algo cercano se movió. Repitamos este paso.",
+      "unsettled": "La señal no dejó de cambiar. Suelta el teléfono y aléjate un poco más.",
+      "too_close": "Parece que sigue cerca del primer lugar. Revisa la distancia o aléjalo un poco más.",
+      "no_signal": "El Focus Device perdió tu teléfono. Acércate e inténtalo de nuevo.",
+      "not_weaker": "Los dos lugares parecían iguales. Revisa las dos distancias."
+    },
+    "disconnected": {
+      "title": "Sin conexión.",
+      "body": "Acércate a tu Focus Device. Podrás empezar cuando se conecte."
+    },
+    "picture": {
+      "turn": "Un teléfono visto desde arriba gira un cuarto de vuelta a la derecha, de vertical a horizontal.",
+      "turnAgain": "Un teléfono visto desde arriba gira otro cuarto de vuelta a la derecha, de horizontal a estar de cabeza.",
+      "faceDown": "Un teléfono visto desde arriba se voltea y su pantalla queda hacia abajo.",
+      "hint": "Visto desde arriba. La línea punteada es donde está ahora.",
+      "replay": "Ver otra vez"
+    }
+  },
+  "groups": {
+    "title": "Grupos de apps",
+    "body": "Junta apps y dales las mismas reglas.",
+    "add": "Nuevo grupo",
+    "new": "Nuevo grupo",
+    "name": "Nombre del grupo",
+    "create": "Crear grupo",
+    "ideas": {
+      "social": "Redes sociales",
+      "video": "Video",
+      "games": "Juegos",
+      "news": "Noticias"
+    },
+    "count_one": "{{count}} app",
+    "count_other": "{{count}} apps",
+    "empty": "Aún no hay apps en este grupo.",
+    "apps": "Apps",
+    "choose": "Elegir apps",
+    "chooseBody": "Una app puede estar en un grupo. De ahí vienen sus reglas.",
+    "inside": "En el grupo",
+    "putIn": "Agregar",
+    "movesFrom": "Está en {{name}}. Si la agregas aquí, se cambia.",
+    "takeOut": "Sacar",
+    "follows": "Sigue a {{name}}",
+    "open": "Abrir {{name}}",
+    "ownRules": "Sácala para darle sus propias reglas. Sigue bloqueada.",
+    "sharing": "Cómo se cuentan",
+    "together": "Para todo el grupo",
+    "apart": "Para cada app",
+    "togetherBody_one": "{{count}} apertura al día para todas estas apps juntas.",
+    "togetherBody_other": "{{count}} aperturas al día para todas estas apps juntas.",
+    "apartBody_one": "{{count}} apertura al día para cada app.",
+    "apartBody_other": "{{count}} aperturas al día para cada app.",
+    "schedules": "Horas en que este grupo se cierra, estés donde estés.",
+    "done": "Listo",
+    "delete": "Eliminar grupo",
+    "deleteTitle": "¿Eliminar este grupo?",
+    "deleteBody": "También se eliminan sus horarios. Las apps siguen bloqueadas, cada una con sus propias reglas.",
+    "keep": "Conservarlo",
+    "missing": "Este grupo ya no existe.",
+    "off": "Los grupos están desactivados, así que estas reglas descansan. Puedes activarlos en Ajustes.",
+    "switchOn": "Activados",
+    "switchOff": "Desactivados",
+    "onBody": "Las apps de un grupo siguen las reglas del grupo.",
+    "offBody": "Cada app sigue sus propias reglas. Tus grupos se guardan para después."
+  },
+  "rules": {
+    "when": "Cuándo se bloquea",
+    "nearBody": "Cerrada cerca de tu Focus Device. Abierta en cualquier otro lugar.",
+    "alwaysBody": "Cerrada cerca de tu Focus Device. En cualquier otro lugar pregunta antes de abrirse.",
+    "nearSummary": "Solo cerca de tu Focus Device",
+    "opens": "Aperturas al día",
+    "fewer": "Una apertura menos",
+    "more": "Una apertura más",
+    "length": "Tiempo de cada apertura",
+    "someOpens_one": "{{count}} apertura al día, {{minutes}} min",
+    "someOpens_other": "{{count}} aperturas al día, {{minutes}} min cada una",
+    "used_one": "Hoy usaste {{used}} de {{count}} apertura.",
+    "used_other": "Hoy usaste {{used}} de {{count}} aperturas.",
+    "total": "Máximo {{minutes}} minutos al día."
   }
 }

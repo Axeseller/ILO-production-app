@@ -21,7 +21,7 @@ const PALETTES: Record<ButtonVariant, { rest: Palette; active: Palette }> = {
     active: { fill: colors.text2, border: colors.text2, label: colors.bg },
   },
   toggle: {
-    rest: { fill: colors.transparent, border: colors.hairlineStrong, label: colors.text },
+    rest: { fill: colors.raised2, border: colors.raised2, label: colors.text },
     active: { fill: colors.emberSoft, border: colors.ember, label: colors.text },
   },
   pill: {
@@ -76,7 +76,7 @@ export function Button({ children, variant = 'primary', arrow = false, pressed =
       accessibilityRole="button"
       accessibilityState={isToggle ? { selected: pressed, disabled: !!rest.disabled } : { disabled: !!rest.disabled }}
       hitSlop={variant === 'pill' ? PILL_HIT_SLOP : undefined}
-      focusRadius={variant === 'pill' ? radius.full : radius.button}
+      focusRadius={radius.full}
       {...rest}
       onPressIn={feedback.onPressIn}
       onPressOut={feedback.onPressOut}
@@ -106,8 +106,8 @@ const styles = StyleSheet.create({
     gap: spacing[2],
     borderWidth: layout.hairlineWidth,
   },
-  primary: { minHeight: layout.control.primary, paddingHorizontal: spacing[5], borderRadius: radius.button },
-  toggle: { minHeight: layout.control.toggle, paddingHorizontal: spacing[4], borderRadius: radius.button },
+  primary: { minHeight: layout.control.primary, paddingHorizontal: spacing[6], borderRadius: radius.full },
+  toggle: { minHeight: layout.control.toggle, paddingHorizontal: spacing[4], borderRadius: radius.full },
   pill: { minHeight: layout.control.pill, paddingHorizontal: spacing[4], borderRadius: radius.full },
   text: { minHeight: layout.tapTarget, paddingHorizontal: 0, borderWidth: 0 },
   underline: { textDecorationLine: 'underline' },

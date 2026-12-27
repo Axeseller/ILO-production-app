@@ -2,6 +2,206 @@
   "brand": {
     "name": "ProjectNow"
   },
+  "welcome": {
+    "title": "Wake up.",
+    "subtitle": "Take your attention back.",
+    "body": "Less scrolling. More living.",
+    "cta": "Get started"
+  },
+  "setup": {
+    "step": "Step {{step}} of 3",
+    "next": "Continue",
+    "later": "Do this later",
+    "finish": "Finish",
+    "service": {
+      "title": "Let it cover your apps.",
+      "body": "ProjectNow uses an accessibility service to see which app is open and cover the ones you choose. In Vanadium and Firefox it also reads the address bar, to cover their websites. Nothing else on your screen.",
+      "how": "In the next screen, choose ProjectNow and turn it on. Then come back.",
+      "done": "It is on. You can continue.",
+      "greyed": "Is it greyed out?",
+      "greyedBody": "Android restricts apps installed from a file. Open the app info, tap the three dots at the top, then Allow restricted settings. After that, try again.",
+      "appInfo": "Open app info",
+      "advanced": "Advanced Protection is on for this phone. It can keep ProjectNow from running."
+    },
+    "device": {
+      "title": "Connect your Focus Device.",
+      "body": "Your apps close when you are near it and open again when you walk away."
+    },
+    "apps": {
+      "title": "What can wait?",
+      "body": "Near blocks only near your Focus Device. Always also asks when you are away."
+    }
+  },
+  "service": {
+    "title": "Accessibility",
+    "waiting": "On, but not connected yet.",
+    "open": "Open accessibility settings",
+    "turnOn": "Turn it on"
+  },
+  "device": {
+    "title": "Focus Device",
+    "not_chosen": "Not connected yet.",
+    "service_off": "Turn on accessibility to connect.",
+    "no_permission": "ProjectNow needs permission to use Bluetooth.",
+    "bluetooth_off": "Bluetooth is off.",
+    "not_paired": "No longer paired with this phone. Pair it again.",
+    "searching": "Looking for your Focus Device.",
+    "connected": "Connected.",
+    "find": "Connect Focus Device",
+    "choose": "Choose your Focus Device.",
+    "nonePaired": "Not paired with this phone yet. Hold the button on your Focus Device for 3 seconds, then pair it.",
+    "pair": "Pair in Bluetooth settings",
+    "forget": "Use another device",
+    "no_range": "Connected, but it cannot tell how near you are. Forget it in Bluetooth settings and pair it again.",
+    "noDistance": "Measuring the distance.",
+    "distance": "About {{metres}} m away.",
+    "blockWithin": "Block within",
+    "blockWithinMetres": "Block within {{metres}} metres",
+    "calibrate": "Calibrate distance",
+    "open": "Focus Device settings",
+    "picture": "The Focus Device, a round dark puck with an orange light, with app tiles around it.",
+    "lookInside": "Look inside",
+    "close": "Put it together",
+    "calibrateBody": "Teach it your room, for a better distance."
+  },
+  "websites": {
+    "title": "Websites",
+    "body": "The websites of your blocked apps close too, in Vanadium and Firefox. We read only the address bar, and addresses never leave your phone."
+  },
+  "dns": {
+    "title": "Extra: other browsers, through DNS",
+    "body": "Closes websites in every browser while your Focus Device is active. It is slow: expect up to 5 minutes to close and to open again, and apps can stay empty for as long.",
+    "privacy": "Our server learns which of these services you block, your schedule hours, and when you are near your Focus Device. Never your other apps.",
+    "code": "Setup code",
+    "connect": "Connect",
+    "failed": {
+      "wrong_code": "That code is not right.",
+      "too_many": "Too many tries. Wait an hour, then try again.",
+      "unreachable": "The server could not be reached. Check your connection and try again."
+    },
+    "enter": "One step left. In your network settings, open Private DNS, choose the provider hostname option and enter this:",
+    "other": "Private DNS points somewhere else. Change it to this:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "open": "Open network settings",
+    "serviceOff": "Turn on accessibility to close websites.",
+    "inSync": "On. It can take up to 5 minutes to follow.",
+    "outOfSync": "DNS is out of sync, and we keep trying. Your apps, Vanadium and Firefox do not depend on it.",
+    "disconnect": "Turn off DNS blocking",
+    "disconnectFailed": "The server could not be reached, so it is still on. Try again.",
+    "disconnected": "Also set Private DNS back to Automatic.",
+    "vpn": "A VPN is on, and Private DNS may not work through it. In your VPN app, exclude ProjectNow and your browsers, or turn the VPN off.",
+    "on": "Extra: DNS is on"
+  },
+  "test": {
+    "near": "Counted as near.",
+    "away": "Counted as away.",
+    "pretend": "Pretend to be near",
+    "log": "Record log",
+    "logHint": "For testing. Turning the log off clears it.",
+    "emptyLog": "Nothing yet.",
+    "refresh": "Refresh log",
+    "back": "Back"
+  },
+  "status": {
+    "off": {
+      "title": "ProjectNow is off.",
+      "body": "Nothing is blocked until you turn on accessibility."
+    },
+    "noApps": {
+      "title": "What can wait?",
+      "body": "Choose the apps you want out of the way.",
+      "cta": "Choose apps"
+    },
+    "near": {
+      "title": "The feed is off the table.",
+      "body": "You are near your Focus Device. Step away to use your apps again."
+    },
+    "schedule": {
+      "title": "Your schedule is on.",
+      "until": "Your apps open again: {{time}}.",
+      "always": "Your apps stay closed until you change the schedule."
+    },
+    "open": {
+      "title": "Nothing is closed right now.",
+      "body": "Your Near apps are open. Your Always apps ask first.",
+      "next": "Next schedule: {{time}}."
+    },
+    "passes": "Open for now",
+    "passUntil": "{{app}} closes at {{time}}.",
+    "blocked": "Blocked apps",
+    "blockedCount_one": "{{count}} app",
+    "blockedCount_other": "{{count}} apps",
+    "some": {
+      "title": "Some apps are closed.",
+      "all": "Your apps are closed.",
+      "body_one": "A schedule or a daily limit closes {{count}} app right now.",
+      "body_other": "A schedule or a daily limit closes {{count}} apps right now.",
+      "next": "Next schedule change: {{time}}."
+    },
+    "opens": "Opens today",
+    "closedNow": "Closed now"
+  },
+  "apps": {
+    "title": "Choose apps",
+    "search": "Search apps",
+    "none": "No apps found.",
+    "block": "Block",
+    "near": "Near",
+    "always": "Always",
+    "categories": {
+      "blocked": "Blocked",
+      "all": "All",
+      "social": "Social",
+      "video": "Video",
+      "games": "Games",
+      "music": "Music",
+      "news": "News",
+      "photos": "Photos",
+      "productivity": "Productivity",
+      "other": "Other"
+    },
+    "empty": "Nothing is blocked yet.",
+    "appOnly": "App only. Its website stays open.",
+    "each": "One by one",
+    "rules": "Rules",
+    "unblock": "Stop blocking this app",
+    "schedules": "Hours when this app is closed, wherever you are."
+  },
+  "schedules": {
+    "add": "Add a schedule",
+    "on": "On",
+    "off": "Off",
+    "edit": "Edit",
+    "everyDay": "Every day",
+    "weekdays": "Weekdays",
+    "weekend": "Weekends",
+    "range": "{{start}} to {{end}}",
+    "form": {
+      "new": "New schedule",
+      "edit": "Edit schedule",
+      "name": "Name",
+      "defaultName": "Quiet hours",
+      "days": "Days",
+      "noDays": "Choose at least one day.",
+      "start": "Starts",
+      "end": "Ends",
+      "nextDay": "It ends the next day.",
+      "allDay": "It lasts 24 hours.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete schedule",
+      "deleteTitle": "Delete this schedule?",
+      "deleteBody": "Your apps stop closing at these hours.",
+      "keep": "Keep it",
+      "missing": "This schedule no longer exists."
+    },
+    "closes": "Closes {{name}}",
+    "closesAll": "Closes all your chosen apps",
+    "groupsOff": "Resting: app groups are off.",
+    "inGroup": "Resting: this app follows its group.",
+    "forAll": "Schedules for all apps"
+  },
   "header": {
     "switchLanguage": "Switch language to Spanish",
     "pauseMotion": "Pause motion",
@@ -11,7 +211,10 @@
     "today": "Today",
     "challenge": "Challenge",
     "progress": "Progress",
-    "settings": "Settings"
+    "settings": "Settings",
+    "apps": "Apps",
+    "schedules": "Schedules",
+    "device": "Focus Device"
   },
   "today": {
     "eyebrow": "A 7-day Challenge",
@@ -91,6 +294,136 @@
       "privacy": "Privacy",
       "about": "About ProjectNow"
     },
-    "soon": "Soon"
+    "soon": "Soon",
+    "test": "Advanced"
+  },
+  "calibrate": {
+    "progress": "Step {{step}} of {{steps}}",
+    "start": "Start",
+    "again": "Start again",
+    "next": "Ready",
+    "close": "Done",
+    "cancel": "Cancel",
+    "intro": {
+      "title": "Teach it your room.",
+      "body": "You will lay your phone in two places and turn it a few times. Every step waits for you, so take your time."
+    },
+    "place": {
+      "near": {
+        "title": "Lay your phone {{metres}} m from the Focus Device.",
+        "body": "Tap Ready, let go and step back. Your phone vibrates when it is done."
+      },
+      "far": {
+        "title": "Now lay it {{metres}} m away.",
+        "body": "Keep it in the same room. Tap Ready, let go and step back."
+      },
+      "turn": {
+        "title": "Leave it there and turn it a quarter turn.",
+        "body": "Tap Ready and let go."
+      },
+      "turnAgain": {
+        "title": "Turn it another quarter turn.",
+        "body": "Keep it in the same place. Tap Ready and let go."
+      },
+      "faceDown": {
+        "title": "Last one: face down.",
+        "body": "Tap Ready, then turn your phone face down in the same place. It vibrates when it is done."
+      }
+    },
+    "settling": {
+      "title": "Let go and step back.",
+      "body": "It starts measuring once your phone lies still."
+    },
+    "measuring": {
+      "title": "Measuring.",
+      "body": "Leave your phone where it is."
+    },
+    "done": {
+      "title": "Calibrated.",
+      "body": "Your Focus Device now knows your room. Calibrate again if you move it."
+    },
+    "failed": {
+      "title": "That did not work.",
+      "body": "Nothing was changed."
+    },
+    "why": {
+      "moved": "Your phone or something near it moved. Let us do this step again.",
+      "unsettled": "The signal kept changing. Put your phone down and step back a little further.",
+      "too_close": "It still seems close to the first spot. Check the distance, or move it a little further.",
+      "no_signal": "The Focus Device lost your phone. Move closer and try again.",
+      "not_weaker": "Both places looked the same. Check the two distances."
+    },
+    "disconnected": {
+      "title": "Not connected.",
+      "body": "Move closer to your Focus Device. You can start when it connects."
+    },
+    "picture": {
+      "turn": "A phone seen from above turns a quarter turn to the right, from upright to sideways.",
+      "turnAgain": "A phone seen from above turns another quarter turn to the right, from sideways to upside down.",
+      "faceDown": "A phone seen from above turns over, so its screen faces down.",
+      "hint": "Seen from above. The dashed line is where it lies now.",
+      "replay": "Show it again"
+    }
+  },
+  "groups": {
+    "title": "App groups",
+    "body": "Put apps together and give them the same rules.",
+    "add": "New group",
+    "new": "New group",
+    "name": "Group name",
+    "create": "Create group",
+    "ideas": {
+      "social": "Social media",
+      "video": "Video",
+      "games": "Games",
+      "news": "News"
+    },
+    "count_one": "{{count}} app",
+    "count_other": "{{count}} apps",
+    "empty": "No apps in this group yet.",
+    "apps": "Apps",
+    "choose": "Choose apps",
+    "chooseBody": "An app can be in one group. Its rules come from there.",
+    "inside": "In group",
+    "putIn": "Add",
+    "movesFrom": "Now in {{name}}. Adding it here moves it.",
+    "takeOut": "Take out",
+    "follows": "Follows {{name}}",
+    "open": "Open {{name}}",
+    "ownRules": "Take it out to give it its own rules. It stays blocked.",
+    "sharing": "How opens count",
+    "together": "For the whole group",
+    "apart": "For each app",
+    "togetherBody_one": "{{count}} open a day for all these apps together.",
+    "togetherBody_other": "{{count}} opens a day for all these apps together.",
+    "apartBody_one": "{{count}} open a day for each app.",
+    "apartBody_other": "{{count}} opens a day for each app.",
+    "schedules": "Hours when this group is closed, wherever you are.",
+    "done": "Done",
+    "delete": "Delete group",
+    "deleteTitle": "Delete this group?",
+    "deleteBody": "Its schedules go too. The apps stay blocked, each by its own rules.",
+    "keep": "Keep it",
+    "missing": "This group no longer exists.",
+    "off": "App groups are off, so these rules rest. You can turn groups on in Settings.",
+    "switchOn": "On",
+    "switchOff": "Off",
+    "onBody": "Apps in a group follow the rules of the group.",
+    "offBody": "Each app follows its own rules. Your groups are kept for later."
+  },
+  "rules": {
+    "when": "When it is blocked",
+    "nearBody": "Closed near your Focus Device. Open everywhere else.",
+    "alwaysBody": "Closed near your Focus Device. Everywhere else it asks before it opens.",
+    "nearSummary": "Only near your Focus Device",
+    "opens": "Opens a day",
+    "fewer": "One open less",
+    "more": "One open more",
+    "length": "Time for each open",
+    "someOpens_one": "{{count}} open a day, {{minutes}} min",
+    "someOpens_other": "{{count}} opens a day, {{minutes}} min each",
+    "used_one": "{{used}} of {{count}} open used today.",
+    "used_other": "{{used}} of {{count}} opens used today.",
+    "total": "{{minutes}} minutes a day at most."
   }
 }

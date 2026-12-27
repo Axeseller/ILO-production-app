@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "projectnow-dns",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{ "name": "DNS_PROFILE", "class_name": "DnsProfile" }]
+  },
+  "exports": {
+    "DnsProfile": { "type": "durable-object", "storage": "sqlite" }
+  },
+  // Set with `wrangler secret put`. README.md says what each one is.
+  "secrets": {
+    "required": ["NEXTDNS_API_KEY", "NEXTDNS_PROFILE_ID", "SETUP_CODE"]
+  }
+}

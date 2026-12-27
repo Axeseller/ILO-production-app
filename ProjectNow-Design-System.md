@@ -55,6 +55,7 @@ The feeling we design for: **waking up with more will and attention than before.
 - Content max `page-max` 1440 with 24–32px gutters; text columns 600–900px (`measure`).
 - Single-column rhythm, `space-21` (84px) between sections, a `hairline` rule between them.
 - **No card chrome.** No drop-shadowed boxes. Depth comes from hairlines, light and glow (`shadow` tokens are glows, not shadows).
+- **In the app** (since December 2026) this is looser: controls and lists sit on `raised` cards with `radius-panel` 28, buttons are pills, a floating pill holds the tabs, and the chosen segment is filled with `ember`. The colors stay the same. Today carries the website's sunrise and the Focus Device tab its model; both keep moving while in view, and Pause motion stops them.
 - Radii: buttons `radius-button` 10, photos `radius-photo` 16, panels `radius-panel` 24, chips and nav CTA `radius-full`.
 
 ### Imagery

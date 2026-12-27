@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mirrors theme/tokens.ts. The only native file that may hold raw colours. -->
+<resources>
+  <color name="pn_bg">#0B0B0C</color>
+  <color name="pn_text">#F4F1EC</color>
+  <color name="pn_text2">#A29E98</color>
+  <color name="pn_ember">#E2723B</color>
+</resources>

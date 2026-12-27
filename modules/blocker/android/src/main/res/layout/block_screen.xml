@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@color/pn_bg"
+  android:clickable="true"
+  android:fillViewport="true">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/pn_space_5"
+    android:paddingTop="@dimen/pn_space_16"
+    android:paddingBottom="@dimen/pn_space_8">
+
+    <TextView
+      style="@style/PnText.Eyebrow"
+      android:text="@string/blocker_brand" />
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:gravity="center"
+      android:orientation="vertical"
+      android:paddingVertical="@dimen/pn_space_8">
+
+      <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/pn_space_8"
+        android:importantForAccessibility="no"
+        android:src="@drawable/pn_horizon_mark" />
+
+      <TextView
+        android:id="@+id/block_title"
+        style="@style/PnText.H2" />
+
+      <TextView
+        android:id="@+id/block_reason"
+        style="@style/PnText"
+        android:layout_marginTop="@dimen/pn_space_3" />
+
+      <TextView
+        android:id="@+id/block_until"
+        style="@style/PnText"
+        android:layout_marginTop="@dimen/pn_space_2" />
+    </LinearLayout>
+
+    <Button
+      android:id="@+id/block_pass"
+      style="@style/PnButton"
+      android:layout_marginBottom="@dimen/pn_space_2" />
+
+    <Button
+      android:id="@+id/block_home"
+      style="@style/PnButton"
+      android:text="@string/block_home" />
+
+    <Button
+      android:id="@+id/block_home_secondary"
+      style="@style/PnButton.Text"
+      android:text="@string/block_home" />
+  </LinearLayout>
+</ScrollView>

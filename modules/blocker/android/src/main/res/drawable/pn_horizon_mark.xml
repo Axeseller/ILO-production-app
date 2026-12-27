@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- assets/horizon-mark.svg, cropped to the mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  android:width="120dp"
+  android:height="40dp"
+  android:viewportWidth="120"
+  android:viewportHeight="40">
+  <path android:fillColor="@color/pn_text" android:pathData="M24 36a36 36 0 0 1 72 0z" />
+  <path android:fillColor="@color/pn_text" android:pathData="M0 36h120v4H0z" />
+</vector>

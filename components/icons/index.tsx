@@ -1,4 +1,4 @@
-import { Circle, Line, Path, Rect } from 'react-native-svg';
+import { Circle, Ellipse, Line, Path, Rect } from 'react-native-svg';
 
 import { IconFrame, type IconProps } from './IconFrame';
 
@@ -90,6 +90,46 @@ export function CheckIcon(props: IconProps) {
   return (
     <IconFrame {...props}>
       <Path d="M3.5 8.5l3 3 6-7" />
+    </IconFrame>
+  );
+}
+
+/** The Focus Device: a puck with its light. */
+export function DeviceIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Ellipse cx={8} cy={5.5} rx={5.75} ry={2.5} />
+      <Path d="M2.25 5.5v5c0 1.4 2.6 2.5 5.75 2.5s5.75-1.1 5.75-2.5v-5" />
+      <Path d="M6 10.4c1.3.2 2.7.2 4 0" />
+    </IconFrame>
+  );
+}
+
+export function ChevronIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Path d="M6 3.5L10.5 8 6 12.5" />
+    </IconFrame>
+  );
+}
+
+/** Four apps on a grid. */
+export function AppsIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Rect x={2.5} y={2.5} width={4.5} height={4.5} rx={1.25} />
+      <Rect x={9} y={2.5} width={4.5} height={4.5} rx={1.25} />
+      <Rect x={2.5} y={9} width={4.5} height={4.5} rx={1.25} />
+      <Rect x={9} y={9} width={4.5} height={4.5} rx={1.25} />
+    </IconFrame>
+  );
+}
+
+export function SchedulesIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Circle cx={8} cy={8} r={5.75} />
+      <Path d="M8 4.75V8l2.25 1.5" />
     </IconFrame>
   );
 }

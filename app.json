@@ -9,11 +9,11 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0B0B0C",
     "ios": {
-      "bundleIdentifier": "com.yourorg.projectnow",
+      "bundleIdentifier": "com.projectnow.app",
       "supportsTablet": true
     },
     "android": {
-      "package": "com.yourorg.projectnow",
+      "package": "com.projectnow.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0B0B0C"
@@ -30,10 +30,14 @@
           "imageWidth": 200,
           "backgroundColor": "#0B0B0C"
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "dnsServer": "https://projectnow-dns.axelmeinersv.workers.dev"
     }
   }
 }
