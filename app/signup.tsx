@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     color: colors.text,
     borderWidth: 1,
     borderColor: colors.hairlineStrong,
-    borderRadius: radius.button,
+    borderRadius: radius.full,
     minHeight: 48,
     paddingHorizontal: spacing[4],
     fontSize: 16,

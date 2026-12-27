@@ -7,47 +7,100 @@ import java.util.TimeZone
  * shared/policy-cases.json. Change them together.
  */
 object PolicyEngine {
-  const val PASS_LENGTH_MS = 15 * 60_000L
-
   private const val MINUTE_MS = 60_000L
   private const val DAY_MS = 24 * 60 * MINUTE_MS
 
   fun decide(input: EngineInput, packageName: String): Decision {
-    val app = input.rules.apps.find { it.packageName == packageName }
+    val rules = input.rules
+    val app = rules.apps.find { it.packageName == packageName }
       ?: return Decision(AppVerdict.OPEN, LockReason.NONE)
     if (input.inRange) return Decision(AppVerdict.LOCKED, LockReason.FOCUS_DEVICE)
 
     val zone = TimeZone.getTimeZone(input.timeZone)
-    val schedules = input.rules.schedules
+    val schedules = schedulesFor(rules, packageName)
     val scheduleChange = nextScheduleChange(schedules, input.nowMs, zone)
     if (scheduleLocked(schedules, input.nowMs, zone)) {
       return Decision(AppVerdict.LOCKED, LockReason.SCHEDULE, scheduleChange)
     }
-    if (app.mode == BlockMode.NEAR) return Decision(AppVerdict.OPEN, LockReason.NONE, scheduleChange)
+    val group = groupOf(rules, packageName)
+    if ((group?.mode ?: app.mode) == BlockMode.NEAR) return Decision(AppVerdict.OPEN, LockReason.NONE, scheduleChange)
 
     val passEnds = survivingPasses(input).filter { it.packageName == packageName }.maxOfOrNull { it.endsAtMs }
-      ?: return Decision(AppVerdict.GATED, LockReason.NONE, scheduleChange)
-    return Decision(AppVerdict.OPEN, LockReason.NONE, minOf(passEnds, scheduleChange ?: passEnds), passEnds)
+    if (passEnds != null) {
+      return Decision(AppVerdict.OPEN, LockReason.NONE, minOf(passEnds, scheduleChange ?: passEnds), passEnds)
+    }
+
+    val limit = group?.limit ?: app.limit
+    val counted = if (group?.sharedOpens == true) group.packages else setOf(packageName)
+    val left = maxOf(0, limit.opensPerDay - opensToday(input).count { it.packageName in counted })
+    val midnight = nextMidnight(input.nowMs, zone)
+    val nextChange = minOf(midnight, scheduleChange ?: midnight)
+    if (left == 0) return Decision(AppVerdict.LOCKED, LockReason.LIMIT, nextChange, opensLeft = 0)
+    return Decision(AppVerdict.GATED, LockReason.NONE, nextChange, opensLeft = left, openMinutes = limit.minutes)
   }
 
   /** Passes still valid. Any lock that is on now, or that a schedule started during the pass, ends it. */
   fun survivingPasses(input: EngineInput): List<Pass> {
+    if (input.inRange) return emptyList()
     val zone = TimeZone.getTimeZone(input.timeZone)
-    val schedules = input.rules.schedules
-    if (input.inRange || scheduleLocked(schedules, input.nowMs, zone)) return emptyList()
     return input.passes.filter { pass ->
+      val schedules = schedulesFor(input.rules, pass.packageName)
       input.nowMs >= pass.startedAtMs && input.nowMs < pass.endsAtMs &&
+        !scheduleLocked(schedules, input.nowMs, zone) &&
         (nextScheduleChange(schedules, pass.startedAtMs, zone)?.let { it > input.nowMs } ?: true)
     }
   }
 
+  /** Opens that count today. Later days stay too, so moving the clock back and forth forgets nothing. */
+  fun opensToday(input: EngineInput): List<Open> {
+    val zone = TimeZone.getTimeZone(input.timeZone)
+    val today = localDay(input.nowMs, zone)
+    return input.opens.filter { localDay(it.atMs, zone) >= today }
+  }
+
   /** A new pass, or null when the app is locked or needs none. */
-  fun startPass(input: EngineInput, packageName: String): Pass? =
-    if (decide(input, packageName).verdict == AppVerdict.GATED) {
-      Pass(packageName, input.nowMs, input.nowMs + PASS_LENGTH_MS)
-    } else {
-      null
+  fun startPass(input: EngineInput, packageName: String): Pass? {
+    val decision = decide(input, packageName)
+    if (decision.verdict != AppVerdict.GATED) return null
+    return Pass(packageName, input.nowMs, input.nowMs + decision.openMinutes!! * MINUTE_MS)
+  }
+
+  /** When a schedule next closes or opens any chosen app. */
+  fun nextScheduleChange(input: EngineInput): Long? {
+    val zone = TimeZone.getTimeZone(input.timeZone)
+    return input.rules.apps.mapNotNull {
+      nextScheduleChange(schedulesFor(input.rules, it.packageName), input.nowMs, zone)
+    }.minOrNull()
+  }
+
+  /** The group whose rules an app follows. Null while groups are off. */
+  private fun groupOf(rules: Rules, packageName: String): AppGroup? =
+    if (rules.groupsEnabled) rules.groups.find { packageName in it.packages } else null
+
+  private fun schedulesFor(rules: Rules, packageName: String): List<Schedule> {
+    val group = groupOf(rules, packageName)
+    return rules.schedules.filter {
+      when {
+        it.groupId != null -> it.groupId == group?.id
+        it.packageName != null -> group == null && it.packageName == packageName
+        else -> true
+      }
     }
+  }
+
+  private fun localDay(epochMs: Long, zone: TimeZone) = Math.floorDiv(epochMs + zone.getOffset(epochMs), DAY_MS)
+
+  /** Two guesses, so a moment next to a clock change is not missed. */
+  private fun epochsAt(localMs: Long, zone: TimeZone): List<Long> {
+    val first = localMs - zone.getOffset(localMs)
+    return listOf(first, localMs - zone.getOffset(first))
+  }
+
+  private fun nextMidnight(fromMs: Long, zone: TimeZone): Long {
+    val today = localDay(fromMs, zone)
+    val guesses = epochsAt((today + 1) * DAY_MS, zone)
+    return guesses.filter { localDay(it, zone) > today }.minOrNull() ?: guesses.max()
+  }
 
   private fun covers(schedule: Schedule, weekday: Int, minute: Int): Boolean {
     val (startMin, endMin) = schedule.startMin to schedule.endMin
@@ -66,17 +119,13 @@ object PolicyEngine {
 
   /** First moment after [fromMs] when the combined schedule lock turns on or off. */
   private fun nextScheduleChange(schedules: List<Schedule>, fromMs: Long, zone: TimeZone): Long? {
-    val today = Math.floorDiv(fromMs + zone.getOffset(fromMs), DAY_MS)
+    val today = localDay(fromMs, zone)
     val candidates = sortedSetOf<Long>()
     for (schedule in schedules) {
       if (!schedule.enabled) continue
       for (day in today..today + 8) {
         for (minute in intArrayOf(schedule.startMin, schedule.endMin)) {
-          val local = day * DAY_MS + minute * MINUTE_MS
-          // Two guesses, so a boundary next to a clock change is not missed.
-          val first = local - zone.getOffset(local)
-          candidates += first
-          candidates += local - zone.getOffset(first)
+          candidates += epochsAt(day * DAY_MS + minute * MINUTE_MS, zone)
         }
       }
     }

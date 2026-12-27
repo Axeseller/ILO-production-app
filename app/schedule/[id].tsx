@@ -8,23 +8,34 @@ import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { TextField } from '@/components/TextField';
-import { updateRules, useRules } from '@/hooks/useRules';
+import { useAppRules } from '@/hooks/useAppRules';
+import { updateRules } from '@/hooks/useRules';
+import { useScheduleTarget } from '@/hooks/useScheduleTarget';
+import { newId, type ScheduleTarget } from '@/lib/rules';
 import { dateToMinutes, dayName, formatMinutes, minutesToDate, uses24Hours, WEEKDAYS } from '@/lib/time';
 import type { Schedule } from '@/modules/blocker/src';
-import { spacing } from '@/theme/tokens';
+import { layout, NAME_LENGTH, spacing } from '@/theme/tokens';
 
 const NEW = 'new';
-const NAME_LENGTH = 40;
-const blank: Omit<Schedule, 'id'> = { name: '', days: [1, 2, 3, 4, 5], startMin: 22 * 60, endMin: 7 * 60, enabled: true };
+const blank = { name: '', days: [1, 2, 3, 4, 5], startMin: 22 * 60, endMin: 7 * 60, enabled: true };
 
 export default function ScheduleScreen() {
   const { t } = useTranslation();
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const rules = useRules();
+  // A new schedule for one group or one app names it here.
+  const { id, groupId = null, packageName = null } = useLocalSearchParams<{
+    id: string;
+    groupId?: string;
+    packageName?: string;
+  }>();
+  const { rules, labelOf } = useAppRules();
+  const targetOf = useScheduleTarget(rules, labelOf);
 
   if (!rules) return <Screen>{null}</Screen>;
   const existing = rules.schedules.find((schedule) => schedule.id === id);
-  if (existing || id === NEW) return <ScheduleForm existing={existing} />;
+  if (existing || id === NEW) {
+    const target = existing ?? { groupId, packageName };
+    return <ScheduleForm existing={existing} target={target} targetText={targetOf(target)} />;
+  }
   return (
     <Screen>
       <Text variant="body">{t('schedules.form.missing')}</Text>
@@ -33,9 +44,17 @@ export default function ScheduleScreen() {
   );
 }
 
-function ScheduleForm({ existing }: { existing: Schedule | undefined }) {
+interface ScheduleFormProps {
+  existing: Schedule | undefined;
+  target: ScheduleTarget;
+  targetText: string;
+}
+
+function ScheduleForm({ existing, target, targetText }: ScheduleFormProps) {
   const { t, i18n } = useTranslation();
-  const [draft, setDraft] = useState(existing ?? blank);
+  const [draft, setDraft] = useState<Omit<Schedule, 'id'>>(
+    existing ?? { ...blank, groupId: target.groupId, packageName: target.packageName },
+  );
   const change = (part: Partial<Schedule>) => setDraft((current) => ({ ...current, ...part }));
 
   const toggleDay = (day: number) =>
@@ -48,7 +67,7 @@ function ScheduleForm({ existing }: { existing: Schedule | undefined }) {
   const save = () => {
     const schedule: Schedule = {
       ...draft,
-      id: existing?.id ?? Date.now().toString(36),
+      id: existing?.id ?? newId(),
       name: draft.name.trim() || t('schedules.form.defaultName'),
     };
     updateRules((rules) => ({
@@ -77,7 +96,10 @@ function ScheduleForm({ existing }: { existing: Schedule | undefined }) {
 
   return (
     <Screen>
-      <Text variant="h2">{t(existing ? 'schedules.form.edit' : 'schedules.form.new')}</Text>
+      <View style={styles.group}>
+        <Text variant="h2">{t(existing ? 'schedules.form.edit' : 'schedules.form.new')}</Text>
+        <Text variant="body">{targetText}</Text>
+      </View>
 
       <View style={styles.group}>
         <Text variant="label">{t('schedules.form.name')}</Text>
@@ -163,12 +185,10 @@ function TimeRow({ label, minutes, onChange }: TimeRowProps) {
   );
 }
 
-const DISABLED_OPACITY = 0.4;
-
 const styles = StyleSheet.create({
   group: { gap: spacing[3] },
   days: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
   time: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  disabled: { opacity: DISABLED_OPACITY },
+  disabled: { opacity: layout.disabledOpacity },
   start: { alignSelf: 'flex-start' },
 });

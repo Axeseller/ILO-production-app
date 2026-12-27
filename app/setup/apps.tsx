@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppBrowser } from '@/components/AppBrowser';
+import { AppRuleList } from '@/components/AppRuleList';
 import { Button } from '@/components/Button';
 import { Eyebrow } from '@/components/Eyebrow';
 import { Hairline } from '@/components/Hairline';
@@ -25,7 +25,7 @@ export default function SetupAppsScreen() {
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <View style={styles.list}>
-        <AppBrowser
+        <AppRuleList
           initialFilter="all"
           header={
             <View style={styles.heading}>

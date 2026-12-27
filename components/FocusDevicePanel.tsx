@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AppState, Linking, PermissionsAndroid, StyleSheet, View } from 'react-native';
+import { AppState, Linking, PermissionsAndroid, StyleSheet } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from './Button';
+import { Card, LinkCard } from './Card';
+import { Segmented } from './Segmented';
 import { Text } from './Text';
 import { blocker, type BlockerState, type PairedDevice } from '@/modules/blocker/src';
-import { spacing } from '@/theme/tokens';
 
 const FOCUS_DEVICE_NAME = 'Focus Device';
 const BLOCK_METRES = [1, 2, 3, 4, 6] as const;
@@ -19,9 +20,9 @@ interface FocusDevicePanelProps {
   refresh: () => Promise<void>;
 }
 
-/** Connects the paired Focus Device, then shows its distance and settings. */
+/** Connects the paired Focus Device, then shows its settings. The screen around it says how it is doing. */
 export function FocusDevicePanel({ state, refresh }: FocusDevicePanelProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [paired, setPaired] = useState<PairedDevice[] | null>(null);
 
   const chooseDevice = useCallback(
@@ -71,71 +72,53 @@ export function FocusDevicePanel({ state, refresh }: FocusDevicePanelProps) {
     }
   };
 
-  const metres = (cm: number) =>
-    (cm / 100).toLocaleString(i18n.language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const link = state.link ?? (state.deviceAddress ? 'service_off' : 'not_chosen');
   const needsBluetooth = link === 'bluetooth_off' || link === 'not_paired' || link === 'no_range';
+  const canFind = !paired && (!state.deviceAddress || link === 'no_permission');
 
   return (
-    <View style={styles.group}>
-      <Text variant="body">{t(`device.${link}`)}</Text>
+    <>
       {connected && (
         <>
-          <Text variant="body">
-            {state.distanceCm === null
-              ? t('device.noDistance')
-              : t('device.distance', { metres: metres(state.distanceCm) })}
-          </Text>
-          <Text variant="label">{t('device.blockWithin')}</Text>
-          <View style={styles.options}>
-            {BLOCK_METRES.map((value) => (
-              <Button
-                key={value}
-                variant="toggle"
-                pressed={state.blockCm === value * 100}
-                accessibilityLabel={t('device.blockWithinMetres', { metres: value })}
-                onPress={() => blocker.setBlockDistance(value * 100)}
-              >
-                {`${value} m`}
-              </Button>
-            ))}
-          </View>
-          <Button variant="toggle" onPress={() => router.push('/calibrate')}>
-            {t('device.calibrate')}
-          </Button>
+          <Card title={t('device.blockWithin')}>
+            <Segmented
+              options={BLOCK_METRES.map((value) => ({
+                value,
+                label: `${value} m`,
+                accessibilityLabel: t('device.blockWithinMetres', { metres: value }),
+              }))}
+              value={state.blockCm === null ? null : state.blockCm / 100}
+              onChange={(value) => blocker.setBlockDistance(value * 100)}
+            />
+          </Card>
+          <LinkCard
+            title={t('device.calibrate')}
+            body={t('device.calibrateBody')}
+            onPress={() => router.push('/calibrate')}
+          />
         </>
       )}
-      {paired && (
-        <>
-          <Text variant="body">{t(paired.length ? 'device.choose' : 'device.nonePaired')}</Text>
-          {paired.map((device) => (
+      {(paired || needsBluetooth) && (
+        <Card>
+          {paired && <Text variant="body">{t(paired.length ? 'device.choose' : 'device.nonePaired')}</Text>}
+          {paired?.map((device) => (
             <Button key={device.address} variant="toggle" onPress={() => chooseDevice(device.address)}>
               {`${device.name} ${device.address.slice(-5)}`}
             </Button>
           ))}
-        </>
+          <Button variant="toggle" onPress={openBluetooth}>
+            {t('device.pair')}
+          </Button>
+        </Card>
       )}
-      {(paired || needsBluetooth) && (
-        <Button variant="toggle" onPress={openBluetooth}>
-          {t('device.pair')}
-        </Button>
-      )}
-      {!paired && (!state.deviceAddress || link === 'no_permission') && (
-        <Button variant="toggle" onPress={findDevice}>
-          {t('device.find')}
-        </Button>
-      )}
+      {canFind && <Button onPress={findDevice}>{t('device.find')}</Button>}
       {state.deviceAddress && (
         <Button variant="text" onPress={() => chooseDevice(null)} style={styles.start}>
           {t('device.forget')}
         </Button>
       )}
-    </View>
+    </>
   );
 }
 
-const styles = StyleSheet.create({
-  group: { gap: spacing[3] },
-  options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
-  start: { alignSelf: 'flex-start' },
-});
+const styles = StyleSheet.create({ start: { alignSelf: 'flex-start' } });

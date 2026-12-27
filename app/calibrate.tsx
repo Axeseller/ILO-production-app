@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/Button';
 import { Eyebrow } from '@/components/Eyebrow';
+import { PhoneTurn } from '@/components/PhoneTurn';
 import { Text } from '@/components/Text';
 import { blocker, type BlockerState } from '@/modules/blocker/src';
 import { colors, spacing } from '@/theme/tokens';
@@ -67,6 +68,8 @@ export default function CalibrateScreen() {
           </Text>
         </View>
       )}
+
+      {connected && phase === 'ready' && place !== 'near' && place !== 'far' && <PhoneTurn key={place} turn={place} />}
 
       {connected && (phase === 'intro' || phase === 'failed') && (
         <Button arrow onPress={() => blocker.calibrate('start')}>

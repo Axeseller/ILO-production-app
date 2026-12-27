@@ -5,7 +5,8 @@ import org.json.JSONObject
 
 /**
  * All the DNS server is told: which services to block and when. Never the app list, the names of
- * schedules, or apps the server cannot block.
+ * schedules, or apps the server cannot block. It has one list of hours for every service, so schedules
+ * of a single group or app are left out.
  */
 data class DnsReport(
   val services: List<String>,
@@ -31,7 +32,8 @@ data class DnsReport(
   companion object {
     fun of(input: EngineInput, websites: Websites) = DnsReport(
       services = input.rules.apps.mapNotNull { websites.service(it.packageName) }.distinct().sorted(),
-      schedules = input.rules.schedules.filter { it.enabled }.map { Window(it.days.sorted(), it.startMin, it.endMin) },
+      schedules = input.rules.schedules.filter { it.enabled && it.groupId == null && it.packageName == null }
+       .map { Window(it.days.sorted(), it.startMin, it.endMin) },
       timeZone = input.timeZone,
       inRange = input.inRange,
     )

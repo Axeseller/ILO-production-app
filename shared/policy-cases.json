@@ -61,9 +61,10 @@
       "expect": {
         "verdict": "gated",
         "reason": "none",
-        "nextChangeAt": null,
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -163,9 +164,10 @@
       "expect": {
         "verdict": "gated",
         "reason": "none",
-        "nextChangeAt": null,
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -191,9 +193,10 @@
       "expect": {
         "verdict": "gated",
         "reason": "none",
-        "nextChangeAt": null,
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -247,11 +250,12 @@
       "expect": {
         "verdict": "gated",
         "reason": "none",
-        "nextChangeAt": null,
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
         "passEndsAt": null,
         "survivingPasses": [
           "com.example.video"
-        ]
+        ],
+        "opensLeft": 4
       }
     },
     {
@@ -368,9 +372,10 @@
       "expect": {
         "verdict": "gated",
         "reason": "none",
-        "nextChangeAt": "2026-12-28T12:10:00-06:00",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -467,9 +472,10 @@
       "expect": {
         "verdict": "gated",
         "reason": "none",
-        "nextChangeAt": null,
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -502,7 +508,8 @@
         "reason": "none",
         "nextChangeAt": "2026-12-21T22:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -599,9 +606,10 @@
       "expect": {
         "verdict": "gated",
         "reason": "none",
-        "nextChangeAt": "2026-12-28T22:00:00-06:00",
+        "nextChangeAt": "2026-12-23T00:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -634,7 +642,8 @@
         "reason": "none",
         "nextChangeAt": "2026-12-21T22:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -848,7 +857,8 @@
         "reason": "none",
         "nextChangeAt": "2026-12-21T22:00:00-06:00",
         "passEndsAt": null,
-        "survivingPasses": []
+        "survivingPasses": [],
+        "opensLeft": 4
       }
     },
     {
@@ -882,6 +892,1128 @@
         "nextChangeAt": "2027-03-28T09:00:00+02:00",
         "passEndsAt": null,
         "survivingPasses": []
+      }
+    },
+    {
+      "name": "limit: opens left are counted",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 2,
+            "minutes": 10
+          }
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "gated",
+        "reason": "none",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 1,
+        "openMinutes": 10
+      }
+    },
+    {
+      "name": "limit: closed for the day once used up",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 2,
+            "minutes": 15
+          }
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        },
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T10:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "limit",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 0
+      }
+    },
+    {
+      "name": "limit: yesterday's opens do not count",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 2,
+            "minutes": 15
+          }
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-20T23:59:00-06:00"
+        },
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-20T23:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "gated",
+        "reason": "none",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 2
+      }
+    },
+    {
+      "name": "limit: the last pass still runs",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 1,
+            "minutes": 15
+          }
+        }
+      ],
+      "schedules": [],
+      "passes": [
+        {
+          "packageName": "com.instagram.android",
+          "startedAt": "2026-12-21T11:55:00-06:00",
+          "endsAt": "2026-12-21T12:10:00-06:00"
+        }
+      ],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T11:55:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": "2026-12-21T12:10:00-06:00",
+        "passEndsAt": "2026-12-21T12:10:00-06:00",
+        "survivingPasses": [
+          "com.instagram.android"
+        ]
+      }
+    },
+    {
+      "name": "limit: lowered below what was used",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 1,
+            "minutes": 15
+          }
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T08:00:00-06:00"
+        },
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        },
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T10:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "limit",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 0
+      }
+    },
+    {
+      "name": "limit: a schedule before midnight is the next change",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 1,
+            "minutes": 15
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 1320,
+          "endMin": 420,
+          "enabled": true
+        }
+      ],
+      "passes": [],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "limit",
+        "nextChangeAt": "2026-12-21T22:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 0
+      }
+    },
+    {
+      "name": "limit: the device is the reason when both apply",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": true,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 1,
+            "minutes": 15
+          }
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "focus_device",
+        "nextChangeAt": null,
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "limit: means nothing for a near app",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near",
+          "limit": {
+            "opensPerDay": 1,
+            "minutes": 15
+          }
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": null,
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "limit: a day with a clock change ends at local midnight",
+      "now": "2026-10-25T01:00:00+02:00",
+      "timeZone": "Europe/Madrid",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 1,
+            "minutes": 15
+          }
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-10-25T00:30:00+02:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "limit",
+        "nextChangeAt": "2026-10-26T00:00:00+01:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 0
+      }
+    },
+    {
+      "name": "group: its rules replace the app's own",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 4,
+            "minutes": 20
+          },
+          "sharedOpens": true
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "gated",
+        "reason": "none",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 4,
+        "openMinutes": 20
+      }
+    },
+    {
+      "name": "group: shared opens are used up together",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 2,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "at": "2026-12-21T10:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "limit",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 0
+      }
+    },
+    {
+      "name": "group: opens per app are counted apart",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 2,
+            "minutes": 15
+          },
+          "sharedOpens": false
+        }
+      ],
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "at": "2026-12-21T10:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "gated",
+        "reason": "none",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 1
+      }
+    },
+    {
+      "name": "group: a pass opens one app, not the group",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [],
+      "passes": [
+        {
+          "packageName": "com.google.android.youtube",
+          "startedAt": "2026-12-21T11:55:00-06:00",
+          "endsAt": "2026-12-21T12:10:00-06:00"
+        }
+      ],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 2,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "opens": [
+        {
+          "packageName": "com.google.android.youtube",
+          "at": "2026-12-21T11:55:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "gated",
+        "reason": "none",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [
+          "com.google.android.youtube"
+        ],
+        "opensLeft": 1
+      }
+    },
+    {
+      "name": "group: opens of other apps do not count",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 2,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "opens": [
+        {
+          "packageName": "com.google.android.youtube",
+          "at": "2026-12-21T10:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "gated",
+        "reason": "none",
+        "nextChangeAt": "2026-12-22T00:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": [],
+        "opensLeft": 2
+      }
+    },
+    {
+      "name": "groups off: the app's own rules apply",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 1,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "groupsEnabled": false,
+      "opens": [
+        {
+          "packageName": "com.instagram.android",
+          "at": "2026-12-21T09:00:00-06:00"
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": null,
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "group near: opens away from the device",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always"
+        }
+      ],
+      "schedules": [],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "near",
+          "limit": {
+            "opensPerDay": 4,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": null,
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "group schedule closes its apps",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 660,
+          "endMin": 780,
+          "enabled": true,
+          "groupId": "social"
+        }
+      ],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 4,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "schedule",
+        "nextChangeAt": "2026-12-21T13:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "group schedule leaves other apps alone",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 660,
+          "endMin": 780,
+          "enabled": true,
+          "groupId": "social"
+        }
+      ],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 4,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "packageName": "com.google.android.youtube",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": null,
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "group schedule rests while groups are off",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 660,
+          "endMin": 780,
+          "enabled": true,
+          "groupId": "social"
+        }
+      ],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 4,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "groupsEnabled": false,
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": null,
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "app schedule closes only that app",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 660,
+          "endMin": 780,
+          "enabled": true,
+          "packageName": "com.instagram.android"
+        }
+      ],
+      "passes": [],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "schedule",
+        "nextChangeAt": "2026-12-21T13:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "app schedule leaves other apps alone",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 660,
+          "endMin": 780,
+          "enabled": true,
+          "packageName": "com.instagram.android"
+        }
+      ],
+      "passes": [],
+      "packageName": "com.google.android.youtube",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": null,
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "app schedule rests while the app follows a group",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 660,
+          "endMin": 780,
+          "enabled": true,
+          "packageName": "com.instagram.android"
+        }
+      ],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "near",
+          "limit": {
+            "opensPerDay": 4,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": null,
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "a schedule for all apps closes groups too",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "near"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "near"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 660,
+          "endMin": 780,
+          "enabled": true
+        }
+      ],
+      "passes": [],
+      "groups": [
+        {
+          "id": "social",
+          "name": "Social media",
+          "packages": [
+            "com.instagram.android",
+            "com.google.android.youtube"
+          ],
+          "mode": "always",
+          "limit": {
+            "opensPerDay": 4,
+            "minutes": 15
+          },
+          "sharedOpens": true
+        }
+      ],
+      "packageName": "com.instagram.android",
+      "expect": {
+        "verdict": "locked",
+        "reason": "schedule",
+        "nextChangeAt": "2026-12-21T13:00:00-06:00",
+        "passEndsAt": null,
+        "survivingPasses": []
+      }
+    },
+    {
+      "name": "an app schedule ends only the pass of that app",
+      "now": "2026-12-21T12:00:00-06:00",
+      "timeZone": "America/Mexico_City",
+      "inRange": false,
+      "apps": [
+        {
+          "packageName": "com.instagram.android",
+          "mode": "always"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "mode": "always"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s",
+          "name": "Night",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "startMin": 715,
+          "endMin": 780,
+          "enabled": true,
+          "packageName": "com.instagram.android"
+        }
+      ],
+      "passes": [
+        {
+          "packageName": "com.instagram.android",
+          "startedAt": "2026-12-21T11:50:00-06:00",
+          "endsAt": "2026-12-21T12:10:00-06:00"
+        },
+        {
+          "packageName": "com.google.android.youtube",
+          "startedAt": "2026-12-21T11:50:00-06:00",
+          "endsAt": "2026-12-21T12:10:00-06:00"
+        }
+      ],
+      "packageName": "com.google.android.youtube",
+      "expect": {
+        "verdict": "open",
+        "reason": "none",
+        "nextChangeAt": "2026-12-21T12:10:00-06:00",
+        "passEndsAt": "2026-12-21T12:10:00-06:00",
+        "survivingPasses": [
+          "com.google.android.youtube"
+        ]
       }
     }
   ]

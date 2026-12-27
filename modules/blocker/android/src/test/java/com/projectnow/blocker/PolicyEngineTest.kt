@@ -3,6 +3,7 @@ package com.projectnow.blocker
 import com.projectnow.blocker.PolicyJson.objects
 import java.io.File
 import java.time.OffsetDateTime
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -22,6 +23,7 @@ class PolicyEngineTest(@Suppress("unused") private val name: String, private val
       Pass(it.getString("packageName"), epoch(it.getString("startedAt")), epoch(it.getString("endsAt")))
     },
     rules = PolicyJson.rules(case),
+    opens = case.optJSONArray("opens")?.objects().orEmpty().map { Open(it.getString("packageName"), epoch(it.getString("at"))) },
   )
 
   @Test
@@ -31,6 +33,9 @@ class PolicyEngineTest(@Suppress("unused") private val name: String, private val
     assertEquals(expect.getString("reason"), decision.reason.id)
     assertEquals(epochOrNull("nextChangeAt"), decision.nextChangeAtMs)
     assertEquals(epochOrNull("passEndsAt"), decision.passEndsAtMs)
+    assertEquals(if (expect.has("opensLeft")) expect.getInt("opensLeft") else null, decision.opensLeft)
+    val minutes = if (decision.verdict == AppVerdict.GATED) expect.optInt("openMinutes", 15) else null
+    assertEquals(minutes, decision.openMinutes)
   }
 
   @Test
@@ -44,6 +49,7 @@ class PolicyEngineTest(@Suppress("unused") private val name: String, private val
     val pass = PolicyEngine.startPass(input, packageName)
     assertEquals(expect.getString("verdict") == "gated", pass != null)
     if (pass != null) {
+      assertEquals(expect.optInt("openMinutes", 15) * 60_000L, pass.endsAtMs - pass.startedAtMs)
       val after = input.copy(passes = input.passes + pass)
       assertEquals(AppVerdict.OPEN, PolicyEngine.decide(after, packageName).verdict)
     }
@@ -53,7 +59,8 @@ class PolicyEngineTest(@Suppress("unused") private val name: String, private val
   fun jsonRoundTrips() {
     assertEquals(input.rules, PolicyJson.rules(JSONObject(PolicyJson.toJson(input.rules).toString())))
     val passes = PolicyJson.toJson(input.passes).toString()
-    assertEquals(input.passes, PolicyJson.passes(org.json.JSONArray(passes)))
+    assertEquals(input.passes, PolicyJson.passes(JSONArray(passes)))
+    assertEquals(input.opens, PolicyJson.opens(JSONArray(PolicyJson.opensToJson(input.opens).toString())))
   }
 
   private fun epochOrNull(key: String) = if (expect.isNull(key)) null else epoch(expect.getString(key))

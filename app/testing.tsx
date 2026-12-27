@@ -34,12 +34,27 @@ export default function TestingScreen() {
       >
         {t('test.pretend')}
       </Button>
-      <Text variant="caption" selectable>
-        {log || t('test.emptyLog')}
-      </Text>
-      <Button variant="toggle" onPress={refreshLog}>
-        {t('test.refresh')}
+      <Text variant="body">{t('test.logHint')}</Text>
+      <Button
+        variant="toggle"
+        pressed={state?.logging}
+        onPress={async () => {
+          await blocker.setLogging(!state?.logging);
+          await refresh();
+        }}
+      >
+        {t('test.log')}
       </Button>
+      {state?.logging && (
+        <>
+          <Text variant="caption" selectable>
+            {log || t('test.emptyLog')}
+          </Text>
+          <Button variant="toggle" onPress={refreshLog}>
+            {t('test.refresh')}
+          </Button>
+        </>
+      )}
       <Button variant="text" onPress={() => router.back()} style={styles.start}>
         {t('test.back')}
       </Button>

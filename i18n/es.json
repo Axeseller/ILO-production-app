@@ -58,7 +58,11 @@
     "blockWithin": "Bloquear a menos de",
     "blockWithinMetres": "Bloquear a menos de {{metres}} metros",
     "calibrate": "Calibrar distancia",
-    "open": "Ajustes del Focus Device"
+    "open": "Ajustes del Focus Device",
+    "picture": "El Focus Device, un disco oscuro con una luz naranja, con iconos de apps alrededor.",
+    "lookInside": "Ver por dentro",
+    "close": "Armarlo",
+    "calibrateBody": "Enséñale tu habitación para medir mejor la distancia."
   },
   "websites": {
     "title": "Sitios web",
@@ -66,7 +70,7 @@
   },
   "dns": {
     "title": "Extra: otros navegadores, por DNS",
-    "body": "Cierra sitios web en todos los navegadores mientras un horario o tu Focus Device está activo. Es lento: puede tardar hasta 5 minutos en cerrar y en volver a abrir, y las apps pueden quedarse vacías ese tiempo.",
+    "body": "Cierra sitios web en todos los navegadores mientras tu Focus Device está activo. Es lento: puede tardar hasta 5 minutos en cerrar y en volver a abrir, y las apps pueden quedarse vacías ese tiempo.",
     "privacy": "Nuestro servidor sabe cuáles de estos servicios bloqueas, las horas de tus horarios y cuándo estás cerca de tu Focus Device. Nunca tus otras apps.",
     "code": "Código de configuración",
     "connect": "Conectar",
@@ -93,6 +97,8 @@
     "near": "Cuenta como cerca.",
     "away": "Cuenta como lejos.",
     "pretend": "Simular que estoy cerca",
+    "log": "Guardar registro",
+    "logHint": "Para pruebas. Al desactivar el registro, se borra.",
     "emptyLog": "Nada todavía.",
     "refresh": "Actualizar registro",
     "back": "Volver"
@@ -125,7 +131,16 @@
     "passUntil": "{{app}} se cierra a las {{time}}.",
     "blocked": "Apps bloqueadas",
     "blockedCount_one": "{{count}} app",
-    "blockedCount_other": "{{count}} apps"
+    "blockedCount_other": "{{count}} apps",
+    "some": {
+      "title": "Algunas apps están cerradas.",
+      "all": "Tus apps están cerradas.",
+      "body_one": "Un horario o un límite diario cierra {{count}} app ahora.",
+      "body_other": "Un horario o un límite diario cierra {{count}} apps ahora.",
+      "next": "Próximo cambio de horario: {{time}}."
+    },
+    "opens": "Aperturas hoy",
+    "closedNow": "Cerradas ahora"
   },
   "apps": {
     "title": "Elige apps",
@@ -134,7 +149,6 @@
     "block": "Bloquear",
     "near": "Cerca",
     "always": "Siempre",
-    "remove": "Quitar",
     "categories": {
       "blocked": "Bloqueadas",
       "all": "Todas",
@@ -148,17 +162,17 @@
       "other": "Otras"
     },
     "empty": "Aún no hay nada bloqueado.",
-    "appOnly": "Solo la app. Su sitio web sigue abierto."
+    "appOnly": "Solo la app. Su sitio web sigue abierto.",
+    "each": "Una por una",
+    "rules": "Reglas",
+    "unblock": "Dejar de bloquear esta app",
+    "schedules": "Horas en que esta app se cierra, estés donde estés."
   },
   "schedules": {
-    "title": "Horas sin feed.",
-    "body": "Un horario cierra todas las apps que elegiste, estés donde estés.",
-    "empty": "Aún no hay horarios.",
     "add": "Agregar un horario",
     "on": "Activo",
     "off": "Inactivo",
     "edit": "Editar",
-    "noApps": "Aún no has elegido apps, así que un horario no tiene nada que cerrar.",
     "everyDay": "Todos los días",
     "weekdays": "Entre semana",
     "weekend": "Fines de semana",
@@ -181,7 +195,12 @@
       "deleteBody": "Tus apps dejarán de cerrarse a estas horas.",
       "keep": "Conservarlo",
       "missing": "Este horario ya no existe."
-    }
+    },
+    "closes": "Cierra {{name}}",
+    "closesAll": "Cierra todas las apps que elegiste",
+    "groupsOff": "En descanso: los grupos están desactivados.",
+    "inGroup": "En descanso: esta app sigue a su grupo.",
+    "forAll": "Horarios para todas las apps"
   },
   "header": {
     "switchLanguage": "Cambiar idioma a inglés",
@@ -194,7 +213,8 @@
     "progress": "Progreso",
     "settings": "Ajustes",
     "apps": "Apps",
-    "schedules": "Horarios"
+    "schedules": "Horarios",
+    "device": "Focus Device"
   },
   "today": {
     "eyebrow": "Un Reto de 7 días",
@@ -275,7 +295,7 @@
       "about": "Acerca de ProjectNow"
     },
     "soon": "Pronto",
-    "test": "Pruebas"
+    "test": "Avanzado"
   },
   "calibrate": {
     "progress": "Paso {{step}} de {{steps}}",
@@ -336,6 +356,74 @@
     "disconnected": {
       "title": "Sin conexión.",
       "body": "Acércate a tu Focus Device. Podrás empezar cuando se conecte."
+    },
+    "picture": {
+      "turn": "Un teléfono visto desde arriba gira un cuarto de vuelta a la derecha, de vertical a horizontal.",
+      "turnAgain": "Un teléfono visto desde arriba gira otro cuarto de vuelta a la derecha, de horizontal a estar de cabeza.",
+      "faceDown": "Un teléfono visto desde arriba se voltea y su pantalla queda hacia abajo.",
+      "hint": "Visto desde arriba. La línea punteada es donde está ahora.",
+      "replay": "Ver otra vez"
     }
+  },
+  "groups": {
+    "title": "Grupos de apps",
+    "body": "Junta apps y dales las mismas reglas.",
+    "add": "Nuevo grupo",
+    "new": "Nuevo grupo",
+    "name": "Nombre del grupo",
+    "create": "Crear grupo",
+    "ideas": {
+      "social": "Redes sociales",
+      "video": "Video",
+      "games": "Juegos",
+      "news": "Noticias"
+    },
+    "count_one": "{{count}} app",
+    "count_other": "{{count}} apps",
+    "empty": "Aún no hay apps en este grupo.",
+    "apps": "Apps",
+    "choose": "Elegir apps",
+    "chooseBody": "Una app puede estar en un grupo. De ahí vienen sus reglas.",
+    "inside": "En el grupo",
+    "putIn": "Agregar",
+    "movesFrom": "Está en {{name}}. Si la agregas aquí, se cambia.",
+    "takeOut": "Sacar",
+    "follows": "Sigue a {{name}}",
+    "open": "Abrir {{name}}",
+    "ownRules": "Sácala para darle sus propias reglas. Sigue bloqueada.",
+    "sharing": "Cómo se cuentan",
+    "together": "Para todo el grupo",
+    "apart": "Para cada app",
+    "togetherBody_one": "{{count}} apertura al día para todas estas apps juntas.",
+    "togetherBody_other": "{{count}} aperturas al día para todas estas apps juntas.",
+    "apartBody_one": "{{count}} apertura al día para cada app.",
+    "apartBody_other": "{{count}} aperturas al día para cada app.",
+    "schedules": "Horas en que este grupo se cierra, estés donde estés.",
+    "done": "Listo",
+    "delete": "Eliminar grupo",
+    "deleteTitle": "¿Eliminar este grupo?",
+    "deleteBody": "También se eliminan sus horarios. Las apps siguen bloqueadas, cada una con sus propias reglas.",
+    "keep": "Conservarlo",
+    "missing": "Este grupo ya no existe.",
+    "off": "Los grupos están desactivados, así que estas reglas descansan. Puedes activarlos en Ajustes.",
+    "switchOn": "Activados",
+    "switchOff": "Desactivados",
+    "onBody": "Las apps de un grupo siguen las reglas del grupo.",
+    "offBody": "Cada app sigue sus propias reglas. Tus grupos se guardan para después."
+  },
+  "rules": {
+    "when": "Cuándo se bloquea",
+    "nearBody": "Cerrada cerca de tu Focus Device. Abierta en cualquier otro lugar.",
+    "alwaysBody": "Cerrada cerca de tu Focus Device. En cualquier otro lugar pregunta antes de abrirse.",
+    "nearSummary": "Solo cerca de tu Focus Device",
+    "opens": "Aperturas al día",
+    "fewer": "Una apertura menos",
+    "more": "Una apertura más",
+    "length": "Tiempo de cada apertura",
+    "someOpens_one": "{{count}} apertura al día, {{minutes}} min",
+    "someOpens_other": "{{count}} aperturas al día, {{minutes}} min cada una",
+    "used_one": "Hoy usaste {{used}} de {{count}} apertura.",
+    "used_other": "Hoy usaste {{used}} de {{count}} aperturas.",
+    "total": "Máximo {{minutes}} minutos al día."
   }
 }

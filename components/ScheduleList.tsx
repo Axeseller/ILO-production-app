@@ -2,14 +2,13 @@ import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/Button';
-import { Hairline } from '@/components/Hairline';
-import { Screen } from '@/components/Screen';
-import { Text } from '@/components/Text';
-import { updateRules, useRules } from '@/hooks/useRules';
+import { Button } from './Button';
+import { Text } from './Text';
+import { updateRules } from '@/hooks/useRules';
+import { scheduleRests } from '@/lib/rules';
 import { dayName, formatMinutes } from '@/lib/time';
-import type { Schedule } from '@/modules/blocker/src';
-import { spacing } from '@/theme/tokens';
+import type { Rules, Schedule } from '@/modules/blocker/src';
+import { colors, layout, spacing } from '@/theme/tokens';
 
 function setEnabled(id: string, enabled: boolean) {
   updateRules((rules) => ({
@@ -18,32 +17,24 @@ function setEnabled(id: string, enabled: boolean) {
   }));
 }
 
-export default function SchedulesScreen() {
-  const { t } = useTranslation();
-  const rules = useRules();
-  const schedules = [...(rules?.schedules ?? [])].sort((a, b) => a.startMin - b.startMin);
-
-  return (
-    <Screen inTabs>
-      <View style={styles.group}>
-        <Text variant="h2">{t('schedules.title')}</Text>
-        <Text variant="body">{t('schedules.body')}</Text>
-      </View>
-      {rules && (
-        <>
-          {schedules.length === 0 && <Text variant="body">{t('schedules.empty')}</Text>}
-          {schedules.length > 0 && rules.apps.length === 0 && <Text variant="body">{t('schedules.noApps')}</Text>}
-          {schedules.map((schedule) => (
-            <ScheduleRow key={schedule.id} schedule={schedule} />
-          ))}
-          <Button onPress={() => router.push('/schedule/new')}>{t('schedules.add')}</Button>
-        </>
-      )}
-    </Screen>
-  );
+interface ScheduleListProps {
+  rules: Rules;
+  schedules: Schedule[];
 }
 
-function ScheduleRow({ schedule }: { schedule: Schedule }) {
+export function ScheduleList({ rules, schedules }: ScheduleListProps) {
+  return [...schedules]
+    .sort((a, b) => a.startMin - b.startMin)
+    .map((schedule) => (
+      <ScheduleRow
+        key={schedule.id}
+        schedule={schedule}
+        rests={schedule.enabled && scheduleRests(rules, schedule)}
+      />
+    ));
+}
+
+function ScheduleRow({ schedule, rests }: { schedule: Schedule; rests: boolean }) {
   const { t, i18n } = useTranslation();
   const { id, name, days, startMin, endMin, enabled } = schedule;
   const key = days.join('');
@@ -61,10 +52,13 @@ function ScheduleRow({ schedule }: { schedule: Schedule }) {
   });
 
   return (
-    <View style={styles.group}>
+    <View style={styles.schedule}>
       <View style={styles.group}>
-        <Text variant="h3">{name}</Text>
+        <Text variant="label">{name}</Text>
         <Text variant="body">{`${range}\n${daysText}`}</Text>
+        {rests && (
+          <Text variant="caption">{t(schedule.groupId !== null ? 'schedules.groupsOff' : 'schedules.inGroup')}</Text>
+        )}
       </View>
       <View style={styles.actions}>
         <Button
@@ -83,12 +77,17 @@ function ScheduleRow({ schedule }: { schedule: Schedule }) {
           {t('schedules.edit')}
         </Button>
       </View>
-      <Hairline variant="row" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  group: { gap: spacing[3] },
+  schedule: {
+    gap: spacing[3],
+    paddingTop: spacing[4],
+    borderTopWidth: layout.hairlineWidth,
+    borderTopColor: colors.hairline,
+  },
+  group: { gap: spacing[1] },
   actions: { flexDirection: 'row', alignItems: 'center', columnGap: spacing[5] },
 });

@@ -5,6 +5,26 @@ export interface AppRule {
   packageName: string;
   /** near: blocked only near the Focus Device. always: also asks for a pass away from it. */
   mode: BlockMode;
+  limit: Limit;
+}
+
+/** How an `always` app opens away from the Focus Device. */
+export interface Limit {
+  opensPerDay: number;
+  /** Length of one open. */
+  minutes: number;
+}
+
+/** While groups are on, its rules replace those of the apps in it. An app is in one group at most. */
+export interface AppGroup {
+  id: string;
+  name: string;
+  /** Each of these also has an AppRule, for when groups are off. */
+  packages: string[];
+  mode: BlockMode;
+  limit: Limit;
+  /** True: the apps use up one daily number together. False: each app has its own. */
+  sharedOpens: boolean;
 }
 
 export interface Schedule {
@@ -14,11 +34,17 @@ export interface Schedule {
   startMin: number;
   endMin: number;
   enabled: boolean;
+  /** Closes only this group. */
+  groupId: string | null;
+  /** Closes only this app. With neither, every chosen app. */
+  packageName: string | null;
 }
 
 export interface Rules {
   apps: AppRule[];
   schedules: Schedule[];
+  groups: AppGroup[];
+  groupsEnabled: boolean;
 }
 
 /** What an app declares about itself; "other" when it says nothing. Shown in this order. */
@@ -72,17 +98,23 @@ export interface BlockerState {
   deviceAddress: string | null;
   /** Test switch: count as near whatever the Focus Device says. */
   pretendNear: boolean;
-  /** What closes every chosen app right now. Null without chosen apps or while the service is off. */
+  /** The test log is being recorded. */
+  logging: boolean;
+  /** What closes the chosen apps right now. Null without chosen apps or while the service is off. */
   lock: LockStatus | null;
   /** The optional DNS layer for other browsers. Null unless connected. */
   dns: DnsStatus | null;
-  /** Apps opened for 15 minutes. */
+  /** Apps opened for a while. */
   passes: { packageName: string; endsAtMs: number }[];
+  /** How often each app was opened today, by package name. */
+  opensToday: Record<string, number>;
 }
 
 export interface LockStatus {
-  reason: 'focus_device' | 'schedule' | 'none';
-  /** When a schedule next starts, or ends if one is on. Null near the Focus Device or when none will. */
+  /** Closes every chosen app. `none` when some are open, or when different things close them. */
+  reason: 'focus_device' | 'schedule' | 'limit' | 'none';
+  closedApps: number;
+  /** When a schedule next closes or opens any app. Null near the Focus Device or when none will. */
   nextChangeAtMs: number | null;
 }
 

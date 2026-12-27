@@ -51,8 +51,7 @@
     <Button
       android:id="@+id/block_pass"
       style="@style/PnButton"
-      android:layout_marginBottom="@dimen/pn_space_2"
-      android:text="@string/block_open_pass" />
+      android:layout_marginBottom="@dimen/pn_space_2" />
 
     <Button
       android:id="@+id/block_home"

@@ -1,4 +1,4 @@
-import { Circle, Line, Path, Rect } from 'react-native-svg';
+import { Circle, Ellipse, Line, Path, Rect } from 'react-native-svg';
 
 import { IconFrame, type IconProps } from './IconFrame';
 
@@ -90,6 +90,25 @@ export function CheckIcon(props: IconProps) {
   return (
     <IconFrame {...props}>
       <Path d="M3.5 8.5l3 3 6-7" />
+    </IconFrame>
+  );
+}
+
+/** The Focus Device: a puck with its light. */
+export function DeviceIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Ellipse cx={8} cy={5.5} rx={5.75} ry={2.5} />
+      <Path d="M2.25 5.5v5c0 1.4 2.6 2.5 5.75 2.5s5.75-1.1 5.75-2.5v-5" />
+      <Path d="M6 10.4c1.3.2 2.7.2 4 0" />
+    </IconFrame>
+  );
+}
+
+export function ChevronIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Path d="M6 3.5L10.5 8 6 12.5" />
     </IconFrame>
   );
 }

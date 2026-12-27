@@ -8,10 +8,16 @@
   <string name="block_reason_device">You are near your Focus Device.</string>
   <string name="block_reason_schedule">Your schedule is on.</string>
   <string name="block_reason_gated">Take a breath. Then decide.</string>
+  <string name="block_reason_limit">You have used your opens for today.</string>
+  <string name="block_until_tomorrow">You get new ones tomorrow.</string>
+  <plurals name="block_opens_left">
+    <item quantity="one">%1$d open left today.</item>
+    <item quantity="other">%1$d opens left today.</item>
+  </plurals>
   <string name="block_until_away">Step away to use it again.</string>
   <string name="block_until_time">Until %1$s.</string>
   <string name="block_until_changed">Until you change the schedule.</string>
-  <string name="block_until_pass">It closes again after 15 minutes.</string>
-  <string name="block_open_pass">Open for 15 minutes</string>
+  <string name="block_until_pass">It closes again after %1$d minutes.</string>
+  <string name="block_open_pass">Open for %1$d minutes</string>
   <string name="block_home">Go to Home</string>
 </resources>

@@ -6,10 +6,17 @@
   <string name="block_reason_device">Estás cerca de tu Focus Device.</string>
   <string name="block_reason_schedule">Tu horario está activo.</string>
   <string name="block_reason_gated">Respira. Luego decide.</string>
+  <string name="block_reason_limit">Ya usaste tus aperturas de hoy.</string>
+  <string name="block_until_tomorrow">Mañana tienes más.</string>
+  <plurals name="block_opens_left">
+    <item quantity="one">Te queda %1$d apertura hoy.</item>
+    <item quantity="many">Te quedan %1$d aperturas hoy.</item>
+    <item quantity="other">Te quedan %1$d aperturas hoy.</item>
+  </plurals>
   <string name="block_until_away">Aléjate para volver a usarla.</string>
   <string name="block_until_time">Hasta: %1$s.</string>
   <string name="block_until_changed">Hasta que cambies el horario.</string>
-  <string name="block_until_pass">Se cierra de nuevo en 15 minutos.</string>
-  <string name="block_open_pass">Abrir por 15 minutos</string>
+  <string name="block_until_pass">Se cierra de nuevo en %1$d minutos.</string>
+  <string name="block_open_pass">Abrir por %1$d minutos</string>
   <string name="block_home">Ir al inicio</string>
 </resources>

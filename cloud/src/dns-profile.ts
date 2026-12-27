@@ -108,7 +108,7 @@ export class DnsProfile extends DurableObject<Env> {
 
     const rangeEndsAtMs = reported.receivedAtMs + IN_RANGE_VALID_MS;
     const inRange = reported.inRange && nowMs < rangeEndsAtMs;
-    // Locks cover all chosen apps alike, so one stand-in app answers for every service.
+    // The phone reports only what covers all chosen apps alike, so one stand-in app answers for every service.
     const app = { packageName: 'any', mode: 'near' } as const;
     const schedules = reported.schedules.map((schedule) => ({ ...schedule, id: '', name: '', enabled: true }));
     const { verdict, nextChangeAtMs } = decide(

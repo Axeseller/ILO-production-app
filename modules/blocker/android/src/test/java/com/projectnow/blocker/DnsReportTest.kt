@@ -35,6 +35,8 @@ class DnsReportTest {
       schedules = listOf(
         Schedule("a", "Therapy", setOf(5, 1), 60, 120, enabled = true),
         Schedule("b", "Off", setOf(2), 0, 60, enabled = false),
+        Schedule("c", "One group", setOf(3), 0, 60, enabled = true, groupId = "social"),
+        Schedule("d", "One app", setOf(4), 0, 60, enabled = true, packageName = "com.discord"),
       ),
     )
     val pass = Pass("com.discord", 0, 1)

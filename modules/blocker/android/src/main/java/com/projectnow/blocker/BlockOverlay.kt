@@ -87,12 +87,15 @@ class BlockOverlay(
     val reason = when {
       gated -> R.string.block_reason_gated
       decision.reason == LockReason.FOCUS_DEVICE -> R.string.block_reason_device
+      decision.reason == LockReason.LIMIT -> R.string.block_reason_limit
       else -> R.string.block_reason_schedule
     }
     screen.findViewById<TextView>(R.id.block_title).text = context.getString(title, label)
     screen.findViewById<TextView>(R.id.block_reason).setText(reason)
     screen.findViewById<TextView>(R.id.block_until).text = until(decision, gated)
-    screen.findViewById<View>(R.id.block_pass).visibility = visibleIf(gated)
+    val open = screen.findViewById<TextView>(R.id.block_pass)
+    open.visibility = visibleIf(gated)
+    open.text = decision.openMinutes?.let { context.getString(R.string.block_open_pass, it) }
     screen.findViewById<View>(R.id.block_home_secondary).visibility = visibleIf(gated)
     screen.findViewById<View>(R.id.block_home).visibility = visibleIf(!gated)
   }
@@ -100,7 +103,11 @@ class BlockOverlay(
   private fun until(decision: Decision, gated: Boolean): String {
     val endsAtMs = decision.nextChangeAtMs
     return when {
-      gated -> context.getString(R.string.block_until_pass)
+      gated -> listOfNotNull(
+        decision.opensLeft?.let { context.resources.getQuantityString(R.plurals.block_opens_left, it, it) },
+        context.getString(R.string.block_until_pass, decision.openMinutes),
+      ).joinToString(" ")
+      decision.reason == LockReason.LIMIT -> context.getString(R.string.block_until_tomorrow)
       decision.reason == LockReason.FOCUS_DEVICE -> context.getString(R.string.block_until_away)
       endsAtMs == null -> context.getString(R.string.block_until_changed)
       else -> {

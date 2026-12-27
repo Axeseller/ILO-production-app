@@ -1,35 +1,49 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
 import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppRuleRow } from './AppRuleRow';
 import { Button } from './Button';
-import { Hairline } from './Hairline';
 import { SearchField } from './SearchField';
 import { Text } from './Text';
-import { useAppRules } from '@/hooks/useAppRules';
-import { appCategories, type AppCategory } from '@/modules/blocker/src';
+import { appCategories, type AppCategory, type InstalledApp } from '@/modules/blocker/src';
 import { spacing } from '@/theme/tokens';
 
-type Filter = 'blocked' | 'all' | AppCategory;
+type Filter = 'chosen' | 'all' | AppCategory;
 
 const plain = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 interface AppBrowserProps {
+  /** Null until loaded. */
+  apps: InstalledApp[] | null;
   /** Shown above the search and scrolls away with the list. */
   header: ReactNode;
-  initialFilter: 'blocked' | 'all';
+  initialFilter: 'chosen' | 'all';
+  isChosen: (packageName: string) => boolean;
+  /** Names the filter for the chosen apps. */
+  chosenLabel: string;
+  noneChosen: string;
+  renderApp: (app: InstalledApp) => ReactElement;
+  /** Room at the end for a bar that floats over the list. */
+  bottomSpace?: number;
 }
 
-/** Search, categories and a block mode for each app. */
-export function AppBrowser({ header, initialFilter }: AppBrowserProps) {
+/** Search and categories over the installed apps. */
+export function AppBrowser({
+  apps,
+  header,
+  initialFilter,
+  isChosen,
+  chosenLabel,
+  noneChosen,
+  renderApp,
+  bottomSpace = 0,
+}: AppBrowserProps) {
   const { t } = useTranslation();
-  const { apps, modeOf, setMode } = useAppRules();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>(initialFilter);
 
   const filters: Filter[] = [
-    'blocked',
+    'chosen',
     'all',
     ...appCategories.filter((id) => apps?.some((app) => app.category === id)),
   ];
@@ -38,7 +52,7 @@ export function AppBrowser({ header, initialFilter }: AppBrowserProps) {
   const visible = (apps ?? []).filter((app) => {
     if (query) return plain(app.label).includes(query);
     if (filter === 'all') return true;
-    return filter === 'blocked' ? modeOf(app.packageName) !== undefined : app.category === filter;
+    return filter === 'chosen' ? isChosen(app.packageName) : app.category === filter;
   });
 
   return (
@@ -46,8 +60,7 @@ export function AppBrowser({ header, initialFilter }: AppBrowserProps) {
       data={visible}
       keyExtractor={(app) => app.packageName}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={styles.list}
-      ItemSeparatorComponent={RowDivider}
+      contentContainerStyle={[styles.list, { paddingBottom: spacing[8] + bottomSpace }]}
       ListHeaderComponent={
         <View style={styles.header}>
           {header}
@@ -61,7 +74,7 @@ export function AppBrowser({ header, initialFilter }: AppBrowserProps) {
             >
               {filters.map((id) => (
                 <Button key={id} variant="toggle" pressed={filter === id} onPress={() => setFilter(id)}>
-                  {t(`apps.categories.${id}`)}
+                  {id === 'chosen' ? chosenLabel : t(`apps.categories.${id}`)}
                 </Button>
               ))}
             </ScrollView>
@@ -71,28 +84,17 @@ export function AppBrowser({ header, initialFilter }: AppBrowserProps) {
       ListEmptyComponent={
         apps ? (
           <Text variant="body" style={styles.empty}>
-            {t(!query && filter === 'blocked' ? 'apps.empty' : 'apps.none')}
+            {!query && filter === 'chosen' ? noneChosen : t('apps.none')}
           </Text>
         ) : undefined
       }
-      renderItem={({ item }) => (
-        <AppRuleRow
-          app={item}
-          mode={modeOf(item.packageName)}
-          appOnly={!item.hasWebsite}
-          onChange={(mode) => setMode(item.packageName, mode)}
-        />
-      )}
+      renderItem={({ item }) => renderApp(item)}
     />
   );
 }
 
-function RowDivider() {
-  return <Hairline variant="row" />;
-}
-
 const styles = StyleSheet.create({
-  list: { paddingHorizontal: spacing[5], paddingBottom: spacing[8] },
+  list: { gap: spacing[2], paddingHorizontal: spacing[5] },
   header: { gap: spacing[4], paddingBottom: spacing[3] },
   // Reaches the screen edges, so a cut-off button shows there is more to scroll.
   filters: { flexGrow: 0, marginHorizontal: -spacing[5] },

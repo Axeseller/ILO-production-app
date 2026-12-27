@@ -11,12 +11,22 @@ class RulesStore private constructor(context: Context) {
   private val prefs = context.getSharedPreferences("blocker", Context.MODE_PRIVATE)
   private val listeners = CopyOnWriteArraySet<() -> Unit>()
 
+  init {
+    // Before the reads below, so their errors can be logged.
+    DebugLog.enabled = prefs.getBoolean("logging", false)
+  }
+
   @Volatile
   var rules: Rules = read("rules", Rules()) { PolicyJson.rules(JSONObject(it)) }
     private set
 
   @Volatile
   var passes: List<Pass> = read("passes", emptyList()) { PolicyJson.passes(JSONArray(it)) }
+    private set
+
+  /** Today's opens, for the daily limits. */
+  @Volatile
+  var opens: List<Open> = read("opens", emptyList()) { PolicyJson.opens(JSONArray(it)) }
     private set
 
   /** Bluetooth address of the chosen Focus Device. */
@@ -83,11 +93,24 @@ class RulesStore private constructor(context: Context) {
     notifyChanged()
   }
 
+  fun setLogging(next: Boolean) {
+    prefs.edit().putBoolean("logging", next).apply()
+    DebugLog.enabled = next
+    if (next) DebugLog.add("Log on")
+  }
+
   /** Service only: it re-evaluates by itself, so listeners are not told. */
   fun savePasses(next: List<Pass>) {
     if (next == passes) return
     passes = next
     prefs.edit().putString("passes", PolicyJson.toJson(next).toString()).apply()
+  }
+
+  /** Service only, like [savePasses]. */
+  fun saveOpens(next: List<Open>) {
+    if (next == opens) return
+    opens = next
+    prefs.edit().putString("opens", PolicyJson.opensToJson(next).toString()).apply()
   }
 
   /** Called on whichever thread made the change. */

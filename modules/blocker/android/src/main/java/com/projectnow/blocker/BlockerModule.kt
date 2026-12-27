@@ -35,6 +35,7 @@ class BlockerModule : Module() {
     }
 
     AsyncFunction("getState") {
+      val store = store // Loads the settings, the log switch included.
       mapOf(
         "serviceEnabled" to serviceEnabled(),
         "serviceRunning" to (BlockerService.status != null),
@@ -48,11 +49,13 @@ class BlockerModule : Module() {
         },
         "deviceAddress" to store.deviceAddress,
         "pretendNear" to store.pretendNear,
+        "logging" to DebugLog.enabled,
         "lock" to BlockerService.status?.lock?.let {
           mapOf(
             "reason" to it.reason.id,
             // Doubles, because JavaScript has no 64-bit integers.
-            "nextChangeAtMs" to it.nextChangeAtMs?.toDouble(),
+            "nextChangeAtMs" to it.nextScheduleAtMs?.toDouble(),
+            "closedApps" to it.closedApps,
           )
         },
         "dns" to store.dns?.let {
@@ -67,6 +70,7 @@ class BlockerModule : Module() {
         "passes" to BlockerService.status?.passes.orEmpty().map {
           mapOf("packageName" to it.packageName, "endsAtMs" to it.endsAtMs.toDouble())
         },
+        "opensToday" to BlockerService.status?.opens.orEmpty().groupingBy { it.packageName }.eachCount(),
       )
     }
 
@@ -125,6 +129,7 @@ class BlockerModule : Module() {
     }
 
     AsyncFunction("setPretendNear") { value: Boolean -> store.setPretendNear(value) }
+    AsyncFunction("setLogging") { value: Boolean -> store.setLogging(value) }
     AsyncFunction("getDebugLog") { DebugLog.text() }
   }
 

@@ -23,6 +23,7 @@ interface BlockerNativeModule extends InstanceType<typeof NativeModule<BlockerEv
   setBlockDistance(cm: number): Promise<void>;
   calibrate(command: CalibrationCommand): Promise<void>;
   setPretendNear(value: boolean): Promise<void>;
+  setLogging(value: boolean): Promise<void>;
   connectDns(server: string, code: string): Promise<DnsConnectResult>;
   disconnectDns(): Promise<boolean>;
   copyText(text: string): Promise<void>;
@@ -53,6 +54,8 @@ export const blocker = {
   /** The answer arrives as `calibration` in the state. */
   calibrate: (command: CalibrationCommand) => native.calibrate(command),
   setPretendNear: (value: boolean) => native.setPretendNear(value),
+  /** Turning it off clears the log. */
+  setLogging: (value: boolean) => native.setLogging(value),
   getDebugLog: () => native.getDebugLog(),
   connectDns: (server: string, code: string) => native.connectDns(server, code),
   /** False when the block could not be lifted; the phone then stays connected. */

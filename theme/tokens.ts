@@ -6,6 +6,9 @@
 export const colors = {
   bg: '#0B0B0C',
   surface: '#131314',
+  /** `text` mixed into `bg`: cards and the tab bar, then controls on top of them. */
+  raised: '#1B1B1B',
+  raised2: '#2A2A29',
   hairline: 'rgba(244,241,236,0.10)',
   hairlineStrong: 'rgba(244,241,236,0.18)',
   text: '#F4F1EC',
@@ -21,6 +24,8 @@ export const colors = {
   /** Lowest edge of the sky. Text never sits on this stop. */
   horizon3: '#7A3F2E',
   plane: '#151117',
+  /** Fades to `bg` without a grey edge. */
+  bgClear: 'rgba(11,11,12,0)',
   transparent: 'transparent',
 } as const;
 
@@ -42,9 +47,9 @@ export const spacing = {
 } as const;
 
 export const radius = {
-  button: 10,
+  field: 20,
   photo: 16,
-  panel: 24,
+  panel: 28,
   full: 999,
 } as const;
 
@@ -54,9 +59,11 @@ export const layout = {
   sectionPadding: spacing[16],
   tapTarget: 44,
   hairlineWidth: 1,
-  control: { primary: 48, toggle: 44, pill: 36 },
+  control: { primary: 56, toggle: 44, pill: 36 },
+  /** The floating tab bar. */
+  tabBar: { height: 68, margin: 12 },
   focusRing: { width: 2, offset: 3 },
-  icon: { size: 16, stroke: 1.3, tab: 20 },
+  icon: { size: 16, stroke: 1.3, tab: 22 },
   mark: {
     default: 30,
     minWidth: 24,
@@ -71,9 +78,27 @@ export const layout = {
     challenge: 120,
   },
   dayMarker: 28,
+  disabledOpacity: 0.4,
 } as const;
 
-/** The only gradient in the app: hero and Challenge-complete surfaces. */
+/** Longest name for a schedule or group. */
+export const NAME_LENGTH = 40;
+
+/** The website's sunrise. Only components/SunriseScene.tsx uses these. */
+export const sunrise = {
+  sky: [colors.bg, '#0D0C14', colors.horizon1, colors.horizon2, colors.horizon3],
+  skyStops: [0, 0.3, 0.58, 0.82, 1],
+  sun: ['#F4F1EC', '#EEE7DD', '#DDD0C0', '#C49A7C', '#B97A57'],
+  sunStops: [0, 0.42, 0.66, 0.88, 1],
+  walker: '#0C090C',
+  ground: '#08070A',
+  lamp: '#FFD6A0',
+} as const;
+
+/** Colours of the app tiles around the Focus Device, as on the website. */
+export const tileColors = ['#5B7896', '#A65A68', '#5E8C6E', '#B48D52', '#7A649C', '#4F7F87'] as const;
+
+/** The other gradient: hero and Challenge-complete surfaces. */
 export const horizonGradient = [colors.bg, colors.horizon1, colors.horizon2, colors.horizon3] as const;
 
 export const motion = {
@@ -119,7 +144,7 @@ export interface TypeSpec {
 }
 
 export const typeScale = {
-  h1: { size: { min: 44, max: 56, vw: 0.14 }, lineHeight: 1, weight: 'semibold', tracking: -0.045, color: 'text' },
+  h1: { size: { min: 44, max: 56, vw: 0.14 }, lineHeight: 1.1, weight: 'semibold', tracking: -0.045, color: 'text' },
   stat: { size: 72, lineHeight: 1, weight: 'semibold', tracking: -0.045, color: 'text', tabular: true },
   h2: { size: { min: 30, max: 32, vw: 0.08 }, lineHeight: 1.1, weight: 'semibold', tracking: -0.02, color: 'text' },
   h3: { size: 20, lineHeight: 1.3, weight: 'semibold', tracking: -0.01, color: 'text' },

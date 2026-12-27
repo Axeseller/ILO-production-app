@@ -6,7 +6,7 @@
   <dimen name="pn_space_5">20dp</dimen>
   <dimen name="pn_space_8">32dp</dimen>
   <dimen name="pn_space_16">64dp</dimen>
-  <dimen name="pn_radius_button">10dp</dimen>
-  <dimen name="pn_control_primary">48dp</dimen>
+  <dimen name="pn_radius_button">28dp</dimen>
+  <dimen name="pn_control_primary">56dp</dimen>
   <dimen name="pn_tap_target">44dp</dimen>
 </resources>

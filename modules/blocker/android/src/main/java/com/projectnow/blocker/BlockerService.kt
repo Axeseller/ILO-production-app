@@ -161,6 +161,7 @@ class BlockerService : AccessibilityService() {
       inRange = range.inRange(elapsedMs),
       passes = store.passes,
       rules = store.rules,
+      opens = store.opens,
     )
   }
 
@@ -168,6 +169,7 @@ class BlockerService : AccessibilityService() {
     if (!connected) return
     val input = input()
     store.savePasses(PolicyEngine.survivingPasses(input))
+    store.saveOpens(PolicyEngine.opensToday(input))
 
     val lockedOrOff = screenLockedOrOff()
     // Nothing is in use behind the lock screen, so no browser is watched either.
@@ -185,11 +187,11 @@ class BlockerService : AccessibilityService() {
 
     val lock = lockStatus(input)
     // The app's own screens show locks and passes too, so their next change counts as well.
-    alarm.schedule((store.passes.map { it.endsAtMs } + listOfNotNull(decision.nextChangeAtMs, lock?.nextChangeAtMs)).minOrNull())
+    alarm.schedule((store.passes.map { it.endsAtMs } + listOfNotNull(decision.nextChangeAtMs, lock?.checkAgainAtMs)).minOrNull())
     handler.removeCallbacks(leaveTask)
     range.remainingMs(SystemClock.elapsedRealtime())?.let { handler.postDelayed(leaveTask, it) }
     dns.update(DnsReport.of(input, Websites.get(this)))
-    publish(Status(input.inRange, link.state, link.reading, link.calibration, lock, store.passes, dns.status))
+    publish(Status(input.inRange, link.state, link.reading, link.calibration, lock, store.passes, store.opens, dns.status))
   }
 
   /** For a page in a browser: the chosen app it belongs to, and that app's decision. */
@@ -204,10 +206,18 @@ class BlockerService : AccessibilityService() {
       .maxByOrNull { (_, decision) -> decision.verdict }
   }
 
-  /** What holds every chosen app right now, whichever app is open. Null when no app is chosen. */
-  private fun lockStatus(input: EngineInput): Decision? =
-    // Locks cover all chosen apps alike, so any of them answers. Passes never affect a lock.
-    input.rules.apps.firstOrNull()?.let { PolicyEngine.decide(input.copy(passes = emptyList()), it.packageName) }
+  /** What holds the chosen apps right now, whichever app is open. Null when no app is chosen. */
+  private fun lockStatus(input: EngineInput): Lock? {
+    val decisions = input.rules.apps.map { PolicyEngine.decide(input, it.packageName) }
+    if (decisions.isEmpty()) return null
+    val shared = decisions.map { it.reason }.distinct().singleOrNull()
+    return Lock(
+      reason = shared ?: LockReason.NONE,
+      closedApps = decisions.count { it.verdict == AppVerdict.LOCKED },
+      nextScheduleAtMs = if (input.inRange) null else PolicyEngine.nextScheduleChange(input),
+      checkAgainAtMs = decisions.mapNotNull { it.nextChangeAtMs }.minOrNull(),
+    )
+  }
 
   private val leaveTask = Runnable { evaluate() }
 
@@ -215,6 +225,7 @@ class BlockerService : AccessibilityService() {
     val pass = PolicyEngine.startPass(input(), name)
     if (pass != null) {
       store.savePasses(store.passes + pass)
+      store.saveOpens(store.opens + Open(name, pass.startedAtMs))
       DebugLog.add("Pass started: $name")
     }
     evaluate()
@@ -225,13 +236,23 @@ class BlockerService : AccessibilityService() {
     !getSystemService(PowerManager::class.java).isInteractive ||
       getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
+  data class Lock(
+    /** Holds every chosen app. NONE when some are open, or when different things hold them. */
+    val reason: LockReason,
+    val closedApps: Int,
+    val nextScheduleAtMs: Long?,
+    /** When the clock alone next changes any of this. */
+    val checkAgainAtMs: Long?,
+  )
+
   data class Status(
     val inRange: Boolean,
     val link: LinkState,
     val reading: RangeReading?,
     val calibration: CalibrationStep?,
-    val lock: Decision?,
+    val lock: Lock?,
     val passes: List<Pass>,
+    val opens: List<Open>,
     val dns: DnsSync.Status?,
   )
 
