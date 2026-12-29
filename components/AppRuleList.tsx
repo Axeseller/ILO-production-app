@@ -16,12 +16,13 @@ interface AppRuleListProps {
 /** Every app with its rules. Empty until the rules are loaded. */
 export function AppRuleList({ header, initialFilter, bottomSpace }: AppRuleListProps) {
   const { t } = useTranslation();
-  const { apps, rules } = useAppRules();
+  const { apps, rules, reload } = useAppRules();
   if (!rules) return null;
   const ruleOf = (packageName: string) => rules.apps.find((app) => app.packageName === packageName);
 
   return (
     <AppBrowser
+      onAdded={reload}
       apps={apps}
       header={header}
       initialFilter={initialFilter}

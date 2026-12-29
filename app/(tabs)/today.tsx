@@ -8,6 +8,7 @@ import { AppIcon } from '@/components/AppIcon';
 import { Button } from '@/components/Button';
 import { Card, LinkCard } from '@/components/Card';
 import { DeviceThumb } from '@/components/DeviceThumb';
+import { PassText } from '@/components/PassText';
 import { Eyebrow } from '@/components/Eyebrow';
 import { Reveal } from '@/components/Reveal';
 import { Screen } from '@/components/Screen';
@@ -120,12 +121,13 @@ export default function TodayScreen() {
           {state.passes.map((pass) => (
             <View key={pass.packageName} style={styles.pass}>
               <AppIcon packageName={pass.packageName} />
-              <Text variant="body" style={styles.grow}>
-                {t('status.passUntil', {
-                  app: labelOf(pass.packageName),
-                  time: formatMoment(pass.endsAtMs, i18n.language),
-                })}
-              </Text>
+              <View style={styles.grow}>
+                <PassText
+                  packageName={pass.packageName}
+                  label={labelOf(pass.packageName)}
+                  time={formatMoment(pass.endsAtMs, i18n.language)}
+                />
+              </View>
             </View>
           ))}
         </Card>

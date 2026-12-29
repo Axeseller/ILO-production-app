@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { AppIcon } from '@/components/AppIcon';
+import { AppName } from '@/components/AppName';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { RulesEditor } from '@/components/RulesEditor';
@@ -13,7 +14,7 @@ import { useAppRules } from '@/hooks/useAppRules';
 import { useBlockerState } from '@/hooks/useBlockerState';
 import { updateRules } from '@/hooks/useRules';
 import { useRulesSummary } from '@/hooks/useRulesSummary';
-import { activeGroup, changeApp, leaveGroup, removeApp } from '@/lib/rules';
+import { activeGroup, changeApp, isSite, leaveGroup, removeApp } from '@/lib/rules';
 import { spacing } from '@/theme/tokens';
 
 /** One blocked app: its own rules, or the way to its group. Every change is saved at once. */
@@ -38,7 +39,7 @@ export default function AppScreen() {
     <Screen>
       <View style={styles.group}>
         <AppIcon packageName={packageName} />
-        <Text variant="h1">{labelOf(packageName)}</Text>
+        <AppName packageName={packageName} label={labelOf(packageName)} variant="h1" />
       </View>
 
       {group ? (
@@ -57,11 +58,15 @@ export default function AppScreen() {
         </Card>
       ) : (
         <>
-          <RulesEditor
-            mode={rule.mode}
-            limit={rule.limit}
-            onChange={(change) => updateRules((current) => changeApp(current, packageName, change))}
-          />
+          {isSite(packageName) ? (
+            <Text variant="body">{t('iphone.siteNearOnly')}</Text>
+          ) : (
+            <RulesEditor
+              mode={rule.mode}
+              limit={rule.limit}
+              onChange={(change) => updateRules((current) => changeApp(current, packageName, change))}
+            />
+          )}
           {rule.mode === 'always' && (
             <Text variant="caption">
               {t('rules.used', { used: state?.opensToday[packageName] ?? 0, count: opensPerDay })}

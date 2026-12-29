@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { TextField } from '@/components/TextField';
+import { TimeRow } from '@/components/TimeRow';
 import { useAppRules } from '@/hooks/useAppRules';
 import { updateRules } from '@/hooks/useRules';
 import { useScheduleTarget } from '@/hooks/useScheduleTarget';
 import { newId, type ScheduleTarget } from '@/lib/rules';
-import { dateToMinutes, dayName, formatMinutes, minutesToDate, uses24Hours, WEEKDAYS } from '@/lib/time';
+import { dayName, WEEKDAYS } from '@/lib/time';
 import type { Schedule } from '@/modules/blocker/src';
 import { layout, NAME_LENGTH, spacing } from '@/theme/tokens';
 
@@ -155,40 +155,9 @@ function ScheduleForm({ existing, target, targetText }: ScheduleFormProps) {
   );
 }
 
-interface TimeRowProps {
-  label: string;
-  minutes: number;
-  onChange: (minutes: number) => void;
-}
-
-function TimeRow({ label, minutes, onChange }: TimeRowProps) {
-  const { t, i18n } = useTranslation();
-  const time = formatMinutes(minutes, i18n.language);
-
-  const pick = () =>
-    DateTimePickerAndroid.open({
-      mode: 'time',
-      value: minutesToDate(minutes),
-      is24Hour: uses24Hours(),
-      positiveButton: { label: t('schedules.form.save') },
-      negativeButton: { label: t('schedules.form.cancel') },
-      onValueChange: (_event, picked) => onChange(dateToMinutes(picked)),
-    });
-
-  return (
-    <View style={styles.time}>
-      <Text variant="label">{label}</Text>
-      <Button variant="toggle" accessibilityLabel={`${label}: ${time}`} onPress={pick}>
-        {time}
-      </Button>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   group: { gap: spacing[3] },
   days: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
-  time: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   disabled: { opacity: layout.disabledOpacity },
   start: { alignSelf: 'flex-start' },
 });

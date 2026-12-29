@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Platform } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -65,17 +66,24 @@ export default function SettingsScreen() {
         )}
       </Card>
 
-      <Card title={t('websites.title')}>
-        <Text variant="caption">{t('websites.body')}</Text>
-        {state && (dnsServer || state.dns) && (
-          <>
-            <Button variant="toggle" pressed={dnsOpen} onPress={() => setDnsOpen(!dnsOpen)}>
-              {t(state.dns ? 'dns.on' : 'dns.title')}
-            </Button>
-            {dnsOpen && <DnsPanel dns={state.dns} refresh={refresh} />}
-          </>
-        )}
-      </Card>
+      {Platform.OS === 'ios' ? (
+        // Screen Time closes websites in every browser, so there is nothing to set up.
+        <Card title={t('websites.title')}>
+          <Text variant="caption">{t('websites.body')}</Text>
+        </Card>
+      ) : (
+        <Card title={t('websites.title')}>
+          <Text variant="caption">{t('websites.body')}</Text>
+          {state && (dnsServer || state.dns) && (
+            <>
+              <Button variant="toggle" pressed={dnsOpen} onPress={() => setDnsOpen(!dnsOpen)}>
+                {t(state.dns ? 'dns.on' : 'dns.title')}
+              </Button>
+              {dnsOpen && <DnsPanel dns={state.dns} refresh={refresh} />}
+            </>
+          )}
+        </Card>
+      )}
 
       <LinkCard title={t('settings.test')} onPress={() => router.push('/testing')} />
     </Screen>

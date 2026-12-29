@@ -1,6 +1,6 @@
 
 
-import { View, StyleSheet, StatusBar, Platform } from 'react-native';
+import { View, StyleSheet, StatusBar } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -13,8 +13,6 @@ import { colors, spacing } from '@/theme/tokens';
 export default function WelcomeScreen() {
   const { t } = useTranslation();
 
-  // iOS has only the prototype's test screen so far.
-  if (Platform.OS === 'ios') return <Redirect href="/ios-test" />;
   if (blocker.getPreferences().setupDone) return <Redirect href="/today" />;
 
   return (

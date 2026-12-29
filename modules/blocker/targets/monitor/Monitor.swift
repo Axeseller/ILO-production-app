@@ -1,34 +1,27 @@
 import DeviceActivity
 import Foundation
-import ManagedSettings
 
-/// The safety net: iOS runs this when the schedule the app keeps moving ahead is allowed to end, which
-/// means the app is no longer running. See SafetyNet.swift. Names repeat ios/Shared.swift.
+/// iOS runs this when a schedule starts or ends, a pass runs out, a new day begins, or the safety net
+/// fires because the app is no longer running. See Enforcer.swift.
 class DeviceActivityMonitorExtension: DeviceActivityMonitor {
-  private let group = "group.com.projectnow.app"
+  override func intervalDidStart(for activity: DeviceActivityName) {
+    super.intervalDidStart(for: activity)
+    if activity.rawValue == "safety" {
+      let deadline = Shared.defaults.object(forKey: Shared.safetyDeadlineKey) as? Date
+      // Moving the wake-up can also call this. Only the real time counts.
+      guard let deadline, Date() >= deadline.addingTimeInterval(-20) else { return }
+      Shared.defaults.set(false, forKey: Shared.inRangeKey)
+      Shared.defaults.removeObject(forKey: "leaveDelay")
+      DebugLog.add("Safety net: the app was not running, counting as away")
+    }
+    refresh()
+  }
 
   override func intervalDidEnd(for activity: DeviceActivityName) {
     super.intervalDidEnd(for: activity)
-    let deadline = UserDefaults(suiteName: group)?.object(forKey: "safetyDeadline") as? Date
-    // Restarting or stopping a schedule can also end it. Only the real end counts.
-    guard let deadline, Date() >= deadline.addingTimeInterval(-20) else { return }
-    ManagedSettingsStore(named: .init("projectnow")).clearAllSettings()
-    log("Safety net: the app was not running, unblocked")
+    refresh()
   }
 
-  private func log(_ message: String) {
-    guard let folder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else { return }
-    let url = folder.appendingPathComponent("blocker.log")
-    let formatter = DateFormatter()
-    formatter.locale = Locale(identifier: "en_US_POSIX")
-    formatter.dateFormat = "MM-dd HH:mm:ss.SSS"
-    let line = Data("\(formatter.string(from: Date())) \(message)\n".utf8)
-    if let handle = try? FileHandle(forWritingTo: url) {
-      defer { try? handle.close() }
-      _ = try? handle.seekToEnd()
-      try? handle.write(contentsOf: line)
-    } else {
-      try? line.write(to: url)
-    }
-  }
+  /// A little ahead, so a wake-up that comes early still finds the moment passed.
+  private func refresh() { Enforcer.apply(at: Date().addingTimeInterval(20)) }
 }

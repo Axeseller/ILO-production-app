@@ -17,8 +17,7 @@ final class ProximityController {
   var onChange: () -> Void = {}
 
   private var readingAt: Date?
-  private var delay = Shared.defaults.data(forKey: delayKey)
-    .flatMap { try? JSONDecoder().decode(LeaveDelay.self, from: $0) } ?? LeaveDelay()
+  private var delay = Shared.read(LeaveDelay.self, delayKey) ?? LeaveDelay()
   private var timer: Timer?
   private var task = UIBackgroundTaskIdentifier.invalid
   private var launched = false
@@ -31,6 +30,9 @@ final class ProximityController {
       evaluate()
     }
   }
+
+  /// True from `connect` until `stop`, also across restarts.
+  var enabled: Bool { Shared.defaults.bool(forKey: Self.enabledKey) }
 
   var inRange: Bool { delay.inRange(now: Date()) }
 
@@ -58,9 +60,9 @@ final class ProximityController {
     evaluate()
   }
 
-  /// Lifts everything and stops following the device until `connect` again.
+  /// Lifts what the device holds and stops following the device until `connect` again.
   func stop() {
-    DebugLog.add("Stopped by the person: unblocking")
+    DebugLog.add("Stopped by the person: no longer following the device")
     Shared.defaults.set(false, forKey: Self.enabledKey)
     Shared.defaults.set(false, forKey: Self.pretendKey)
     link.stop()
@@ -89,16 +91,17 @@ final class ProximityController {
     let before = delay
     delay.update(near: near, now: now)
     if delay != before {
-      Shared.defaults.set(try? JSONEncoder().encode(delay), forKey: Self.delayKey)
+      Shared.write(delay, Self.delayKey)
       if let remaining = delay.remaining(now: now), before.near { DebugLog.add("Leaving: unblocks in \(Int(remaining)) s") }
     }
 
-    let on = delay.inRange(now: now) && Shield.chosenCount > 0
-    Shield.set(on)
+    let on = delay.inRange(now: now)
+    Shared.defaults.set(on, forKey: Shared.inRangeKey)
+    Enforcer.apply()
 
     timer?.invalidate()
     let remaining = delay.remaining(now: now)
-    if !on {
+    if !on || Enforcer.items.isEmpty {
       SafetyNet.disarm()
     } else if let remaining {
       // iOS may suspend the app before the delay ends.
@@ -107,14 +110,22 @@ final class ProximityController {
       SafetyNet.arm(seconds: 16 * 60, atLeast: 11 * 60)
     }
 
+    // The next moment the clock alone changes something, while the app is awake.
+    let policy = Enforcer.policy()
+    var next = policy.rules.apps.compactMap { policy.decide($0.packageName).nextChangeAtMs }.min()
+      .map { Double($0) / 1000 - now.timeIntervalSince1970 }
     if let remaining {
       beginBackgroundTask()
-      schedule(after: remaining + 0.1)
+      next = min(next ?? remaining, remaining)
     } else {
       // Next moment a silent device counts as away. Does not fire while suspended.
-      if let at = readingAt { schedule(after: at.addingTimeInterval(Self.readingValid).timeIntervalSince(now) + 0.1) }
+      if let at = readingAt {
+        let silent = at.addingTimeInterval(Self.readingValid).timeIntervalSince(now)
+        next = min(next ?? silent, silent)
+      }
       endBackgroundTask()
     }
+    if let next { schedule(after: next + 0.1) }
     onChange()
   }
 
@@ -131,7 +142,8 @@ final class ProximityController {
       DebugLog.add("iOS is about to suspend the app during the leave delay: unblocking now")
       self?.delay = LeaveDelay()
       Shared.defaults.removeObject(forKey: Self.delayKey)
-      Shield.set(false)
+      Shared.defaults.set(false, forKey: Shared.inRangeKey)
+      Enforcer.apply()
       SafetyNet.disarm()
       self?.endBackgroundTask()
     }

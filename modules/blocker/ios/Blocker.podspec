@@ -14,6 +14,6 @@ Pod::Spec.new do |s|
   s.frameworks = 'CoreBluetooth', 'FamilyControls', 'ManagedSettings', 'DeviceActivity', 'SwiftUI'
 
   # Package.swift and Tests are only for `npm run test:ios`.
-  s.source_files = '*.swift', 'Core/**/*.swift'
+  s.source_files = '*.swift', 'Core/**/*.swift', 'Shared/**/*.swift'
   s.exclude_files = 'Package.swift'
 end

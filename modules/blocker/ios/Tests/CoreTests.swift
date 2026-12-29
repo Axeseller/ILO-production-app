@@ -93,3 +93,24 @@ final class LeaveDelayTests: XCTestCase {
     XCTAssertFalse(delay.inRange(now: at(-3570)))
   }
 }
+
+final class DeviceMessageTests: XCTestCase {
+  // The example in PROTOCOL.md: waiting for Ready at step 2 of 5, 2 m, still too close.
+  func testCalibrationStep() {
+    let value = CalibrationStep(Data([1, 1, 2, 5, 0xC8, 0, 3, 6]))
+    XCTAssertEqual(value?.state, "ready")
+    XCTAssertEqual(value?.step, 2)
+    XCTAssertEqual(value?.steps, 5)
+    XCTAssertEqual(value?.distanceCm, 200)
+    XCTAssertEqual(value?.why, "too_close")
+    XCTAssertNil(CalibrationStep(Data([1, 9, 2, 5, 0xC8, 0, 3, 6])))
+    XCTAssertNil(CalibrationStep(Data([1, 1, 2])))
+  }
+
+  func testEncoding() {
+    XCTAssertEqual(CalibrationStep.encode("next"), Data([1, 2]))
+    XCTAssertNil(CalibrationStep.encode("other"))
+    XCTAssertEqual(RangeReading.encodeBlock(250), Data([1, 0xFA, 0]))
+    XCTAssertNil(RangeReading.encodeBlock(49))
+  }
+}

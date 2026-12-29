@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 import { useRules } from './useRules';
 import { blocker, type InstalledApp } from '@/modules/blocker/src';
@@ -9,13 +10,21 @@ export function useAppRules() {
   const rules = useRules();
   const [apps, setApps] = useState<InstalledApp[] | null>(null);
 
-  useFocusEffect(
-    useCallback(() => {
-      blocker.listLaunchableApps().then(setApps);
-    }, []),
-  );
+  const { t } = useTranslation();
 
-  const labelOf = (packageName: string) => apps?.find((app) => app.packageName === packageName)?.label ?? packageName;
+  const reload = useCallback(() => {
+    blocker.listLaunchableApps().then(setApps);
+  }, []);
+  useFocusEffect(reload);
+  // Apps chosen or removed change the list as well.
+  const count = rules?.apps.length;
+  useEffect(reload, [count, reload]);
 
-  return { apps, rules, labelOf };
+  // iOS does not tell apps' names, so sentences about one say "this app".
+  const labelOf = (packageName: string) => {
+    const app = apps?.find((other) => other.packageName === packageName);
+    return app ? app.label || t('iphone.thisApp') : packageName;
+  };
+
+  return { apps, rules, labelOf, reload };
 }

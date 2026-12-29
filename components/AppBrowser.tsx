@@ -25,6 +25,8 @@ interface AppBrowserProps {
   renderApp: (app: InstalledApp) => ReactElement;
   /** Room at the end for a bar that floats over the list. */
   bottomSpace?: number;
+  /** iOS only: apps or websites were added. */
+  onAdded?: () => void;
 }
 
 /** Search and categories over the installed apps. */

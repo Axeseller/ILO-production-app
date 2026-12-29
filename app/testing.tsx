@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { Platform, Share, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -34,17 +34,26 @@ export default function TestingScreen() {
       >
         {t('test.pretend')}
       </Button>
-      <Text variant="body">{t('test.logHint')}</Text>
-      <Button
-        variant="toggle"
-        pressed={state?.logging}
-        onPress={async () => {
-          await blocker.setLogging(!state?.logging);
-          await refresh();
-        }}
-      >
-        {t('test.log')}
-      </Button>
+      {Platform.OS === 'ios' ? (
+        // iOS always keeps the log.
+        <Button variant="toggle" onPress={async () => void (await Share.share({ message: await blocker.getDebugLog() }))}>
+          {t('iphone.shareLog')}
+        </Button>
+      ) : (
+        <>
+          <Text variant="body">{t('test.logHint')}</Text>
+          <Button
+            variant="toggle"
+            pressed={state?.logging}
+            onPress={async () => {
+              await blocker.setLogging(!state?.logging);
+              await refresh();
+            }}
+          >
+            {t('test.log')}
+          </Button>
+        </>
+      )}
       {state?.logging && (
         <>
           <Text variant="caption" selectable>

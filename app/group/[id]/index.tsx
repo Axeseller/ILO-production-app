@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { AppIcon } from '@/components/AppIcon';
+import { AppName } from '@/components/AppName';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { RulesEditor } from '@/components/RulesEditor';
@@ -95,7 +96,7 @@ function GroupEditor({ rules, group, labelOf }: GroupEditorProps) {
           <View key={packageName} style={styles.app}>
             <AppIcon packageName={packageName} />
             <View style={styles.name}>
-              <Text variant="label">{labelOf(packageName)}</Text>
+              <AppName packageName={packageName} label={labelOf(packageName)} />
               {limited && !sharedOpens && (
                 <Text variant="caption">{t('rules.used', { used: used(packageName), count: opensPerDay })}</Text>
               )}

@@ -32,6 +32,9 @@ async function load() {
   }
 }
 
+/** For changes made outside the screens: iOS adds to the rules when apps are picked. */
+export const reloadRules = async () => publish(await blocker.getRules());
+
 /** Does nothing until the rules are loaded, so a save can never drop what is stored. */
 export function updateRules(change: (current: Rules) => Rules) {
   if (!rules) return;

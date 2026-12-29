@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AppState, Linking, PermissionsAndroid, StyleSheet } from 'react-native';
+import { AppState, Linking, PermissionsAndroid, Platform, StyleSheet } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -64,6 +64,11 @@ export function FocusDevicePanel({ state, refresh }: FocusDevicePanelProps) {
   );
 
   const findDevice = async () => {
+    // iOS has no list of paired devices: the app looks for the Focus Device itself.
+    if (Platform.OS === 'ios') {
+      await blocker.connectDevice();
+      return refresh();
+    }
     const answer = await PermissionsAndroid.request('android.permission.BLUETOOTH_CONNECT');
     if (answer === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) return Linking.openSettings();
     if (answer === PermissionsAndroid.RESULTS.GRANTED) {
@@ -74,6 +79,8 @@ export function FocusDevicePanel({ state, refresh }: FocusDevicePanelProps) {
 
   const link = state.link ?? (state.deviceAddress ? 'service_off' : 'not_chosen');
   const needsBluetooth = link === 'bluetooth_off' || link === 'not_paired' || link === 'no_range';
+  // iOS cannot tell a missing pairing apart from a device out of reach.
+  const searchingOnIos = Platform.OS === 'ios' && link === 'searching';
   const canFind = !paired && (!state.deviceAddress || link === 'no_permission');
 
   return (
@@ -98,17 +105,20 @@ export function FocusDevicePanel({ state, refresh }: FocusDevicePanelProps) {
           />
         </>
       )}
-      {(paired || needsBluetooth) && (
+      {(paired || needsBluetooth || searchingOnIos) && (
         <Card>
+          {Platform.OS === 'ios' && <Text variant="body">{t('iphone.pairHow')}</Text>}
           {paired && <Text variant="body">{t(paired.length ? 'device.choose' : 'device.nonePaired')}</Text>}
           {paired?.map((device) => (
             <Button key={device.address} variant="toggle" onPress={() => chooseDevice(device.address)}>
               {`${device.name} ${device.address.slice(-5)}`}
             </Button>
           ))}
-          <Button variant="toggle" onPress={openBluetooth}>
-            {t('device.pair')}
-          </Button>
+          {Platform.OS === 'android' && (
+            <Button variant="toggle" onPress={openBluetooth}>
+              {t('device.pair')}
+            </Button>
+          )}
         </Card>
       )}
       {canFind && <Button onPress={findDevice}>{t('device.find')}</Button>}

@@ -3,10 +3,12 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { AppIcon } from './AppIcon';
+import { AppName } from './AppName';
 import { Button } from './Button';
 import { Segmented } from './Segmented';
 import { Text } from './Text';
 import { useRulesSummary } from '@/hooks/useRulesSummary';
+import { isSite } from '@/lib/rules';
 import type { AppGroup, AppRule, BlockMode, InstalledApp } from '@/modules/blocker/src';
 import { colors, layout, radius, spacing } from '@/theme/tokens';
 
@@ -23,16 +25,14 @@ interface AppRuleRowProps {
 export function AppRuleRow({ app, rule, group, onMode }: AppRuleRowProps) {
   const { t } = useTranslation();
   const summary = useRulesSummary();
-  const named = (action: string) => `${app.label}: ${action}`;
+  const named = (action: string) => `${app.label || t('iphone.thisApp')}: ${action}`;
 
   return (
     <View style={styles.row}>
       <View style={styles.heading}>
         <AppIcon packageName={app.packageName} />
         <View style={styles.name}>
-          <Text variant="label" numberOfLines={2}>
-            {app.label}
-          </Text>
+          <AppName packageName={app.packageName} label={app.label} />
           {rule && <Text variant="caption">{group ? t('groups.follows', { name: group.name }) : summary(rule)}</Text>}
         </View>
         {!rule && (
@@ -51,7 +51,7 @@ export function AppRuleRow({ app, rule, group, onMode }: AppRuleRowProps) {
         )}
       </View>
       {rule && !app.hasWebsite && <Text variant="caption">{t('apps.appOnly')}</Text>}
-      {rule && !group && (
+      {rule && !group && !isSite(app.packageName) && (
         <Segmented
           options={(['near', 'always'] as const).map((value) => ({
             value,

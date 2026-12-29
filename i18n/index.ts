@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { getLocales } from 'expo-localization';
 import i18n from 'i18next';
 import { initReactI18next, useTranslation } from 'react-i18next';
@@ -9,7 +10,22 @@ import { blocker } from '@/modules/blocker/src';
 export const languages = ['en', 'es'] as const;
 export type Language = (typeof languages)[number];
 
-const resources = { en: { translation: en }, es: { translation: es } } as const;
+type Tree = { [key: string]: string | Tree };
+
+/** On iOS the texts under "ios" replace the ones at the same place. */
+function forPlatform<T extends { ios: object }>(texts: T): T {
+  if (Platform.OS !== 'ios') return texts;
+  const merge = (base: Tree, over: Tree): Tree => {
+    const result = { ...base };
+    for (const [key, value] of Object.entries(over)) {
+      result[key] = typeof value === 'string' ? value : merge((base[key] ?? {}) as Tree, value);
+    }
+    return result;
+  };
+  return merge(texts as unknown as Tree, texts.ios as Tree) as unknown as T;
+}
+
+const resources = { en: { translation: forPlatform(en) }, es: { translation: forPlatform(es) } };
 
 declare module 'i18next' {
   interface CustomTypeOptions {

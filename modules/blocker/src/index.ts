@@ -28,6 +28,12 @@ interface BlockerNativeModule extends InstanceType<typeof NativeModule<BlockerEv
   disconnectDns(): Promise<boolean>;
   copyText(text: string): Promise<void>;
   getDebugLog(): Promise<string>;
+  // iOS only.
+  requestScreenTime(): Promise<void>;
+  pickApps(): Promise<void>;
+  connectDevice(): Promise<void>;
+  stopAll(): Promise<void>;
+  addWebsite(address: string): Promise<boolean>;
 }
 
 const native = requireNativeModule<BlockerNativeModule>('Blocker');
@@ -61,5 +67,15 @@ export const blocker = {
   /** False when the block could not be lifted; the phone then stays connected. */
   disconnectDns: () => native.disconnectDns(),
   copyText: (text: string) => native.copyText(text),
+  /** iOS only. Asks for Screen Time permission. */
+  requestScreenTime: () => native.requestScreenTime(),
+  /** iOS only. Opens Apple's app picker. */
+  pickApps: () => native.pickApps(),
+  /** iOS only. Follows the Focus Device paired in iOS settings. */
+  connectDevice: () => native.connectDevice(),
+  /** iOS only. Lifts the block and stops following the Focus Device. */
+  stopAll: () => native.stopAll(),
+  /** iOS only. False when it is not a web address. */
+  addWebsite: (address: string) => native.addWebsite(address),
   onStateChange: (listener: () => void) => native.addListener('onStateChange', listener),
 };

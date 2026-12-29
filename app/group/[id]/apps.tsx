@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppBrowser } from '@/components/AppBrowser';
 import { AppIcon } from '@/components/AppIcon';
+import { AppName } from '@/components/AppName';
 import { Button } from '@/components/Button';
 import { Hairline } from '@/components/Hairline';
 import { Text } from '@/components/Text';
@@ -18,7 +19,7 @@ export default function GroupAppsScreen() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { apps, rules } = useAppRules();
+  const { apps, rules, reload } = useAppRules();
   const group = rules?.groups.find((other) => other.id === id);
   if (!rules || !group) return <View style={styles.screen} />;
 
@@ -26,6 +27,7 @@ export default function GroupAppsScreen() {
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <View style={styles.list}>
         <AppBrowser
+          onAdded={reload}
           apps={apps}
           initialFilter="all"
           isChosen={(packageName) => group.packages.includes(packageName)}
@@ -45,9 +47,7 @@ export default function GroupAppsScreen() {
               <View style={styles.row}>
                 <AppIcon packageName={packageName} />
                 <View style={styles.name}>
-                  <Text variant="label" numberOfLines={2}>
-                    {label}
-                  </Text>
+                  <AppName packageName={packageName} label={label} />
                   {current && !inside && <Text variant="caption">{t('groups.movesFrom', { name: current.name })}</Text>}
                 </View>
                 <Button

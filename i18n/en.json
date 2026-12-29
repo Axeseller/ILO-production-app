@@ -426,28 +426,46 @@
     "used_other": "{{used}} of {{count}} opens used today.",
     "total": "{{minutes}} minutes a day at most."
   },
-  "iosTest": {
-    "title": "iPhone prototype",
-    "permission": "Allow Screen Time",
-    "permitted": "Screen Time allowed",
-    "pick": "Choose apps",
-    "chosen": "Chosen: {{count}}",
-    "connect": "Connect Focus Device",
-    "link": "Link: {{value}}",
-    "distance": "Distance: {{value}}",
-    "blockAt": "Blocks under: {{value}}",
-    "range": "In range: {{value}}",
-    "shield": "Shield: {{value}}",
-    "yes": "yes",
-    "no": "no",
-    "on": "on",
-    "off": "off",
-    "unknown": "unknown",
-    "pretend": "Pretend I am near",
-    "stop": "Unblock and stop",
-    "log": "Log",
-    "share": "Share log",
-    "clear": "Clear log",
-    "empty": "Nothing yet."
+  "iphone": {
+    "choose": "Choose apps",
+    "shareLog": "Share log",
+    "permissionFailed": "Screen Time was not allowed. Try again.",
+    "pairHow": "Not paired yet? Hold the button on your Focus Device for 3 seconds. Then open Settings, Bluetooth, and tap Focus Device.",
+    "thisApp": "This app",
+    "sitePlaceholder": "A website, such as instagram.com",
+    "addSite": "Add website",
+    "siteInvalid": "That is not a web address.",
+    "siteNearOnly": "This website closes near your Focus Device and during its schedules. It has no Open button, so it has no daily opens.",
+    "passUntil": "Closes at {{time}}."
+  },
+  "ios": {
+    "setup": {
+      "service": {
+        "title": "Let it close your apps.",
+        "body": "ProjectNow uses Screen Time to cover the apps you choose. It cannot see what you do in them.",
+        "how": "Tap the button below and allow ProjectNow.",
+        "done": "Screen Time is allowed. You can continue."
+      }
+    },
+    "service": {
+      "title": "Screen Time",
+      "open": "Allow Screen Time",
+      "turnOn": "Allow it"
+    },
+    "device": {
+      "service_off": "Allow Screen Time to connect it.",
+      "forget": "Disconnect"
+    },
+    "status": {
+      "off": {
+        "body": "Nothing is blocked until you allow Screen Time."
+      }
+    },
+    "today": {
+      "leave": "You can leave the app now. Do not swipe it closed."
+    },
+    "websites": {
+      "body": "Add a website on the Apps tab, or choose one in Apple’s picker. It closes in every browser. Choosing an app does not close its website by itself."
+    }
   }
 }

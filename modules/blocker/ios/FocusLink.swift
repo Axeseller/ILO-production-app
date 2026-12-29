@@ -7,6 +7,8 @@ import Foundation
 final class FocusLink: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
   private static let service = CBUUID(string: "9b1c0001-6a2e-4f71-8c3d-5e7f0a1b2c3d")
   private static let range = CBUUID(string: "9b1c0002-6a2e-4f71-8c3d-5e7f0a1b2c3d")
+  private static let settings = CBUUID(string: "9b1c0003-6a2e-4f71-8c3d-5e7f0a1b2c3d")
+  private static let calibrationItem = CBUUID(string: "9b1c0004-6a2e-4f71-8c3d-5e7f0a1b2c3d")
   /// The HID firmware also offers a battery service, another way to find a device iOS holds.
   private static let battery = CBUUID(string: "180F")
   private static let deviceName = "Focus Device"
@@ -17,6 +19,9 @@ final class FocusLink: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate 
   private(set) var state = "not_chosen" {
     didSet { if state != oldValue { DebugLog.add("Link: \(state)") } }
   }
+
+  /// Latest news of a calibration started from the app, or nil when none is running on this link.
+  private(set) var calibration: CalibrationStep?
 
   var onReading: (RangeReading?) -> Void = { _ in }
   var onChange: () -> Void = {}
@@ -40,7 +45,39 @@ final class FocusLink: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate 
     central?.delegate = nil
     central = nil
     peripheral = nil
+    calibration = nil
     state = "not_chosen"
+  }
+
+  // MARK: Asking the device
+
+  private func item(_ id: CBUUID) -> CBCharacteristic? {
+    guard state == "connected" else { return nil }
+    return peripheral?.services?.first { $0.uuid == Self.service }?.characteristics?.first { $0.uuid == id }
+  }
+
+  func readRange() {
+    if let range = item(Self.range) { peripheral?.readValue(for: range) }
+  }
+
+  func setBlockDistance(cm: Int) {
+    guard let settings = item(Self.settings), let message = RangeReading.encodeBlock(cm) else { return }
+    DebugLog.add("Setting the blocking distance to \(cm) cm")
+    peripheral?.writeValue(message, for: settings, type: .withResponse)
+  }
+
+  /// "start", "next" or "stop". The device answers with a `calibration` step.
+  func calibrate(_ command: String) {
+    guard let target = item(Self.calibrationItem), let message = CalibrationStep.encode(command) else { return }
+    DebugLog.add("Calibration: \(command)")
+    if command != "next" { setCalibration(nil) }
+    peripheral?.writeValue(message, for: target, type: .withResponse)
+  }
+
+  private func setCalibration(_ next: CalibrationStep?) {
+    if next == calibration { return }
+    calibration = next
+    onChange()
   }
 
   private func set(_ next: String) {
@@ -113,6 +150,7 @@ final class FocusLink: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate 
       // Peripherals from before are no longer valid.
       searchTimer?.invalidate()
       peripheral = nil
+      calibration = nil
       set(central.state == .unauthorized ? "no_permission" : "bluetooth_off")
       onReading(nil)
     default:
@@ -142,6 +180,8 @@ final class FocusLink: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate 
 
   func centralManager(_ central: CBCentralManager, didDisconnectPeripheral lost: CBPeripheral, error: Error?) {
     DebugLog.add("Disconnected: \(describe(error))")
+    calibration = nil
+    if state == "connected" { set("searching") }
     onReading(nil)
     if lost == peripheral { connect(lost) }
   }
@@ -153,13 +193,16 @@ final class FocusLink: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate 
       DebugLog.add("Connected without the range service: \(describe(error)). Old firmware, or iOS remembers old services")
       return set("no_range")
     }
-    peripheral.discoverCharacteristics([Self.range], for: service)
+    peripheral.discoverCharacteristics([Self.range, Self.settings, Self.calibrationItem], for: service)
   }
 
   func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
     guard let range = service.characteristics?.first(where: { $0.uuid == Self.range }) else {
       DebugLog.add("No range characteristic: \(describe(error))")
       return set("no_range")
+    }
+    if let item = service.characteristics?.first(where: { $0.uuid == Self.calibrationItem }) {
+      peripheral.setNotifyValue(true, for: item)
     }
     // Subscribe first, then read: the device may not notice a subscription on a link that stayed up.
     peripheral.setNotifyValue(true, for: range)
@@ -171,6 +214,7 @@ final class FocusLink: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate 
       DebugLog.add("Subscribing failed: \(describe(error))")
       return
     }
+    guard item.uuid == Self.range else { return }
     Shared.defaults.set(peripheral.identifier.uuidString, forKey: Self.savedKey)
     set("connected")
   }
@@ -180,8 +224,17 @@ final class FocusLink: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate 
       DebugLog.add("Reading the range failed: \(describe(error))")
       return
     }
+    if item.uuid == Self.calibrationItem {
+      guard let next = CalibrationStep(value) else { return DebugLog.add("Calibration message not understood") }
+      DebugLog.add("Calibration: \(next.state), step \(next.step), \(next.why)")
+      return setCalibration(next.state == "idle" ? nil : next)
+    }
     guard let reading = RangeReading(value) else { return DebugLog.add("Range message not understood") }
     onReading(reading)
+  }
+
+  func peripheral(_ peripheral: CBPeripheral, didWriteValueFor item: CBCharacteristic, error: Error?) {
+    if let error { DebugLog.add("Writing to the device failed: \(describe(error))") }
   }
 
   func peripheral(_ peripheral: CBPeripheral, didModifyServices invalidatedServices: [CBService]) {

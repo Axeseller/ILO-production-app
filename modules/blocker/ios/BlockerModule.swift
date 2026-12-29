@@ -2,14 +2,23 @@ import ExpoModulesCore
 import FamilyControls
 import SwiftUI
 
-/// The iOS prototype. It has the two calls the shared code makes on every platform (preferences and
-/// language) and what the test screen needs; the rest of the Android interface comes later.
+/// Answers the calls the shared screens make. An app's `packageName` here is a BlockItem id.
 public class BlockerModule: Module {
   private var controller: ProximityController { .shared }
+  private var screenTime: Bool { AuthorizationCenter.shared.authorizationStatus == .approved }
 
   public func definition() -> ModuleDefinition {
     Name("Blocker")
     Events("onStateChange")
+
+    View(TokenView.self) {
+      Prop("item") { (view: TokenView, item: String) in view.show(item: item, iconOnly: view.wantsIcon) }
+      Prop("icon") { (view: TokenView, icon: Bool) in view.wantsIcon = icon }
+    }
+
+    OnCreate {
+      DispatchQueue.main.async { Items.migrate() }
+    }
 
     OnStartObserving { [weak self] in
       DispatchQueue.main.async { [weak self] in
@@ -21,26 +30,79 @@ public class BlockerModule: Module {
     }
 
     Function("getPreferences") { () -> [String: Any?] in
-      ["language": Shared.defaults.string(forKey: "language"), "setupDone": false]
+      [
+        "language": Shared.defaults.string(forKey: "language"),
+        "setupDone": Shared.defaults.bool(forKey: "setupDone"),
+      ]
     }
 
     AsyncFunction("setLanguage") { (language: String) in
       Shared.defaults.set(language, forKey: "language")
     }
 
-    AsyncFunction("getPrototypeState") { () -> [String: Any?] in
-      let link = self.controller.link.state
+    AsyncFunction("finishSetup") {
+      Shared.defaults.set(true, forKey: "setupDone")
+    }
+
+    // The shape of BlockerState in types.ts. Screen Time permission stands in for Android's service.
+    AsyncFunction("getState") { () -> [String: Any?] in
       let reading = self.controller.reading
+      let calibration = self.controller.link.calibration
+      let policy = Enforcer.policy()
+      let decisions = policy.rules.apps.map { policy.decide($0.packageName) }
+      let reasons = Set(decisions.map(\.reason))
+      let lock: [String: Any?]? =
+        !self.screenTime || decisions.isEmpty
+        ? nil
+        : [
+          "reason": (reasons.count == 1 ? reasons.first! : LockReason.none).rawValue,
+          "closedApps": decisions.filter { $0.verdict == .locked }.count,
+          "nextChangeAtMs": policy.inRange ? nil : policy.nextScheduleChange().map(Double.init),
+        ]
       return [
-        "screenTime": AuthorizationCenter.shared.authorizationStatus == .approved,
-        "chosen": Shield.chosenCount,
-        "link": link,
+        "serviceEnabled": self.screenTime,
+        "serviceRunning": self.screenTime,
+        "advancedProtection": false,
+        "inRange": self.controller.inRange,
+        "link": self.controller.link.state,
         "distanceCm": reading?.distanceCm,
         "blockCm": reading?.blockCm,
-        "inRange": self.controller.inRange,
-        "shieldOn": Shield.isOn,
+        "calibration": calibration.map {
+          ["state": $0.state, "step": $0.step, "steps": $0.steps, "distanceCm": $0.distanceCm, "why": $0.why]
+            as [String: Any]
+        },
+        "deviceAddress": self.controller.enabled ? "focus-device" : nil,
         "pretendNear": self.controller.pretendNear,
+        "logging": true,
+        "lock": lock,
+        "dns": nil,
+        "passes": policy.survivingPasses().map {
+          ["packageName": $0.packageName, "endsAtMs": Double($0.endsAtMs)] as [String: Any]
+        },
+        "opensToday": Dictionary(policy.opensToday().map { ($0.packageName, 1) }, uniquingKeysWith: +),
       ]
+    }.runOnQueue(.main)
+
+    AsyncFunction("getRules") { () -> String in
+      String(data: (try? JSONEncoder().encode(Enforcer.rules)) ?? Data(), encoding: .utf8) ?? ""
+    }.runOnQueue(.main)
+
+    AsyncFunction("setRules") { (json: String) in
+      Items.save(try JSONDecoder().decode(Rules.self, from: Data(json.utf8)))
+      self.rulesChanged()
+    }.runOnQueue(.main)
+
+    // Names of apps stay empty: iOS only draws them, in TokenView.
+    AsyncFunction("listLaunchableApps") { () -> [[String: Any]] in
+      Enforcer.items.map {
+        ["packageName": $0.id, "label": $0.domain ?? "", "category": "other", "hasWebsite": true]
+      }
+    }.runOnQueue(.main)
+
+    AsyncFunction("addWebsite") { (address: String) -> Bool in
+      let added = Items.addSite(address)
+      if added { self.rulesChanged() }
+      return added
     }.runOnQueue(.main)
 
     AsyncFunction("requestScreenTime") { (promise: Promise) in
@@ -62,10 +124,10 @@ public class BlockerModule: Module {
         return promise.reject("ERR_NO_SCREEN", "No screen to show the picker on")
       }
       var sheet: UIViewController?
-      let picker = AppPicker(selection: Shield.selection) { selection in
+      let picker = AppPicker(selection: Items.selection) { selection in
         if let selection {
-          Shield.selection = selection
-          self.controller.evaluate()
+          Items.use(selection)
+          self.rulesChanged()
         }
         sheet?.dismiss(animated: true)
         promise.resolve()
@@ -88,6 +150,18 @@ public class BlockerModule: Module {
       self.controller.stop()
     }.runOnQueue(.main)
 
+    AsyncFunction("readRange") {
+      self.controller.link.readRange()
+    }.runOnQueue(.main)
+
+    AsyncFunction("setBlockDistance") { (cm: Int) in
+      self.controller.link.setBlockDistance(cm: cm)
+    }.runOnQueue(.main)
+
+    AsyncFunction("calibrate") { (command: String) in
+      self.controller.link.calibrate(command)
+    }.runOnQueue(.main)
+
     AsyncFunction("getDebugLog") { () -> String in
       DebugLog.read()
     }
@@ -95,5 +169,10 @@ public class BlockerModule: Module {
     AsyncFunction("clearLog") {
       DebugLog.clear()
     }
+  }
+
+  private func rulesChanged() {
+    Enforcer.scheduleWakes()
+    controller.evaluate()
   }
 }

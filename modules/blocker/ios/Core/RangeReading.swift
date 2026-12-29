@@ -13,6 +13,12 @@ public struct RangeReading: Equatable {
   private static let length = 7
   private static let unknown = 0xFFFF
 
+  /// Settings message that asks for this blocking distance. Nil outside what the device accepts.
+  public static func encodeBlock(_ cm: Int) -> Data? {
+    guard (50...1000).contains(cm) else { return nil }
+    return Data([version, UInt8(cm & 0xFF), UInt8(cm >> 8)])
+  }
+
   /// Nil for a message this version does not understand.
   public init?(_ data: Data) {
     let bytes = [UInt8](data)

@@ -5,6 +5,9 @@ export const DEFAULT_LIMIT: Limit = { opensPerDay: 4, minutes: 15 };
 /** What a schedule closes: one group, one app, or everything when both are null. */
 export type ScheduleTarget = Pick<Schedule, 'groupId' | 'packageName'>;
 
+/** iOS only: a typed website. It cannot be opened from the block screen, so it has no Always. */
+export const isSite = (packageName: string) => packageName.startsWith('site:');
+
 export const newId = () => Date.now().toString(36);
 
 /** The group an app is in, also while groups are off. */

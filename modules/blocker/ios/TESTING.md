@@ -18,12 +18,11 @@ Apple Developer account and a Focus Device in `hid` mode with firmware from `fea
 
 ## First connection
 
-1. Open the app. Tap Allow Screen Time and accept.
-2. Tap Choose apps, pick one app, tap the check mark.
-3. Tap Connect Focus Device and allow Bluetooth.
-4. Expect "Link: connected" and a distance. In the log, note the line "Focus Device found: ...".
+1. Open the app and tap Get started. Allow Screen Time.
+2. On the Focus Device step, tap Connect Focus Device and allow Bluetooth. Expect "Connected" and a distance.
+3. Choose one app and finish.
 
-After each test below, open the app, tap Share log and send it to yourself. Note what you saw.
+After each test below, open Settings, Advanced, tap Share log and send it to yourself. Note what you saw.
 
 ## 1. Block and unblock while locked
 
