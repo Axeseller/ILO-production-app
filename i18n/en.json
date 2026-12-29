@@ -425,5 +425,29 @@
     "used_one": "{{used}} of {{count}} open used today.",
     "used_other": "{{used}} of {{count}} opens used today.",
     "total": "{{minutes}} minutes a day at most."
+  },
+  "iosTest": {
+    "title": "iPhone prototype",
+    "permission": "Allow Screen Time",
+    "permitted": "Screen Time allowed",
+    "pick": "Choose apps",
+    "chosen": "Chosen: {{count}}",
+    "connect": "Connect Focus Device",
+    "link": "Link: {{value}}",
+    "distance": "Distance: {{value}}",
+    "blockAt": "Blocks under: {{value}}",
+    "range": "In range: {{value}}",
+    "shield": "Shield: {{value}}",
+    "yes": "yes",
+    "no": "no",
+    "on": "on",
+    "off": "off",
+    "unknown": "unknown",
+    "pretend": "Pretend I am near",
+    "stop": "Unblock and stop",
+    "log": "Log",
+    "share": "Share log",
+    "clear": "Clear log",
+    "empty": "Nothing yet."
   }
 }

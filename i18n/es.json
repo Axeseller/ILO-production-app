@@ -425,5 +425,29 @@
     "used_one": "Hoy usaste {{used}} de {{count}} apertura.",
     "used_other": "Hoy usaste {{used}} de {{count}} aperturas.",
     "total": "Máximo {{minutes}} minutos al día."
+  },
+  "iosTest": {
+    "title": "Prototipo de iPhone",
+    "permission": "Permitir Tiempo en pantalla",
+    "permitted": "Tiempo en pantalla permitido",
+    "pick": "Elegir apps",
+    "chosen": "Elegidas: {{count}}",
+    "connect": "Conectar Focus Device",
+    "link": "Conexión: {{value}}",
+    "distance": "Distancia: {{value}}",
+    "blockAt": "Bloquea a menos de: {{value}}",
+    "range": "En rango: {{value}}",
+    "shield": "Bloqueo: {{value}}",
+    "yes": "sí",
+    "no": "no",
+    "on": "activado",
+    "off": "desactivado",
+    "unknown": "desconocida",
+    "pretend": "Fingir que estoy cerca",
+    "stop": "Desbloquear y parar",
+    "log": "Registro",
+    "share": "Compartir registro",
+    "clear": "Borrar registro",
+    "empty": "Todavía nada."
   }
 }

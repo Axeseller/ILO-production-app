@@ -9,9 +9,11 @@
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit && npm --prefix cloud run typecheck",
     "doctor": "expo-doctor",
-    "test": "npm --prefix cloud test"
+    "test": "npm --prefix cloud test",
+    "test:ios": "swift test --package-path modules/blocker/ios"
   },
   "dependencies": {
+    "@bacons/apple-targets": "^5.0.0",
     "@expo-google-fonts/inter": "^0.4.2",
     "@react-native-community/datetimepicker": "9.2.1",
     "expo": "^58.0.24",

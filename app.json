@@ -10,7 +10,19 @@
     "backgroundColor": "#0B0B0C",
     "ios": {
       "bundleIdentifier": "com.projectnow.app",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "ProjectNow talks to your Focus Device to block your chosen apps when you are near it.",
+        "UIBackgroundModes": [
+          "bluetooth-central"
+        ]
+      },
+      "entitlements": {
+        "com.apple.developer.family-controls": true,
+        "com.apple.security.application-groups": [
+          "group.com.projectnow.app"
+        ]
+      }
     },
     "android": {
       "package": "com.projectnow.app",
@@ -31,7 +43,13 @@
           "backgroundColor": "#0B0B0C"
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "@bacons/apple-targets",
+        {
+          "root": "./modules/blocker/targets"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
